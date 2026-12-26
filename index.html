@@ -2766,16 +2766,39 @@ function buildXLSX() {
    Nothing personal is built into this page, because the page is public. Your trips come in through a private link
    (everything after the # stays on your device: browsers never send it to the website), your Excel tracker, or sync. */
 const LINK_REASONS = ["Holiday", "Visiting family", "Visiting friends"];
-function readTripsCode(text) {
-  const m = /ukt1_([A-Za-z0-9_-]{20,})/.exec(String(text || "")); if (!m) return null;
+function inflate(src) {                      // unpacks the small, squeezed text in a link (and old iPhones' Excel files)
+  let pos = 0, bit = 0, buf = 0, last; const out = [];
+  const bits = n => { while (bit < n) { if (pos >= src.length) throw new Error("short"); buf |= src[pos++] << bit; bit += 8; } const v = buf & ((1 << n) - 1); buf >>>= n; bit -= n; return v; };
+  const table = lens => { const count = new Uint16Array(16), at = new Uint16Array(16), sym = new Uint16Array(lens.length); lens.forEach(l => { if (l) count[l]++; }); for (let i = 1; i < 16; i++) at[i] = at[i - 1] + count[i - 1]; lens.forEach((l, i) => { if (l) sym[at[l]++] = i; }); return { count, sym }; };
+  const next = h => { let code = 0, first = 0, index = 0; for (let len = 1; len < 16; len++) { code |= bits(1); const c = h.count[len]; if (code - c < first) return h.sym[index + code - first]; index += c; first = (first + c) << 1; code <<= 1; } throw new Error("code"); };
+  const LB = [3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 23, 27, 31, 35, 43, 51, 59, 67, 83, 99, 115, 131, 163, 195, 227, 258], LX = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 0];
+  const DB = [1, 2, 3, 4, 5, 7, 9, 13, 17, 25, 33, 49, 65, 97, 129, 193, 257, 385, 513, 769, 1025, 1537, 2049, 3073, 4097, 6145, 8193, 12289, 16385, 24577], DX = [0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11, 11, 12, 12, 13, 13];
+  do {
+    last = bits(1); const how = bits(2);
+    if (how === 0) { bit = buf = 0; const n = src[pos] | src[pos + 1] << 8; pos += 4; for (let i = 0; i < n; i++) out.push(src[pos++]); continue; }
+    if (how === 3) throw new Error("block");
+    let L, D;
+    if (how === 1) { const l = []; for (let i = 0; i < 288; i++) l.push(i < 144 ? 8 : i < 256 ? 9 : i < 280 ? 7 : 8); L = table(l); D = table(Array(30).fill(5)); }
+    else {
+      const nl = bits(5) + 257, nd = bits(5) + 1, nc = bits(4) + 4, cl = Array(19).fill(0), lens = []; for (let i = 0; i < nc; i++) cl[[16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15][i]] = bits(3);
+      const C = table(cl); while (lens.length < nl + nd) { const s = next(C); if (s < 16) lens.push(s); else { const v = s === 16 ? lens[lens.length - 1] : 0; for (let n = s === 16 ? 3 + bits(2) : s === 17 ? 3 + bits(3) : 11 + bits(7); n > 0; n--) lens.push(v); } }
+      L = table(lens.slice(0, nl)); D = table(lens.slice(nl, nl + nd));
+    }
+    for (;;) { const s = next(L); if (s < 256) out.push(s); else if (s === 256) break; else { const n = LB[s - 257] + bits(LX[s - 257]), d = next(D), back = DB[d] + bits(DX[d]); if (back > out.length) throw new Error("back"); for (let i = 0; i < n; i++) out.push(out[out.length - back]); } }
+  } while (!last);
+  return new Uint8Array(out);
+}
+function readTripsCode(text) {               // { trips, cards, start, granted, older, mark }, or { broken } if a character went missing on the way
+  const m = /ukt_([A-Za-z0-9_-]{20,})(?:\.([a-z0-9]+))?/.exec(String(text || "")); if (!m) return null;
+  if (hashStr(m[1]).toString(36) !== m[2]) return { broken: true };
   try {
-    const o = JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/-/g, "+").replace(/_/g, "/")))));
-    const iso = s => (/^\d{6}$/.test(s) ? "20" + s.slice(0, 2) + "-" + s.slice(2, 4) + "-" + s.slice(4) : ""), land = c => (/^[A-Z]{2}$/.test(c) ? countryName(c) : String(c || ""));
-    const why = r => (typeof r === "number" ? LINK_REASONS[r] : r || LINK_REASONS[0]) || "";
-    const trips = (o.t || []).map((t, i) => { const a = iso(t[0]); return { id: "c" + String(i).padStart(2, "0"), depart: a, return: t[1] == null ? "" : fmtISO(addDays(parseD(a), t[1])), destination: land(t[2]), notes: t[3] || "", reason: why(t[4]) }; }).filter(t => t.depart);
-    const cards = (o.d || []).map(t => { const a = iso(t[0]), b = iso(t[1]), d = land(t[2]); return { key: normTxt(t[3] || d).replace(/ /g, "-") + "-" + (b || a).slice(0, 7), depart: a, return: b, destination: d, notes: t[3] || "", reason: why(t[4]) }; });
-    return trips.length ? { trips, cards, start: iso(o.s), granted: iso(o.g), older: (o.o || []).map(iso), mark: hashStr(m[1]).toString(36) } : null;
-  } catch (e) { return null; }
+    const bin = atob(m[1].replace(/-/g, "+").replace(/_/g, "/")), lines = new TextDecoder().decode(inflate(Uint8Array.from(bin, c => c.charCodeAt(0)))).split("\n");
+    const iso = s => (/^\d{6}$/.test(s) ? "20" + s.slice(0, 2) + "-" + s.slice(2, 4) + "-" + s.slice(4) : ""), land = c => (/^[A-Z]{2}$/.test(c) ? countryName(c) : String(c || "")), why = r => (r == null ? LINK_REASONS[0] : LINK_REASONS[r] || r);
+    const [start, granted, ...older] = lines.shift().split("|").map(iso), cut = lines.indexOf("-"), cards = []; let day = new Date(2022, 0, 1);
+    const trips = lines.slice(0, cut < 0 ? undefined : cut).map((l, i) => { const f = l.split("|"); day = addDays(day, +f[0]); return { id: "c" + String(i).padStart(2, "0"), depart: fmtISO(day), return: f[1] === "" ? "" : fmtISO(addDays(day, +f[1])), destination: land(f[2]), notes: f[3] || "", reason: why(f[4]) }; });
+    if (cut >= 0) lines.slice(cut + 1).forEach(l => { const f = l.split("|"), a = iso(f[0]), b = iso(f[1]), d = land(f[2]); cards.push({ key: normTxt(f[3] || d).replace(/ /g, "-") + "-" + (b || a).slice(0, 7), depart: a, return: b, destination: d, notes: f[3] || "", reason: why(f[4]) }); });
+    return trips.length ? { trips, cards, start, granted, older, mark: m[2] } : null;
+  } catch (e) { return { broken: true }; }
 }
 function takeDates(o) {                      // fills in your two dates, but never over ones you've typed yourself
   const S = state.settings;
@@ -2794,7 +2817,7 @@ async function unzipText(buf, names) {
     const how = dv.getUint16(p + 10, true), size = dv.getUint32(p + 20, true), nl = dv.getUint16(p + 28, true), name = dec.decode(u8.subarray(p + 46, p + 46 + nl)), at = dv.getUint32(p + 42, true);
     if (names(name)) {
       const from = at + 30 + dv.getUint16(at + 26, true) + dv.getUint16(at + 28, true), raw = u8.subarray(from, from + size);
-      out[name] = how === 0 ? dec.decode(raw) : await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).text();
+      out[name] = how === 0 ? dec.decode(raw) : typeof DecompressionStream === "undefined" ? dec.decode(inflate(raw)) : await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).text();
     }
     p += 46 + nl + dv.getUint16(p + 30, true) + dv.getUint16(p + 32, true);
   }
@@ -2848,6 +2871,7 @@ let startCode = null, startDone = null, startAsk = "";
 const needStart = () => !!(startCode || startDone || !state.settings.granted);
 function meetLink(hash) {                    // opened from a private link: ask first, then add
   const c = /^#?my=/.test(hash || "") ? readTripsCode(hash) : null;
+  if (c && c.broken) { setTimeout(() => toast("That link was damaged on the way. Open your Excel tracker here instead"), 700); return false; }
   if (!c || (ui.links || []).indexOf(c.mark) >= 0) return false;
   startCode = c; startDone = null; return true;
 }
@@ -2895,12 +2919,12 @@ function startAction(a) {
   if (a === "startSync") { startDone = null; return $("syncDot").click(); }
   if (a === "startPaste") {
     startAsk = startAsk === "paste" ? "" : "paste"; renderStart();
-    if (startAsk && navigator.clipboard && navigator.clipboard.readText) navigator.clipboard.readText().then(t => { if (readTripsCode(t) && $("startCode")) { $("startCode").value = t; startAction("startRead"); } }).catch(() => {});
+    if (startAsk && navigator.clipboard && navigator.clipboard.readText) navigator.clipboard.readText().then(t => { const c = readTripsCode(t); if (c && !c.broken && $("startCode")) { $("startCode").value = t; startAction("startRead"); } }).catch(() => {});
     return;
   }
   if (a === "startRead") {
     const c = readTripsCode($("startCode").value);
-    if (!c) return toast("That isn't a trips link. Copy the whole link and paste it again");
+    if (!c || c.broken) return toast(c ? "Part of that link is missing. Copy the whole link again" : "That isn't a trips link. Copy the whole link and paste it again");
     startCode = c; startAsk = ""; return renderStart();
   }
   if (a === "startDates") { startAsk = startAsk === "dates" ? "" : "dates"; return renderStart(); }
