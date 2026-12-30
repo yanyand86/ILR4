@@ -426,7 +426,7 @@ a.btn{text-decoration:none;}
   padding:0 0 calc(18px + env(safe-area-inset-bottom)); box-shadow:0 -10px 40px rgba(0,0,0,.25);}
 .sheet.show{transform:none; visibility:visible; transition:transform .34s cubic-bezier(.2,.9,.25,1), visibility 0s;}
 @media (min-width:720px){ .sheet{left:50%; right:auto; width:640px; margin-left:-320px;} }
-.sheet-h{position:sticky; top:0; z-index:2; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 16px 12px; background:var(--paper);}
+.sheet-h{position:sticky; top:0; z-index:9; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 16px 12px; background:var(--paper);}
 .sheet-h::before{content:""; position:absolute; top:6px; left:50%; width:40px; height:5px; margin-left:-20px; border-radius:3px; background:var(--line-2);}
 .sheet-h h2{margin:12px 0 0; font-family:var(--cond); font-weight:600; font-size:26px;}
 .sheet-h .x{margin-top:12px; width:36px; height:36px; border-radius:50%; background:var(--leaf-2); display:grid; place-items:center; color:var(--muted);}
@@ -784,6 +784,68 @@ span.uv.pop svg{animation:uvpop .7s cubic-bezier(.2,1.5,.4,1);}
   tr{break-inside:avoid;}
 }
 
+/* ---------- a trip's route ---------- */
+.scan-btn[hidden]{display:none;}
+.rt-open{margin-top:12px; border-style:solid; border-color:var(--line-2); background:var(--leaf);}
+.rt-open .scan-ic{background:color-mix(in srgb, var(--ink-2) 13%, var(--leaf)); color:var(--ink-2);}
+.rt-top{display:flex; align-items:flex-end; justify-content:space-between; gap:12px;}
+.rt-top .linkbtn{margin-top:10px;}
+.rt{border:1px solid var(--line-2); border-radius:16px; background:var(--leaf);}
+.rt-map{position:relative; height:188px; border-radius:15px 15px 0 0; background:var(--sea); overflow:hidden;}
+#rtMap{display:block; width:100%; height:100%;}
+#rtMap .land{stroke-width:.6;} #rtMap .land.v{--v:34%; cursor:default; stroke:color-mix(in srgb, var(--gold) 60%, var(--leaf)); stroke-width:1.1;}
+.rt-tags{position:absolute; inset:0; pointer-events:none; transition:opacity .18s;}
+.rt-tags.off{opacity:0;}
+.rt-tags span{position:absolute; left:0; top:0; padding:0 2px; font-weight:600; font-size:14px; line-height:19px; white-space:nowrap; color:var(--text); text-shadow:0 0 3px var(--leaf), 0 0 3px var(--leaf), 0 1px 4px var(--leaf), 0 0 6px var(--leaf);}
+.rt-play{position:absolute; right:10px; bottom:10px; width:44px; height:44px; border-radius:50%; background:var(--gold); color:#14213B; display:grid; place-items:center; box-shadow:0 2px 8px rgba(10,20,50,.28);}
+.rt-play[hidden]{display:none;}
+.leg path{fill:none; vector-effect:non-scaling-stroke; stroke-linecap:round; stroke-linejoin:round;}
+.leg .l1{stroke:var(--gold); stroke-width:2.4;}
+.leg.by-bus .l1{stroke:var(--green); stroke-width:3.2; stroke-dasharray:7 6;}
+.leg.by-car .l1{stroke:var(--violet); stroke-width:3.6; stroke-dasharray:.1 7;}
+.leg.by-ferry .l1{stroke:var(--blue); stroke-width:3; stroke-dasharray:1 6 9 6;}
+.leg.by-train .l1{stroke:var(--ink); stroke-width:5; stroke-linecap:butt;}
+.leg.by-train .l2{stroke:var(--leaf); stroke-width:2.4; stroke-dasharray:6 6; stroke-linecap:butt;}
+.ride{fill:#fff; stroke:#14213B; stroke-width:.7;}
+.v-b{fill:#FFFDF6; stroke:#14213B; stroke-width:1; stroke-linejoin:round;} .v-w{fill:#28457F; stroke:none;} .v-t{fill:#14213B; stroke:#FFFDF6; stroke-width:1;} .v-r{fill:#D9A53A; stroke:#14213B; stroke-width:.6;}
+.rt-line{list-style:none; margin:0; padding:14px 12px 8px;}
+.rt-line li{position:relative; padding-left:32px;}
+.rt-dot{position:absolute; left:4px; top:50%; width:15px; height:15px; margin-top:-7.5px; border-radius:50%; background:var(--gold); border:3px solid var(--leaf); box-shadow:0 0 0 2px var(--gold); z-index:1;}
+.rt-dot.home{background:var(--red); box-shadow:0 0 0 2px var(--red);}
+.rt-end{display:flex; align-items:center; gap:10px; min-height:40px;}
+.rt-end b{flex:1; font-size:17px;}
+.rt-leg{padding-top:7px; padding-bottom:7px;}
+.rt-rail{position:absolute; left:5.5px; top:-9px; width:12px; height:calc(100% + 18px); overflow:visible;}
+.rt-row{display:flex; align-items:center; flex-wrap:wrap; gap:6px;}
+.rt-by,.rt-day,.rt-add{display:inline-flex; align-items:center; gap:5px; min-height:38px; padding:0 9px; border-radius:20px; font-size:15px; letter-spacing:-.1px; font-weight:500; white-space:nowrap;}
+.rt-by{border:1.25px solid var(--line-2); background:var(--leaf-2); color:var(--text);}
+.rt-by .ic{color:var(--ink-2);} .rt-by .chev{width:15px; height:15px; color:var(--faint); transform:rotate(90deg); transition:transform .2s;} .open .rt-by .chev{transform:rotate(-90deg);}
+.rt-day{position:relative; border:1.25px solid var(--line-2); background:transparent; color:var(--text);} .rt-day .ic{width:17px; height:17px; color:var(--ink-2);}
+.rt-day.ask{border-style:dashed; color:var(--muted);}
+.rt-day input{position:absolute; inset:0; width:100%; height:100%; opacity:0; font-size:16px; cursor:pointer; -webkit-appearance:none; appearance:none;}
+.rt-day input::-webkit-calendar-picker-indicator{position:absolute; inset:0; width:100%; height:100%; cursor:pointer;}
+.rt-add{margin-left:auto; padding:0 3px; gap:3px; color:var(--blue);} .rt-add .ic{width:17px; height:17px;}
+.rt-modes{display:grid; grid-template-columns:repeat(5, 1fr); gap:6px; margin-top:9px;}
+.rt-modes button{display:flex; flex-direction:column; align-items:center; gap:3px; padding:8px 0 6px; border-radius:12px; border:1.25px solid var(--line); background:var(--leaf-2); font-size:13.5px; font-weight:500; color:var(--muted);}
+.rt-modes .ic{width:25px; height:25px; color:var(--ink-2);}
+.rt-modes button.on{border-color:var(--gold); background:color-mix(in srgb, var(--gold) 18%, var(--leaf)); color:var(--text);}
+.rt-stop{display:grid; grid-template-columns:30px 1fr auto auto; align-items:center; column-gap:6px; min-height:46px;}
+.rt-stop > .rt-dot{top:23px;}
+.rt-flag{font-size:22px; line-height:1; text-align:center; color:var(--faint);}
+.rt-name{width:100%; min-width:0; min-height:44px; padding:6px 8px; border:1px solid transparent; border-bottom-color:var(--line-2); border-radius:0; background:transparent; font-size:17px; font-weight:600; -webkit-appearance:none; appearance:none;}
+.rt-name:focus{outline:0; border-color:var(--gold); border-radius:10px; background:var(--paper);}
+.rt-name::placeholder{font-weight:400; color:var(--faint);}
+.rt-n{font-size:14px; color:var(--muted); white-space:nowrap;}
+.rt-x{width:40px; height:44px; display:grid; place-items:center; color:var(--faint);} .rt-x .ic{width:18px; height:18px;}
+.rt-stop .suggest{left:32px; top:48px; z-index:6;}
+.rt-ask{grid-column:1 / -1; display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:4px 0 8px; font-size:15px; color:var(--muted);}
+.rt-ask select{flex:1; min-width:150px; min-height:42px; padding:6px 10px; border:1px solid var(--line-2); border-radius:10px; background:var(--paper); font-size:16px;}
+.rt-note{margin:0; padding:4px 14px 13px; font-size:14px; line-height:1.4; color:var(--muted);}
+.trip-route{display:flex; flex-wrap:wrap; gap:1px 9px; margin-top:1px; font-size:14.5px; line-height:1.4; color:var(--muted);}
+.trip-route i{display:inline-flex; align-items:center; gap:5px; font-style:normal; min-width:0;}
+.trip-route .ic{width:16px; height:16px; color:var(--gold);}
+.empty-go{margin-top:14px; min-width:190px;}
+
 :root{--grain:url(data:image/png;base64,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);}
 #popLayer{position:absolute; inset:0; pointer-events:none; overflow:hidden;}
 
@@ -1015,8 +1077,17 @@ span.uv.pop svg{animation:uvpop .7s cubic-bezier(.2,1.5,.4,1);}
       <input class="inp" id="fDest" type="text" placeholder="Country, e.g. Italy" autocomplete="off">
       <div class="suggest" id="destSuggest"></div>
     </div>
-    <label class="lab" for="fNotes">Places</label>
-    <input class="inp" id="fNotes" type="text" placeholder="Cities, e.g. Palermo, Catania">
+    <div id="placesField"><label class="lab" for="fNotes">Places</label>
+    <input class="inp" id="fNotes" type="text" placeholder="Cities, e.g. Palermo, Catania"></div>
+    <button type="button" class="scan-btn rt-open" id="rtOpen" data-act="rtOpen"><span class="scan-ic"></span><span><b>Add the route</b><small>Went on by bus, train, car, ferry or plane? Put it in stop by stop.</small></span></button>
+    <div id="rtWrap" hidden>
+      <div class="rt-top"><span class="lab">Your route</span><button type="button" class="linkbtn" data-act="rtOff">Remove the route</button></div>
+      <div class="rt">
+        <div class="rt-map"><svg class="map-svg" id="rtMap" aria-hidden="true"></svg><div class="rt-tags" id="rtTags" aria-hidden="true"></div><button type="button" class="rt-play" id="rtPlayBtn" data-act="rtPlay" aria-label="Play the route"></button></div>
+        <ol class="rt-line" id="rtLine"></ol>
+        <p class="rt-note" id="rtNote"></p>
+      </div>
+    </div>
     <div class="two">
       <div><label class="lab" for="fDepart">Left the UK</label><input class="inp" id="fDepart" type="date"></div>
       <div id="returnField"><label class="lab" for="fReturn">Back in the UK</label><input class="inp" id="fReturn" type="date"></div>
@@ -1105,6 +1176,10 @@ span.uv.pop svg{animation:uvpop .7s cubic-bezier(.2,1.5,.4,1);}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <symbol id="planeSym" viewBox="-12 -12 24 24"><path d="M11 0c0-.9-.7-1.4-1.6-1.4H4.6L-1.6-9.6h-2.2l3 8.2h-5.3l-2-2.6h-1.7l1.3 4-1.3 4h1.7l2-2.6h5.3l-3 8.2h2.2l6.2-8.2h4.8C10.3 1.4 11 .9 11 0z"/></symbol>
+    <symbol id="busSym" viewBox="-14 -14 28 28"><path class="v-b" d="M-12.4 4.3v-9.8c0-1.6 1-2.6 2.6-2.6H8.3c1.5 0 2.4.7 2.8 2.1l1.6 5.6c.2.6.3 1.1.3 1.7v3c0 .9-.5 1.4-1.4 1.4H-11c-.9 0-1.4-.5-1.4-1.4z"/><path class="v-w" d="M-10.4-5.8h4.6v4.5h-4.6zM-4.6-5.8H0v4.5h-4.6zM1.2-5.8h4.6v4.5H1.2zM7-5.8h1.4c.6 0 .9.2 1 .8l1.1 3.7H7z"/><circle class="v-t" cx="-6.7" cy="5.8" r="2.6"/><circle class="v-t" cx="7.1" cy="5.8" r="2.6"/></symbol>
+    <symbol id="trainSym" viewBox="-14 -14 28 28"><path class="v-b" d="M-13.2-6.6H3.4c3.6 0 5.9 1.9 7.8 4.7l1.6 2.4c1.1 1.8.2 3.9-2 3.9h-24z"/><path class="v-w" d="M-11.4-4.4h4.2v3.6h-4.2zM-5.8-4.4h4.2v3.6h-4.2zM-.2-4.4h3.5c2 0 3.4 1 4.6 2.6l.7 1H-.2z"/><path class="v-r" d="M-13.2 1.3H12.2c.2.5.2.9.1 1.3H-13.2z"/><circle class="v-t" cx="-9.6" cy="5.4" r="1.8"/><circle class="v-t" cx="-5" cy="5.4" r="1.8"/><circle class="v-t" cx="3" cy="5.4" r="1.8"/><circle class="v-t" cx="7.6" cy="5.4" r="1.8"/></symbol>
+    <symbol id="carSym" viewBox="-14 -14 28 28"><path class="v-b" d="M-11.6 3.7V.9c0-1.4.9-2.4 2.4-2.7l2-.4L-4.5-5.9C-3.8-6.9-2.8-7.4-1.5-7.4H3.2c1.2 0 2.2.5 2.9 1.5l2.7 3.7c2.3.2 3.7 1.4 3.7 3.5v2.4c0 .9-.5 1.4-1.4 1.4h-21.3c-.9 0-1.4-.5-1.4-1.4z"/><path class="v-w" d="M-4.9-2.3l1.9-2.7c.4-.5.8-.7 1.4-.7H.2v3.4zM1.7-5.7h1.4c.6 0 1 .2 1.4.7l2 2.7H1.7z"/><circle class="v-t" cx="-6.4" cy="4.9" r="2.6"/><circle class="v-t" cx="7.3" cy="4.9" r="2.6"/></symbol>
+    <symbol id="ferrySym" viewBox="-14 -14 28 28"><path class="v-r" d="M-4.2-10.4h3.4v4h-3.4z"/><path class="v-b" d="M-7-6.8H3.2v3.8H-7z"/><path class="v-b" d="M-10.2-3.4H7l2.2 4.8h-19.4z"/><path class="v-w" d="M-8.2-1.9h2.2v1.7h-2.2zM-4.8-1.9h2.2v1.7h-2.2zM-1.4-1.9H.8v1.7h-2.2zM2-1.9h2.2v1.7H2z"/><path class="v-b" d="M-13 1.2H13.4L10.5 6.7c-.5.9-1.2 1.3-2.2 1.3H-9c-1.1 0-1.8-.5-2.2-1.4z"/></symbol>
   </defs>
 </svg>
 
@@ -1157,14 +1232,28 @@ function normTrip(t) {
     destination: t.destination || "", depart: t.depart || "", return: t.return || "", reason: t.reason || "", notes: t.notes || "",
     evidence: Object.assign({ stamp: false, boarding: false, booking: false }, t.evidence || {}),
     memo: t.memo || "", photos: tidyPhotos(t.photos),            // the back and the front of its postcard
+    route: tidyRoute(t.route),                                   // how you got from place to place
     u: t.u == null || isNaN(+t.u) ? null : +t.u                  // when it was last changed (0: exactly as it came from your tracker)
   };
+}
+const MODES = { plane: "Plane", train: "Train", bus: "Bus", car: "Car", ferry: "Ferry" };
+/* A route is a list of legs: [{ by, to, cc, at, on }, ..., { by }]. The last one is the way home. The names of the places
+   stay in the trip's notes as well, so the spreadsheet, the stamps and an older copy of the app keep working. */
+function tidyRoute(r) {
+  if (typeof r === "string") { try { r = JSON.parse(r); } catch (e) { r = []; } }
+  const L = (Array.isArray(r) ? r : []).filter(l => l && Object.prototype.hasOwnProperty.call(MODES, l.by)), name = s => String(s || "").replace(/[,;()\/\n|]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 60);
+  const out = L.filter(l => name(l.to)).slice(0, 24).map(l => {
+    const o = { by: l.by, to: name(l.to) }; if (/^[A-Z]{2}$/.test(l.cc)) o.cc = l.cc;
+    if (Array.isArray(l.at) && l.at.length === 2 && l.at.every(n => typeof n === "number" && isFinite(n)) && Math.abs(l.at[0]) <= 90 && Math.abs(l.at[1]) <= 180) o.at = l.at.map(n => Math.round(n * 1000) / 1000);
+    if (/^\d{4}-\d{2}-\d{2}$/.test(l.on)) o.on = l.on; return o;
+  });
+  return out.length ? out.concat([{ by: (L.filter(l => !name(l.to)).pop() || { by: "plane" }).by }]) : [];
 }
 function tidyPhotos(p) {                     // [{ id, w, h, c }]: the pictures themselves live in the photo store
   if (typeof p === "string") { try { p = JSON.parse(p); } catch (e) { p = []; } }
   return (Array.isArray(p) ? p : []).filter(x => x && /^p[a-z0-9]{6,30}$/.test(x.id)).slice(0, 8).map(x => ({ id: x.id, w: +x.w || 3, h: +x.h || 2, c: /^#[0-9a-f]{6}$/i.test(x.c) ? x.c : "#8a97a8" }));
 }
-function tripBody(t) { return JSON.stringify([t.destination || "", t.depart || "", t.return || "", t.reason || "", t.notes || "", EVIDENCE.map(e => (t.evidence && t.evidence[e.key] ? 1 : 0)), t.memo || "", (t.photos || []).map(p => p.id)]); }
+function tripBody(t) { return JSON.stringify([t.destination || "", t.depart || "", t.return || "", t.reason || "", t.notes || "", EVIDENCE.map(e => (t.evidence && t.evidence[e.key] ? 1 : 0)), t.memo || "", (t.photos || []).map(p => p.id)].concat(t.route && t.route.length ? [t.route] : [])); }
 function evCount(t) { return EVIDENCE.reduce((n, e) => n + (t.evidence && t.evidence[e.key] ? 1 : 0), 0); }
 
 /* ---------- countries and flags ---------- */
@@ -1300,7 +1389,12 @@ const ICON_PATHS = {
   share: '<path d="M12 14.5V3.5M8 7l4-3.8L16 7"/><path d="M7.5 10.5H6a1.5 1.5 0 0 0-1.5 1.5v7A1.5 1.5 0 0 0 6 20.5h12a1.5 1.5 0 0 0 1.5-1.5v-7a1.5 1.5 0 0 0-1.5-1.5h-1.5"/>',
   lamp: '<path d="M8.5 3.5h7l-1 5.2h-5z"/><path d="M9.5 8.7v10.3a1.5 1.5 0 0 0 1.5 1.5h2a1.5 1.5 0 0 0 1.5-1.5V8.7"/><path d="M12 12.5v2.5"/>',
   barcode: '<path d="M4 6v12M7 6v12M10.5 6v12M13 6v12M17 6v12M20 6v12"/>',
-  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  train: '<rect x="5.5" y="3" width="13" height="14.5" rx="3.6"/><path d="M5.5 11.2h13M12 3v8.2M8.7 17.5 6.4 21M15.3 17.5l2.3 3.5"/><path d="M8.8 14.4h.01M15.2 14.4h.01" stroke-width="2.4"/>',
+  bus: '<rect x="4" y="4" width="16" height="13.5" rx="2.8"/><path d="M4 12h16M9.5 6.8h5M7.5 17.5V20M16.5 17.5V20"/><path d="M7.6 14.8h.01M16.4 14.8h.01" stroke-width="2.4"/>',
+  car: '<path d="M5.1 16.8H4a1 1 0 0 1-1-1v-2.6c0-1 .7-1.8 1.7-2L6.5 11l2-3.6c.4-.7 1-1 1.8-1h3.9c.7 0 1.3.3 1.7.9l2.7 3.6c1.5.2 2.4 1.1 2.4 2.5v2.4a1 1 0 0 1-1 1h-.9M9.3 16.8h5.4M6.5 11h12"/><circle cx="7.2" cy="17" r="2.1"/><circle cx="17" cy="17" r="2.1"/>',
+  ferry: '<path d="M4 13.2h16l-1.9 4.6M4 13.2l1.9 4.6M7 13.2V8.8h8.3l2.2 4.4M9.8 8.8V5.2h3v3.6"/><path d="M3 20.4c1.5 0 1.5-1 3-1s1.5 1 3 1 1.5-1 3-1 1.5 1 3 1 1.5-1 3-1 1.5 1 3 1"/>',
+  route: '<circle cx="5.8" cy="18.6" r="2.4"/><circle cx="18.2" cy="5.4" r="2.4"/><path d="M8.2 18.6h8a3.3 3.3 0 0 0 0-6.6H7.8a3.3 3.3 0 0 1 0-6.6h8"/>'
 };
 function icon(name, cls) {
   const p = ICON_PATHS[name]; if (!p) return "";
@@ -1526,11 +1620,12 @@ function findPlaces(text) {                  // longest run of words that names 
 }
 const placeCache = new Map();
 function placesFor(t) {
-  const key = (t.destination || "") + "|" + (t.notes || "");
+  const key = (t.destination || "") + "|" + (t.notes || "") + (t.route && t.route.length ? "|" + JSON.stringify(t.route) : "");
   if (placeCache.has(key)) return placeCache.get(key);
   const out = [], seen = new Set();
   const push = e => { if (e && !seen.has(e[3])) { seen.add(e[3]); out.push({ name: e[3], lat: e[0], lon: e[1], cc: e[2] }); } };
-  const text = (t.notes && t.notes.trim()) ? t.notes : (t.destination || "");
+  const R = routeOf(t), text = R ? "" : (t.notes && t.notes.trim()) ? t.notes : (t.destination || "");
+  if (R) R.forEach(l => { const p = l.to && placeOf(l); if (p && p.lat != null) push([p.lat, p.lon, p.cc, p.name]); });
   text.split(/[,;\/]|\s-\s/).forEach(tok => {
     const parens = [...tok.matchAll(/\(([^)]*)\)/g)].map(m => m[1]).filter(p => !/^\s*from\b/i.test(p));
     const base = tok.replace(/\([^)]*\)/g, " ");
@@ -1555,7 +1650,7 @@ function km(a, b) {
   return 2 * R * Math.asin(Math.min(1, Math.sqrt(h)));
 }
 function routeFor(t) { return [HOME].concat(placesFor(t)).concat([HOME]); }
-function routeKm(t) { const r = routeFor(t); let s = 0; for (let i = 1; i < r.length; i++) s += km(r[i - 1], r[i]); return s; }
+function routeKm(t) { const L = legsFor(t); if (L) return L.reduce((n, l) => n + km(l.a, l.b), 0); const r = routeFor(t); let s = 0; for (let i = 1; i < r.length; i++) s += km(r[i - 1], r[i]); return s; }
 
 /* Natural Earth projection, matching the pre-drawn map */
 function project(lon, lat) {
@@ -1564,22 +1659,22 @@ function project(lon, lat) {
   const y = p * (1.007226 + p2 * (0.015085 + p4 * (-0.044475 + 0.028874 * p2 - 0.005916 * p4)));
   return [MAP.tx + MAP.s * x, MAP.ty - MAP.s * y];
 }
-function arcCtrl(a, b) {                    // the bend of a gentle curve that bows away from the equator, like a flight path
+function arcCtrl(a, b, bow) {                   // the bend of a gentle curve that bows away from the equator, like a flight path
   const dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy) || 1;
   const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
   let nx = -dy / d, ny = dx / d; if (ny > 0) { nx = -nx; ny = -ny; }
-  const k = Math.min(0.32, 0.16 + d / 1600);
+  const k = bow == null ? Math.min(0.32, 0.16 + d / 1600) : bow;
   return [mx + nx * d * k, my + ny * d * k];
 }
-function arcD(a, b, t) {                    // t < 1 draws only the first part of the curve
-  const c = arcCtrl(a, b), f = n => n.toFixed(2);
+function arcD(a, b, t, bow) {                   // t < 1 draws only the first part of the curve
+  const c = arcCtrl(a, b, bow), f = n => n.toFixed(2);
   if (t == null || t >= 1) return "M" + f(a[0]) + "," + f(a[1]) + " Q" + f(c[0]) + "," + f(c[1]) + " " + f(b[0]) + "," + f(b[1]);
   const c1 = [a[0] + (c[0] - a[0]) * t, a[1] + (c[1] - a[1]) * t];
-  const e = arcAt(a, b, t);
+  const e = arcAt(a, b, t, bow);
   return "M" + f(a[0]) + "," + f(a[1]) + " Q" + f(c1[0]) + "," + f(c1[1]) + " " + f(e[0]) + "," + f(e[1]);
 }
-function arcAt(a, b, t) {                   // point on the curve, and its heading in degrees
-  const c = arcCtrl(a, b), u = 1 - t;
+function arcAt(a, b, t, bow) {                  // point on the curve, and its heading in degrees
+  const c = arcCtrl(a, b, bow), u = 1 - t;
   const x = u * u * a[0] + 2 * u * t * c[0] + t * t * b[0], y = u * u * a[1] + 2 * u * t * c[1] + t * t * b[1];
   const tx = 2 * u * (c[0] - a[0]) + 2 * t * (b[0] - c[0]), ty = 2 * u * (c[1] - a[1]) + 2 * t * (b[1] - c[1]);
   return [x, y, Math.atan2(ty, tx) * 180 / Math.PI];
@@ -1880,6 +1975,7 @@ function stampSVG(t, opt) {
 }
 
 /* ---------- trips ---------- */
+const emptyHere = () => "Your trips aren't on this " + esc(THIS) + ' yet.<br><button type="button" class="btn empty-go" data-go="home">Bring them in</button>';
 function tripsSorted() { return [...state.trips].sort((a, b) => (b.depart || "").localeCompare(a.depart || "")); }
 function tripTags(t, r) {
   const out = [];
@@ -1895,11 +1991,11 @@ function tripRow(t, r) {
   const pal = FLAG_COLORS[countryCode(t.destination)] || ["var(--line-2)", "var(--line)", "var(--line-2)"];
   const days = tripDays(t), inW = inWindow(t, r);
   const ev = EVIDENCE.map(e => icon(e.ic, t.evidence && t.evidence[e.key] ? "on" : "")).join("");
-  const places = (t.notes || "").trim();
+  const places = (t.notes || "").trim(), line = routeLine(t);
   return '<button type="button" class="trip' + (inW ? "" : " faded") + '" data-trip="' + esc(t.id) + '" style="--f1:' + pal[0] + ';--f2:' + pal[1] + ';--f3:' + pal[2] + '">' +
     '<span class="trip-flag">' + (flagFor(t.destination) || "\u2708\uFE0F") + "</span>" +
     '<span style="min-width:0"><span class="trip-dest">' + esc(t.destination || "Somewhere abroad") + "</span>" +
-    (places ? '<span class="trip-places">' + esc(places) + "</span>" : "") + "</span>" +
+    (line || (places ? '<span class="trip-places">' + esc(places) + "</span>" : "")) + "</span>" +
     '<span class="trip-days"><b>' + days + "</b><small>" + (days === 1 ? "day" : "days") + "</small></span>" +
     '<span class="trip-dates">' + (dep ? fmtRange(dep, ret) : "No dates yet") + (t.reason ? " \u00b7 " + esc(t.reason) : "") + "</span>" +
     '<span class="trip-meta">' + tripTags(t, r) + '<span class="ev" title="Proof you have">' + ev + "</span></span></button>";
@@ -1915,7 +2011,7 @@ function renderTrips(r) {
   $("tripCount").textContent = plural(past, "trip") + " so far";
   $("lamp").hidden = view !== "passport" || !list.length; if (uv.on && $("lamp").hidden) setLights(false);
   if (!list.length) {
-    $("tripList").innerHTML = '<div class="empty">' + icon("passport") + "<div>" + (f === "planned" ? "No trips planned. Tap + to plan one and see what it does to your days." : "No trips yet. Tap + to add your first.") + "</div></div>";
+    $("tripList").innerHTML = '<div class="empty">' + icon("passport") + "<div>" + (f === "planned" ? "No trips planned. Tap + to plan one and see what it does to your days." : needStart() ? emptyHere() : "No trips yet. Tap + to add your first.") + "</div></div>";
   } else if (view === "passport") {
     let html = '<div class="page"><svg class="guilloche" id="pageLines" aria-hidden="true"></svg><div class="page-grid">', year = null;
     list.forEach(t => {
@@ -1997,11 +2093,11 @@ function openTrip(id, preset) {
   $("returnField").style.visibility = $("fOngoing").checked ? "hidden" : "visible";
   $("deleteBtn").style.display = t ? "block" : "none";
   $("formErr").textContent = "";
-  renderChips(); renderShots(); updateDest(); updateImpact(); scanLabel();
-  $("scrim").classList.add("show"); $("sheet").classList.add("show");
+  renderChips(); renderShots(); updateDest(); rtLoad(p); updateImpact(); scanLabel();
+  $("scrim").classList.add("show"); $("sheet").classList.add("show"); $("sheet").scrollTop = 0;
   setTimeout(() => { if (!t) $("fDest").focus({ preventScroll: true }); }, 350);
 }
-function closeTrip() { $("scrim").classList.remove("show"); $("sheet").classList.remove("show"); $("destSuggest").classList.remove("show"); }
+function closeTrip() { rm.run++; $("scrim").classList.remove("show"); $("sheet").classList.remove("show"); $("destSuggest").classList.remove("show"); }
 function renderChips() {
   const known = REASONS.some(x => x.v === sheetReason);
   $("reasonChips").innerHTML = REASONS.map(x => '<button type="button" class="chip' + (sheetReason === x.v ? " on" : "") + '" data-reason="' + esc(x.v) + '">' + icon(x.ic) + esc(x.v) + "</button>").join("") +
@@ -2015,8 +2111,8 @@ function renderShots() {
 }
 async function addShots(files) { const got = await keepPhotos(files, 8 - sheetPhotos.length); sheetPhotos = sheetPhotos.concat(got); renderShots(); }
 function readForm() {
-  const ongoing = $("fOngoing").checked;
-  return { destination: $("fDest").value.trim(), notes: $("fNotes").value.trim(), depart: $("fDepart").value, return: ongoing ? "" : $("fReturn").value, reason: sheetReason, ongoing };
+  const ongoing = $("fOngoing").checked, R = rtValue();
+  return { destination: $("fDest").value.trim(), notes: R ? R.filter(l => l.to).map(l => l.to).join(", ") : $("fNotes").value.trim(), route: R || [], depart: $("fDepart").value, return: ongoing ? "" : $("fReturn").value, reason: sheetReason, ongoing };
 }
 function updateDest() {
   const v = $("fDest").value;
@@ -2058,18 +2154,18 @@ function validate(f) {
   if (!f.depart) return "Add the date you left the UK.";
   if (!f.ongoing && !f.return) return "Add the date you came back, or switch on \u201cI'm still away\u201d.";
   if (!f.ongoing && dayDiff(parseD(f.depart), parseD(f.return)) < 0) return "The date you came back is before the date you left.";
-  return "";
+  return rtCheck(f.route, f.depart, f.return);
 }
 function saveTrip() {
-  const f = readForm(), err = validate(f);
+  rtReady(); const f = readForm(), err = validate(f);
   if (err) { $("formErr").textContent = err; return; }
   let t;
   if (editingId) {
     t = state.trips.find(x => x.id === editingId);
     if (!t) { t = normTrip({}); state.trips.push(t); }           // deleted on another device while you were editing it
-    Object.assign(t, { destination: f.destination, notes: f.notes, depart: f.depart, return: f.return, reason: f.reason, evidence: Object.assign({}, sheetEv), photos: sheetPhotos });
+    Object.assign(t, { destination: f.destination, notes: f.notes, depart: f.depart, return: f.return, reason: f.reason, evidence: Object.assign({}, sheetEv), photos: sheetPhotos, route: f.route });
   } else {
-    t = normTrip({ destination: f.destination, notes: f.notes, depart: f.depart, return: f.return, reason: f.reason, evidence: Object.assign({}, sheetEv), photos: sheetPhotos });
+    t = normTrip({ destination: f.destination, notes: f.notes, depart: f.depart, return: f.return, reason: f.reason, evidence: Object.assign({}, sheetEv), photos: sheetPhotos, route: f.route });
     state.trips.push(t);
   }
   placeCache.clear(); binPhotos(sheetBin); sheetBin = [];
@@ -2220,6 +2316,268 @@ async function sharePicture(key, name, make) {
   try { await send(await prep.p); } catch (e) { toast("That picture couldn't be made"); }
 }
 
+/* ---------- the route: how you got from place to place ----------
+   Plane out, bus on, train somewhere else, plane home. The route never changes the count (only leaving the UK and coming
+   back do), but it shows where you really went, and with the day you moved on it splits your days between countries. */
+const BOW = { train: .06, bus: .06, car: .06, ferry: .13 };   // planes arc, everything else keeps close to the ground
+const SYM = { plane: 12, train: 14, bus: 14, car: 14, ferry: 14 };
+const CITY_LANDS = { dubai: 1, singapore: 1, "hong kong": 1 };
+const STOPS = Object.keys(PLACES).map(k => { const e = PLACES[k], own = normTxt(countryName(e[2])) === normTxt(e[3]); return own && COUNTRY[k] && !CITY_LANDS[k] ? null : { k: normTxt(k), n: own ? k.replace(/(^|\s)\S/g, c => c.toUpperCase()) : e[3], cc: e[2], lat: e[0], lon: e[1] }; }).filter(Boolean);
+const dmy = iso => iso.slice(8) + "/" + iso.slice(5, 7) + "/" + iso.slice(0, 4);
+function stopNames(text) {                   // "Porto (Portugal), Spain (Vigo)" -> Porto, Vigo
+  return String(text || "").split(/[,;\/\n]|\s-\s/).map(tok => {
+    const inside = [...tok.matchAll(/\(([^)]*)\)/g)].map(m => m[1].trim()).filter(x => x && !/^from\b/i.test(x)), base = tok.replace(/\([^)]*\)/g, " ").replace(/\b(going back|airport)\b/gi, " ").replace(/\s+/g, " ").trim();
+    const e = PIDX[normTxt(base)], city = inside.find(x => { const q = PIDX[normTxt(x)]; return q && !q[4]; });
+    if ((!e || e[4]) && city) return city;
+    if (e || !base) return base || inside[0] || "";
+    const found = findPlaces(base).find(x => !x[4]); return found ? found[3] : base;
+  }).filter(Boolean);
+}
+function placeOf(l) {                        // where a stop is on the map
+  if (l.at) return { name: l.to, label: l.to, lat: l.at[0], lon: l.at[1], cc: l.cc || "" };
+  const e = PIDX[normTxt(l.to)]; if (e && (!l.cc || l.cc === e[2])) return { name: e[4] ? l.to : e[3], label: l.to, lat: e[0], lon: e[1], cc: e[2] };
+  const c = l.cc && (CENTROID[l.cc] || CAPITAL[l.cc]); return { name: l.to, label: l.to, lat: c ? c[0] : null, lon: c ? c[1] : null, cc: l.cc || "", rough: true };
+}
+function guessBy(a, b) { return a && b && a.lat != null && b.lat != null && km(a, b) >= 550 ? "plane" : "bus"; }
+const routeCache = new Map();
+function routeOf(t) {                        // the legs of a trip, or null if it has no route
+  const R = t && t.route; if (!R || !R.length) return null;
+  const key = JSON.stringify(R) + "|" + (t.notes || ""); if (routeCache.has(key)) return routeCache.get(key);
+  const uniq = a => [...new Set(a.map(normTxt).filter(Boolean))].join("|"), have = R.filter(l => l.to), mine = uniq(have.map(l => l.to)); let out = R;
+  if (mine !== uniq((t.notes || "").split(",")) && mine !== uniq(stopNames(t.notes))) {   // the places were changed somewhere else, in the spreadsheet for example: keep what still fits
+    let prev = null, was = ""; const before = i => (i ? normTxt(have[i - 1].to) : "");
+    out = tidyRoute(stopNames(t.notes).map(n => { const i = have.findIndex(l => normTxt(l.to) === normTxt(n)), l = i < 0 ? { to: n } : have[i], here = placeOf(l), kept = i >= 0 && before(i) === was, leg = { to: l.to, cc: l.cc, at: l.at, by: kept ? l.by : prev ? guessBy(prev, here) : "plane", on: kept ? l.on : "" }; prev = here; was = normTxt(n); return leg; }).concat([R[R.length - 1]]));
+    if (!out.length) out = null;
+  }
+  if (routeCache.size > 400) routeCache.clear(); routeCache.set(key, out); return out;
+}
+function legsFor(t) {                        // the same legs with both ends on the map: [{ by, a, b, on }]
+  const R = routeOf(t); if (!R) return null; const out = []; let prev = HOME;
+  R.forEach(l => { const p = l.to ? placeOf(l) : HOME; if (p.lat == null) return; out.push({ by: l.by, a: prev, b: p, on: l.on || "", to: l.to || "" }); prev = p; });
+  return out.length > 1 ? out : null;
+}
+function stopDays(R, depart, ret) {          // whole days at each stop, counted the way your total is. null until every move has its day
+  const iv = tripInterval({ depart, return: ret }, state.settings.method), S = R.filter(l => l.to), at = S.map((l, i) => (i ? l.on || "" : depart)); if (!iv || !S.length || at.some(x => !x)) return null;
+  for (let i = 1; i < at.length; i++) if (at[i] < at[i - 1] || (ret && at[i] > ret)) return null;
+  const n = S.map(() => 0); for (let d = iv.start; d <= iv.end; d = addDays(d, 1)) { const k = fmtISO(d); let i = S.length - 1; while (i > 0 && at[i] > k) i--; n[i]++; } return n;
+}
+function splitDays(t) {                      // [[country, days]]: by your route when it says enough, evenly when it doesn't
+  const ccs = tripCountries(t), all = tripDays(t), even = () => ccs.map(cc => [cc, all / ccs.length]), R = ccs.length > 1 && routeOf(t); if (!R) return even();
+  const S = []; let lost = false; R.forEach(l => { if (!l.to) return; const cc = placeOf(l).cc; if (!cc) lost = true; else if (cc !== "GB" && !(S.length && S[S.length - 1].cc === cc)) S.push({ by: l.by, to: l.to, cc, on: l.on }); });
+  const n = lost || !S.length ? null : stopDays(S, t.depart, t.return); if (!n) return even();
+  const m = {}; ccs.forEach(c => { m[c] = 0; }); S.forEach((s, i) => { m[s.cc] = (m[s.cc] || 0) + n[i]; }); return Object.entries(m);
+}
+function routeText(t) {                      // "Plane to Rome, train to Florence (04/05/2025), plane home"
+  const R = routeOf(t); return !R ? "" : R.map((l, i) => (i ? MODES[l.by].toLowerCase() : MODES[l.by]) + (l.to ? " to " + l.to + (l.on ? " (" + dmy(l.on) + ")" : "") : " home")).join(", ");
+}
+function readRoute(text) {                   // the same words back again, from an Excel file this app made
+  const L = String(text || "").split(/\s*,\s*/).map(s => { const m = /^(plane|train|bus|car|ferry)\s+(?:to\s+(.+?)(?:\s*\((\d\d)\/(\d\d)\/(\d{4})\))?|home)$/i.exec(s.trim()); return m && { by: m[1].toLowerCase(), to: m[2] || "", on: m[5] ? m[5] + "-" + m[4] + "-" + m[3] : "" }; });
+  return L.length > 1 && L.every(Boolean) ? tidyRoute(L) : [];
+}
+function routeLine(t) { const R = routeOf(t); return !R ? "" : '<span class="trip-route" aria-label="' + esc(routeText(t)) + '">' + R.map(l => "<i>" + icon(l.by) + esc(l.to || "UK") + "</i>").join("") + "</span>"; }
+
+/* ---- finding a place by name: the ones built in, then a longer list that's only fetched when you need it ---- */
+let towns = null, townsJob = null;
+function loadTowns() {
+  if (townsJob) return townsJob;
+  return townsJob = (window.UKD_TOWNS ? Promise.resolve() : loadScript(location.pathname.replace(/[^/]*$/, "") + "scan/towns.js")).then(() => {
+    const L = []; window.UKD_TOWNS.split("|").forEach(g => { const cc = g.slice(0, 2); g.slice(3).split(";").forEach((s, r) => { const k = s.length - 6, n = s.slice(0, k - 1), v = i => parseInt(s.slice(k + i, k + i + 3), 36); L.push({ n, k: normTxt(n), cc, lat: (v(0) - 9000) / 100, lon: (v(3) - 18000) / 100, r }); }); }); towns = L;
+  }).catch(e => { townsJob = null; throw e; });
+}
+function findStop(name) {                    // the place a name means, if there's no doubt
+  const k = normTxt(name), e = PIDX[k]; if (!k) return null; if (e) return { n: name, cc: e[2], lat: e[0], lon: e[1], built: true };
+  const L = (towns || []).filter(t => t.k === k).sort((a, b) => a.r - b.r); return L[0] || null;
+}
+function stopHits(q, near) {
+  q = normTxt(q); if (q.length < 2) return []; const out = [], seen = new Set(), been = {}; state.trips.forEach(t => placesFor(t).forEach(p => { been[normTxt(p.name)] = 1; been["cc" + p.cc] = 1; }));
+  const add = (n, cc, lat, lon, r, built) => { const k = normTxt(n) + cc; if (seen.has(k)) return; seen.add(k); out.push({ n, cc, lat, lon, built, s: (been[normTxt(n)] ? -4 : 0) + (built ? 0 : .8) + r / 14 + (near ? km(near, { lat, lon }) / 330 : been["cc" + cc] ? 0 : 2) }); };
+  STOPS.forEach(t => { if (t.k.indexOf(q) === 0) add(t.n, t.cc, t.lat, t.lon, 0, true); });
+  (towns || []).forEach(t => { if (t.k.indexOf(q) === 0) add(t.n, t.cc, t.lat, t.lon, t.r); else if (q.length > 3 && t.k.indexOf(" " + q) > 0) add(t.n, t.cc, t.lat, t.lon, t.r + 22); });
+  return out.sort((a, b) => a.s - b.s).slice(0, 5);
+}
+
+/* ---- editing it, inside the trip form ---- */
+let rt = null;                               // { stops: [{ name, cc, at, by, on, set }], home, auto: [countries the route filled in], pick }
+const rtStop = by => ({ name: "", cc: "", at: null, by: by || "bus", on: "", set: false });
+function rtKnow(s) { const p = findStop(s.name); if (p) { s.cc = p.cc; s.at = p.built ? null : [p.lat, p.lon]; } return !!p; }
+const rtPlace = s => (s && s.name.trim() ? placeOf({ to: s.name, cc: s.cc, at: s.at }) : null);
+function rtLoad(p) {
+  const R = routeOf(p); rt = R ? { stops: R.filter(l => l.to).map(l => ({ name: l.to, cc: l.cc || placeOf(l).cc, at: l.at || null, by: l.by, on: l.on || "", set: true })), home: R[R.length - 1].by, auto: [], pick: -1 } : null;
+  if (rt) rt.auto = rtLands(); rtShow(true);
+}
+function rtOpen() {
+  const stops = stopNames($("fNotes").value).map(n => Object.assign(rtStop(), { name: n })); stops.forEach(rtKnow);
+  rt = { stops: stops.length ? stops : [rtStop("plane")], home: "plane", auto: [], pick: -1 }; rtGuess(); rtDest(); rtShow(true);
+  if (stops.length) setTimeout(rtSee, 60); else rtFocus(0);
+  loadTowns().then(() => { if (!rt) return; let any = false; rt.stops.forEach(s => { if (s.name && !s.cc) any = rtKnow(s) || any; }); if (any) { rtGuess(); rtDest(); if (!rtTyping()) rtShow(); } }).catch(() => {});
+}
+function rtOff() { $("fNotes").value = rt.stops.map(s => s.name.trim()).filter(Boolean).join(", "); rt = null; rtShow(); updateImpact(); }
+function rtGuess() { rt.stops.forEach((s, i) => { if (!s.set) s.by = i ? guessBy(rtPlace(rt.stops[i - 1]), rtPlace(s)) : s.by === "bus" ? "plane" : s.by; }); }
+function rtLands() { const out = []; rt.stops.forEach(s => { const p = rtPlace(s); if (p && p.cc && p.cc !== "GB" && out.indexOf(p.cc) < 0) out.push(p.cc); }); return out; }
+function rtDest() {                          // keep the country box in step, but never throw away what you typed there yourself
+  const mine = rtLands(), was = $("fDest").value, toks = was.split(",").map(x => x.trim()).filter(Boolean), typed = toks.map(countryCode);
+  if (!mine.length || (mine.every(c => typed.indexOf(c) >= 0) && !rt.auto.some(c => mine.indexOf(c) < 0 && typed.indexOf(c) >= 0))) { rt.auto = mine.length ? mine : rt.auto; return; }
+  const keep = toks.filter((x, i) => mine.indexOf(typed[i]) < 0 && rt.auto.indexOf(typed[i]) < 0); $("fDest").value = mine.map(countryName).concat(keep).join(", "); rt.auto = mine; updateDest();
+}
+function rtValue() {                         // what gets saved
+  if (!rt) return null; const L = rt.stops.filter(s => s.name.trim()).map((s, i) => { const e = PIDX[normTxt(s.name)], built = e && !s.at && (!s.cc || s.cc === e[2]); return { by: s.by, to: s.name, cc: built ? "" : s.cc, at: s.at, on: i ? s.on : "" }; });
+  const R = tidyRoute(L.concat([{ by: rt.home }])); return R.length ? R : null;
+}
+function rtTyping() { const a = document.activeElement; return !!a && !!a.closest && !!a.closest("#rtLine") && a.classList.contains("rt-name"); }
+function rtFocus(i) { const el = document.querySelector('#rtLine [data-rtname="' + i + '"]'); if (el) el.focus({ preventScroll: true }); if (el) setTimeout(() => { if (document.activeElement === el) el.scrollIntoView({ block: "center", behavior: reduceMotion() ? "auto" : "smooth" }); }, 320); }
+function rtSee() {                           // bring the map into view before something runs along it
+  const m = $("rtMap").parentNode.getBoundingClientRect(), s = $("sheet"), top = s.querySelector(".sheet-h").getBoundingClientRect().bottom; if (m.top < top - 4 || m.bottom > window.innerHeight - 30) s.scrollBy({ top: m.top - top - 36, behavior: reduceMotion() ? "auto" : "smooth" });
+}
+function rtShow(play) {
+  $("rtWrap").hidden = !rt; $("rtOpen").hidden = !!rt; $("placesField").hidden = !!rt; if (!rt) { rm.run++; return; }
+  rtList(); rmShow(play);
+}
+const rtDay = iso => { const d = parseD(iso); return d ? DOW[d.getDay()].slice(0, 3) + " " + d.getDate() + " " + MON[d.getMonth()] : ""; };
+function rtList() {
+  const n = rt.stops.length, a = $("fDepart").value, b = $("fOngoing").checked ? "" : $("fReturn").value, V = rtValue(), full = rt.stops.every(s => s.name.trim()), D = V && full && a && (b || $("fOngoing").checked) ? stopDays(V, a, b) : null;
+  const end = (iso, word, act) => '<li class="rt-end"><span class="rt-dot home"></span><b>UK</b><button type="button" class="rt-day' + (iso ? "" : " ask") + '" data-act="' + act + '">' + icon("calendar") + "<span>" + (iso ? word + " " + rtDay(iso) : act === "rtIn" && $("fOngoing").checked ? "Still away" : "Which day?") + "</span></button></li>";
+  const leg = i => {
+    const by = i < n ? rt.stops[i].by : rt.home, s = rt.stops[i], from = i ? rt.stops[i - 1].name.trim() : "the UK", to = s ? s.name.trim() : "the UK", open = rt.pick === i;
+    return '<li class="rt-leg' + (open ? " open" : "") + '"><svg class="rt-rail leg by-' + by + '" viewBox="0 0 12 100" preserveAspectRatio="none" aria-hidden="true"><path class="l1" d="M6 0V100"/>' + (by === "train" ? '<path class="l2" d="M6 0V100"/>' : "") + "</svg>" +
+      '<div class="rt-row"><button type="button" class="rt-by" data-act="rtBy:' + i + '" aria-expanded="' + open + '" aria-label="' + esc(MODES[by] + (from && to ? " from " + from + " to " + to : "") + ". Change it") + '">' + icon(by) + "<span>" + MODES[by] + "</span>" + icon("chev", "chev") + "</button>" +
+      (i && s ? '<label class="rt-day' + (s.on ? "" : " ask") + '">' + icon("calendar") + "<span>" + (s.on ? rtDay(s.on) : "Which day?") + '</span><input type="date" data-rtday="' + i + '" value="' + esc(s.on) + '"' + (a ? ' min="' + esc(a) + '"' : "") + (b ? ' max="' + esc(b) + '"' : "") + ' aria-label="The day you went on to ' + esc(to || "the next place") + '"></label>' : "") +
+      '<button type="button" class="rt-add" data-act="rtAdd:' + i + '" aria-label="' + esc("Add a stop between " + (from || "here") + " and " + (to || "there")) + '">' + icon("plus") + "Stop</button></div>" +
+      (open ? '<div class="rt-modes" role="group" aria-label="How did you travel?">' + Object.keys(MODES).map(m => '<button type="button" class="' + (m === by ? "on" : "") + '" aria-pressed="' + (m === by) + '" data-act="rtMode:' + i + ":" + m + '">' + icon(m) + "<span>" + MODES[m] + "</span></button>").join("") + "</div>" : "") + "</li>";
+  };
+  const stop = (s, i) => { const p = rtPlace(s), cc = p && p.cc; return '<li class="rt-stop"><span class="rt-dot"></span><span class="rt-flag" id="rtFlag' + i + '">' + (cc ? flagEmoji(cc) : icon("compass")) + '</span><input class="rt-name" type="text" data-rtname="' + i + '" value="' + esc(s.name) + '" placeholder="Town or city" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" aria-label="Stop ' + (i + 1) + '">' +
+    (D ? '<span class="rt-n">' + plural(D[i], "day") + "</span>" : "") + '<button type="button" class="rt-x" data-act="rtDel:' + i + '" aria-label="' + esc("Take out " + (s.name.trim() || "this stop")) + '">' + icon("x") + '</button><div class="suggest" id="rtSug' + i + '"></div>' +
+    (s.name.trim() && !cc ? '<label class="rt-ask"><span>Which country is it in?</span><select data-rtcc="' + i + '"><option value="">Choose</option>' + rtCountryOptions() + "</select></label>" : "") + "</li>"; };
+  $("rtLine").innerHTML = end(a, "Left", "rtOut") + rt.stops.map((s, i) => leg(i) + stop(s, i)).join("") + leg(n) + end(b, "Back", "rtIn");
+}
+let rtCO = ""; function rtCountryOptions() { return rtCO || (rtCO = ALL_CC.map(c => [countryName(c), c]).sort((x, y) => x[0].localeCompare(y[0])).map(x => '<option value="' + x[1] + '">' + esc(x[0]) + "</option>").join("")); }
+function rtType(i, el) {                     // while you type: a flag and up to five suggestions, nothing jumps about
+  const s = rt.stops[i]; if (!s) return; s.name = el.value; s.cc = ""; s.at = null; rtKnow(s); if (!towns) loadTowns().then(() => { if (rt && document.activeElement === el) rtType(i, el); }).catch(() => {});
+  const p = rtPlace(s), flag = $("rtFlag" + i), box = $("rtSug" + i), H = stopHits(el.value, rtPlace(rt.stops[i - 1])); if (flag) flag.innerHTML = p && p.cc ? flagEmoji(p.cc) : icon("compass");
+  if (!H.length || (H.length === 1 && normTxt(H[0].n) === normTxt(el.value))) return box.classList.remove("show");
+  box.innerHTML = H.map((h, k) => '<button type="button" data-act="rtPick:' + i + ":" + k + '"><span>' + flagEmoji(h.cc) + "</span>" + esc(h.n) + "<small>" + esc(countryName(h.cc)) + "</small></button>").join(""); box._hits = H; box.classList.add("show");
+}
+function rtSettle(i, again) { rtGuess(); rtDest(); updateImpact(); rtList(); rmShow(false); if (again !== false && rtPlace(rt.stops[i]) && rtPlace(rt.stops[i]).lat != null) { rtSee(); rmPlay(i); } }
+function rtBlur(i) {                         // leaving the box: give a tapped suggestion time to land first
+  setTimeout(() => { const s = rt && rt.stops[i], el = document.querySelector('#rtLine [data-rtname="' + i + '"]'); if (!s || !el || document.activeElement === el) return; const box = $("rtSug" + i); if (box) box.classList.remove("show"); if (el.dataset.was === undefined || el.dataset.was === s.name) return; delete el.dataset.was; if (rtTyping()) { rtGuess(); rtDest(); return; } rtSettle(i); }, 200);
+}
+function rtDrop(i) {                         // a stop goes: what brought you there now brings you to the next one, if you'd only just left the UK
+  const [gone] = rt.stops.splice(i, 1), next = rt.stops[i]; if (!next) return; if (i === 0) { next.by = gone.by; next.set = gone.set; next.on = ""; } else next.set = false;
+}
+function rtReady() { if (!rt) return; for (let i = rt.stops.length - 1; i >= 0; i--) if (!rt.stops[i].name.trim()) rtDrop(i); rtGuess(); rtDest(); if (!rt.stops.length) rt.stops.push(rtStop("plane")); }   // just before saving
+function rtAct(a) {
+  if (a === "rtOpen") return rtOpen(); if (!rt) return; const [w, x, y] = a.split(":"), i = +x; if (w !== "rtPick") { rtGuess(); rtDest(); }
+  if (w === "rtOff") return rtOff();
+  if (w === "rtPlay") return rmPlay();
+  if (w === "rtOut" || w === "rtIn") { const el = $(w === "rtOut" ? "fDepart" : "fReturn"); try { el.focus(); if (el.showPicker) el.showPicker(); } catch (e) {} return; }
+  if (w === "rtBy") { rt.pick = rt.pick === i ? -1 : i; return rtList(); }
+  if (w === "rtMode") { if (i < rt.stops.length) { rt.stops[i].by = y; rt.stops[i].set = true; } else rt.home = y; rt.pick = -1; rtList(); updateImpact(); rmShow(false); rtSee(); return rmPlay(i); }
+  if (w === "rtAdd") {
+    const s = rtStop(); if (i === 0 && rt.stops[0]) { s.by = rt.stops[0].by; s.set = rt.stops[0].set; } if (rt.stops[i]) rt.stops[i].set = false; rt.stops.splice(i, 0, s); rt.pick = -1; rtList(); return rtFocus(i);
+  }
+  if (w === "rtDel") { rtDrop(i); if (!rt.stops.length) rt.stops.push(rtStop("plane")); rt.pick = -1; rtGuess(); rtDest(); updateImpact(); rtList(); return rmShow(false); }
+  if (w === "rtPick") { const h = ($("rtSug" + i)._hits || [])[+y], s = rt.stops[i]; if (!h || !s) return; s.name = h.n; s.cc = h.cc; s.at = h.built ? null : [h.lat, h.lon]; const el = document.querySelector('#rtLine [data-rtname="' + i + '"]'); if (el) { delete el.dataset.was; el.blur(); } return rtSettle(i); }
+}
+function nearby(a, b) { if (normTxt(a) === normTxt(b)) return true; const p = findStop(a), q = findStop(b); return !!p && !!q && km(p, q) < 60; }   // a city and its out-of-town airport, or two spellings of one name
+function rtFromPasses(P) {                   // flights that don't use the same city: you travelled in between, so the route opens with what's known
+  const S = P.stops || [], names = rt ? rt.stops.map(s => s.name.trim()).filter(Boolean) : stopNames($("fNotes").value), all = names.slice(), fresh = S.filter(s => !names.some(n => nearby(n, s.to)));
+  if (!rt && (S.length > 1 ? S.every(s => nearby(S[0].to, s.to)) : !names.length || !fresh.length)) return false;
+  fresh.forEach(s => { const i = S.indexOf(s); if (i === 0 && P.out) all.unshift(s.to); else if (i === S.length - 1 && P.back) all.push(s.to); else all.splice(Math.max(1, all.length - (P.back ? 1 : 0)), 0, s.to); });
+  if (!rt) { $("fNotes").value = all.join(", "); rtOpen(); }
+  else { rt.stops = rt.stops.filter(s => s.name.trim()); all.forEach((n, i) => { if (!rt.stops.some(s => normTxt(s.name) === normTxt(n))) { const s = rtStop(); s.name = n; rtKnow(s); if (rt.stops[i]) rt.stops[i].set = false; rt.stops.splice(i, 0, s); } }); }
+  S.forEach(s => { const q = rt.stops.find(x => nearby(x.name, s.to)); if (!q) return; if (!q.cc && s.cc) q.cc = s.cc; if (s.by) { q.by = s.by; q.set = true; } if (s.on) q.on = s.on; });
+  if (P.back) rt.home = "plane"; rtGuess(); rtDest(); rtShow(true); return true;
+}
+function rtCheck(R, depart, ret) {           // a day that can't be right, in words
+  let prev = depart; for (const l of R || []) { if (!l.to || !l.on) continue; if (l.on < prev || (ret && l.on > ret)) return "The " + MODES[l.by].toLowerCase() + " to " + l.to + " needs a day between " + fmtDate(parseD(prev)) + " and " + (ret ? fmtDate(parseD(ret)) : "now") + "."; prev = l.on; } return "";
+}
+function initRoute() {
+  $("rtPlayBtn").innerHTML = icon("replay"); $("rtOpen").querySelector(".scan-ic").innerHTML = icon("route"); const box = $("rtLine");
+  box.addEventListener("focusin", e => { const el = e.target; if (el.dataset.rtname !== undefined) el.dataset.was = el.value; });
+  box.addEventListener("input", e => { const el = e.target; if (el.dataset.rtname !== undefined) rtType(+el.dataset.rtname, el); });
+  box.addEventListener("focusout", e => { if (rt && e.target.dataset.rtname !== undefined) rtBlur(+e.target.dataset.rtname); });
+  box.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.dataset.rtname !== undefined) { e.preventDefault(); const b = $("rtSug" + e.target.dataset.rtname); if (b && b.classList.contains("show")) b.firstElementChild.click(); else e.target.blur(); } });
+  box.addEventListener("change", e => { const d = e.target.dataset; if (d.rtday !== undefined) { rt.stops[+d.rtday].on = e.target.value; rtList(); updateImpact(); } if (d.rtcc !== undefined) { rt.stops[+d.rtcc].cc = e.target.value; rtSettle(+d.rtcc); } });
+  box.addEventListener("click", e => { if (e.target.dataset.rtday !== undefined && e.target.showPicker) { try { e.target.showPicker(); } catch (x) {} } });
+}
+
+/* ---------- the little map in the trip form: the route draws itself, and what you took runs along it ---------- */
+const rm = { run: 0, vb: null, nodes: [], legs: [], built: false };
+function legMarkup(by, i) { return '<g class="leg by-' + by + '"' + (i == null ? "" : ' data-leg="' + i + '"') + '><path class="l1"/>' + (by === "train" ? '<path class="l2"/>' : "") + "</g>"; }
+function setLeg(g, a, b, by, k) { const d = k === 0 ? "" : arcD(a, b, k, BOW[by]); g.querySelectorAll("path").forEach(p => p.setAttribute("d", d)); }
+function rideAt(g, by, x, y, a, s) {         // the plane turns with its line; a bus, train, car or ship stays upright and only leans
+  const u = g.firstElementChild, id = "#" + by + "Sym";
+  if (u.getAttribute("href") !== id) { const r = SYM[by]; u.setAttribute("href", id); u.setAttribute("x", -r); u.setAttribute("y", -r); u.setAttribute("width", 2 * r); u.setAttribute("height", 2 * r); }
+  let tf = "translate(" + x.toFixed(2) + "," + y.toFixed(2) + ") ";
+  if (by === "plane") tf += "rotate(" + a.toFixed(1) + ") scale(" + s.toFixed(4) + ")";
+  else { const left = Math.abs(a) > 90, lean = Math.max(-22, Math.min(22, left ? (a > 0 ? 180 - a : -180 - a) : a)); tf += "scale(" + (left ? -s : s).toFixed(4) + "," + s.toFixed(4) + ") rotate(" + lean.toFixed(1) + ")"; }
+  g.setAttribute("transform", tf);
+}
+function rmSize() { const b = $("rtMap"); return [b.clientWidth || 340, b.clientHeight || 180]; }
+function rmView(L) {                         // a frame round these legs, with room for the names
+  const [w, h] = rmSize(), P = [];
+  L.forEach(l => { const a = project(l.a.lon, l.a.lat), b = project(l.b.lon, l.b.lat); P.push(a, b, arcAt(a, b, .5, BOW[l.by])); });
+  if (!P.length) { [[-9, 37], [27, 58]].forEach(q => P.push(project(q[0], q[1]))); }
+  const xs = P.map(p => p[0]), ys = P.map(p => p[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const s = Math.min((w - 108) / Math.max(.01, x1 - x0), (h - 66) / Math.max(.01, y1 - y0), w / 15), bw = w / s, bh = h / s;
+  return [(x0 + x1) / 2 - bw / 2, (y0 + y1) / 2 - bh / 2, bw, bh];
+}
+function rmSet(v) {
+  rm.vb = v; const [w] = rmSize(), s = w / v[2]; $("rtMap").setAttribute("viewBox", v.map(n => n.toFixed(3)).join(" ")); rm.s = s;
+  document.querySelectorAll("#rtMap [data-r]").forEach(c => c.setAttribute("r", (+c.dataset.r / s).toFixed(4))); if (rm.car) rideAt($("rtCar"), ...rm.car, 1.12 / s);
+}
+function rmTween(to, ms, run) {
+  return new Promise(res => {
+    if (!rm.vb || !ms || reduceMotion()) { rmSet(to); rmTags(); return res(); } const from = rm.vb.slice(); if (from.every((v, i) => Math.abs(v - to[i]) < .02)) return res();
+    $("rtTags").classList.add("off"); const t0 = performance.now();
+    const step = now => { if (run !== rm.run) return res(); const k = Math.min(1, (now - t0) / ms), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; rmSet(from.map((v, i) => (i < 2 ? v + (to[i] - v) * e : v * Math.pow(to[i] / v, e)))); if (k < 1) requestAnimationFrame(step); else { rmSet(to); rmTags(); res(); } };
+    requestAnimationFrame(step);
+  });
+}
+function rmTags() {                          // each name beside its dot, kept inside the frame and off the others
+  const [w, h] = rmSize(), used = [[w - 58, h - 58, w, h]], at = rm.nodes.map(n => [(n.x - rm.vb[0]) * rm.s, (n.y - rm.vb[1]) * rm.s]), inside = p => p[0] > -2 && p[0] < w + 2 && p[1] > -2 && p[1] < h + 2;
+  at.filter(inside).forEach(([x, y]) => used.push([x - 6, y - 6, x + 6, y + 6]));
+  rm.nodes.forEach((n, i) => {
+    const [x, y] = at[i], W = n.el.offsetWidth, H = 19, free = ([a, b]) => a >= 3 && a + W <= w - 3 && b >= 2 && b + H <= h - 2 && !used.some(u => a < u[2] && a + W > u[0] && b < u[3] && b + H > u[1]);
+    const mid = at.reduce((s, p) => s + p[0], 0) / at.length, R = [x + 10, y - 10], L = [x - 10 - W, y - 10], spot = (x >= mid ? [R, L] : [L, R]).concat([[x - W / 2, y - 29], [x - W / 2, y + 9], [x + 8, y - 27], [x + 8, y + 7], [x - 8 - W, y - 27], [x - 8 - W, y + 7]]).find(free), show = inside(at[i]) && !!spot;
+    n.el.style.opacity = show ? 1 : 0; if (show) { n.el.style.transform = "translate(" + spot[0].toFixed(1) + "px," + spot[1].toFixed(1) + "px)"; used.push([spot[0] - 3, spot[1], spot[0] + W + 3, spot[1] + H]); }
+  });
+  $("rtTags").classList.remove("off");
+}
+function rmShow(play) {                      // the finished picture; "play" lets it draw itself first
+  if (!rm.built) { $("rtMap").innerHTML = "<g>" + (MAP.countries || []).map(c => '<path class="land" data-cc="' + c.c + '" d="' + c.d + '"/>').join("") + '</g><g id="rtLegs"></g><g id="rtDots"></g><g id="rtCar" style="display:none"><use class="ride"/></g>'; rm.built = true; }
+  rm.run++; rm.car = null; $("rtCar").style.display = "none"; const V = rtValue(), L = rm.legs = (V && legsFor({ route: V, notes: V.filter(l => l.to).map(l => l.to).join(", ") })) || [], been = new Set();
+  const seen = {}; rm.nodes = []; const node = p => { const k = p.lat + "|" + p.lon; if (!seen[k]) { seen[k] = 1; const q = project(p.lon, p.lat); rm.nodes.push({ x: q[0], y: q[1], name: p.label || p.name, home: p === HOME }); } };
+  node(HOME); L.forEach(l => { node(l.b); if (l.b !== HOME) been.add(l.b.cc); });
+  document.querySelectorAll("#rtMap .land").forEach(c => c.classList.toggle("v", been.has(c.dataset.cc)));
+  $("rtLegs").innerHTML = L.map((l, i) => legMarkup(l.by, i)).join(""); L.forEach((l, i) => rmLeg(i, 1));
+  $("rtDots").innerHTML = rm.nodes.map(n => '<circle class="' + (n.home ? "home" : "dot") + '" data-r="' + (n.home ? 5 : 4.4) + '" cx="' + n.x.toFixed(2) + '" cy="' + n.y.toFixed(2) + '" r="1"/>').join("");
+  $("rtTags").innerHTML = rm.nodes.map(n => "<span>" + esc(n.name) + "</span>").join(""); rm.nodes.forEach((n, i) => { n.el = $("rtTags").children[i]; });
+  $("rtPlayBtn").hidden = !L.length; const total = L.reduce((s, l) => s + km(l.a, l.b), 0), days = "Only the day you left the UK and the day you came back change your count.";
+  $("rtNote").textContent = (L.length ? "About " + (Math.round(total / 10) * 10).toLocaleString("en-GB") + " km in all. " : "") + days;
+  const go = () => { rmSet(rmView(L)); rmTags(); if (play && L.length && !reduceMotion()) rmPlay(); };
+  if ($("rtMap").clientWidth) go(); else requestAnimationFrame(go);
+}
+function rmEnds(l) { return [project(l.a.lon, l.a.lat), project(l.b.lon, l.b.lat)]; }
+function rmLeg(i, k) { const g = document.querySelector('#rtLegs [data-leg="' + i + '"]'), l = rm.legs[i]; if (g && l) setLeg(g, ...rmEnds(l), l.by, k); }
+function rmRide(i, ms, run) {                // the line grows with whatever you took at its tip
+  return new Promise(res => {
+    const l = rm.legs[i], [a, b] = rmEnds(l), t0 = performance.now(); $("rtCar").style.display = "";
+    const step = now => { if (run !== rm.run) return res(); const k = Math.min(1, Math.max(0, (now - t0) / ms)), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2, p = arcAt(a, b, e, BOW[l.by]); rmLeg(i, Math.max(.002, e)); rm.car = [l.by, p[0], p[1], p[2]]; rideAt($("rtCar"), ...rm.car, 1.12 / rm.s); if (k < 1) requestAnimationFrame(step); else { rmLeg(i, 1); res(); } };
+    requestAnimationFrame(step);
+  });
+}
+async function rmPlay(only) {                // the whole journey, or just the leg you changed
+  const L = rm.legs; if (!L.length || reduceMotion()) return; const run = ++rm.run, all = rmView(L), on = () => run === rm.run, pick = only == null ? L.map((l, i) => i) : L[only] ? [only] : [];
+  if (only == null) L.forEach((l, i) => rmLeg(i, 0)); else pick.forEach(i => rmLeg(i, 0));
+  $("rtCar").style.display = "none"; rm.car = null; if (only == null) await rmTween(all, 1, run);
+  for (const i of pick) {
+    if (!on()) return; const l = L[i], far = km(l.a, l.b), near = far < 900, v = near || only != null ? rmView([l]) : all;
+    await rmTween(v, 480, run); if (!on()) return; await rmRide(i, near ? 1500 : Math.min(1700, 900 + far / 5), run); if (!on()) return; await wait(near ? 260 : 60);
+  }
+  if (!on()) return; $("rtCar").style.display = "none"; rm.car = null; L.forEach((l, i) => rmLeg(i, 1)); await wait(only == null ? 80 : 420); if (on()) await rmTween(all, 620, run);
+}
+window.addEventListener("resize", () => { if (rt && rm.vb && $("sheet").classList.contains("show")) { rmSet(rmView(rm.legs)); rmTags(); } });
+
 /* ---------- postcards: every stamp turns over into a picture you can write on ---------- */
 const pc = { list: [], i: 0, back: false, open: false, busy: false, tMemo: null };
 const CARD_AR = 1.48;                         // 10 x 15 cm
@@ -2242,8 +2600,8 @@ function greetSVG(t, plain) {                 // the front of a card that has no
     '<text x="22" y="' + (150 - fs * .52).toFixed(1) + '" fill="#FFFDF4" font-size="25" style="font-family:var(--hand)">Greetings from</text></svg>');
 }
 function cardFacts(t) {
-  const a = parseD(t.depart), b = parseD(t.return), n = tripDays(t), d = Math.round(farKm(t) / 10) * 10;
-  return [(t.destination || "").split(",")[0], a ? fmtRange(a, b) : "", plural(n, "day") + " away", d ? d.toLocaleString("en-GB") + " km from London" : ""].filter(Boolean);
+  const a = parseD(t.depart), b = parseD(t.return), n = tripDays(t), R = routeOf(t), S = R ? R.filter(l => l.to).map(l => l.to) : [], on = S.length > 1 && normTxt(S[0]) !== normTxt(S[S.length - 1]), d = Math.round((on ? routeKm(t) : farKm(t)) / 10) * 10;
+  return [on ? S[0] + " to " + S[S.length - 1] : (t.destination || "").split(",")[0], a ? fmtRange(a, b) : "", plural(n, "day") + " away", d ? d.toLocaleString("en-GB") + (on ? " km in all" : " km from London") : ""].filter(Boolean);
 }
 function cardHTML(c) {
   const t = state.trips.find(x => x.id === c.id); if (!t) return "";
@@ -2361,7 +2719,7 @@ function drawBack(x, t, W, H, tall) {
   lines.forEach((l, i) => x.fillText(l, L.x, L.y + (px + 4) * 1.18 * (i + .5)));
   drawStamp(x, t, S.x, S.y, S.s, stampTilt(t), inkHex(t));
   x.strokeStyle = "rgba(34,48,74,.55)"; x.lineWidth = 5; for (let i = 0; i < 4; i++) { x.beginPath(); for (let q = 0; q <= 300; q += 6) { const X = S.x - 470 + q, Y = S.y - 62 + i * 42 + 13 * Math.sin(q / 24); q ? x.lineTo(X, Y) : x.moveTo(X, Y); } x.stroke(); }
-  cardFacts(t).forEach((l, i) => { const y = A.y + i * (tall ? 62 : 104); x.fillStyle = ink; x.font = UF(tall ? 40 : 46, i ? 400 : 600); x.fillText(l, A.x, y); x.strokeStyle = "rgba(34,48,74,.28)"; x.lineWidth = 2.5; x.beginPath(); x.moveTo(A.x, y + 16); x.lineTo(A.x + A.w, y + 16); x.stroke(); });
+  cardFacts(t).forEach((l, i) => { const y = A.y + i * (tall ? 62 : 104); x.fillStyle = ink; fitText(x, l, p => UF(p, i ? 400 : 600), tall ? 40 : 46, A.w); x.fillText(l, A.x, y); x.strokeStyle = "rgba(34,48,74,.28)"; x.lineWidth = 2.5; x.beginPath(); x.moveTo(A.x, y + 16); x.lineTo(A.x + A.w, y + 16); x.stroke(); });
 }
 
 /* touch: tap turns the card, a sideways swipe goes to the next one */
@@ -2549,8 +2907,8 @@ function yearFacts(y) {
   state.trips.forEach(t => { if (t.depart && t.depart < y + "-01-01") tripCountries(t).forEach(c => before.add(c)); });
   const seen = []; let far = null, dist = 0;
   T.forEach(t => {
-    const ccs = tripCountries(t), n = tripDays(t); dist += routeKm(t); dow[parseD(t.depart).getDay()]++;
-    ccs.forEach(c => { const s = perC[c] || (perC[c] = { cc: c, days: 0, trips: 0, first: t }); s.days += n / ccs.length; s.trips++; if (seen.indexOf(c) < 0) seen.push(c); });
+    dist += routeKm(t); dow[parseD(t.depart).getDay()]++;
+    splitDays(t).forEach(([c, d]) => { const s = perC[c] || (perC[c] = { cc: c, days: 0, trips: 0, first: t }); s.days += d; s.trips++; if (seen.indexOf(c) < 0) seen.push(c); });
     placesFor(t).forEach(p => { const k = km(HOME, p); if (p.cc !== "GB" && (!far || k > far.k)) far = { k, name: p.name, cc: p.cc }; });
   });
   const long = [...T].sort((a, b) => tripDays(b) - tripDays(a))[0], P = yearTrips(y - 1), pics = T.flatMap(t => t.photos.map(p => ({ t, p })));
@@ -2574,7 +2932,7 @@ const RV = {
   days: f => ({ ms: 7200, html: '<h2 class="rv-h"><span class="rv-n" id="rvN"></span> ' + (f.days === 1 ? "day" : "days") + " away</h2>" + monthsHTML(f) + '<p class="rv-p">' + plural(f.T.length, "trip") + (f.prev ? ". " + (f.prev.days === f.days ? "The same as " + (f.y - 1) : Math.abs(f.prev.days - f.days) + (f.days < f.prev.days ? " fewer" : " more") + " days than " + (f.y - 1)) : "") + "." + (f.wait.length ? "<small>" + esc(f.wait.join(" and ")) + " isn't counted yet. It needs the day you left.</small>" : "") + "</p>", go: el => countUp(el.querySelector("#rvN"), f.days, 1700, 200) }),
   far: f => { const laps = f.dist / 40075; return { ms: 6600, html: '<h2 class="rv-h"><span class="rv-n" id="rvN"></span> km</h2><div class="rv-orbit"><canvas id="rvGlobe"></canvas></div><p class="rv-p">' + (laps >= 1 ? (Math.round(laps * 10) / 10).toString() + " times round the world" : Math.round(laps * 100) + "% of the way round the world") + "." + (f.far ? "<small>Farthest from London: " + esc(f.far.name) + ", " + nice(f.far.k) + " km.</small>" : "") + "</p>", go: el => { countUp(el.querySelector("#rvN"), f.dist, 2600, 250); orbit(el.querySelector("#rvGlobe"), laps); } }; },
   lands: f => { const show = f.seen.slice(0, f.seen.length > 9 ? 8 : 9), extra = f.seen.length - show.length; return { ms: 5200 + show.length * 260, html: '<h2 class="rv-h"><span class="rv-n">' + f.seen.length + "</span> " + (f.seen.length === 1 ? "country" : "countries") + '</h2><div class="page rv-page n' + Math.min(9, f.seen.length) + '">' + show.map((c, i) => { const t = f.T.find(x => tripCountries(x).indexOf(c) >= 0); return '<span class="stamp-btn land" style="--i:' + (i * 2.4 + 2) + '">' + stampSVG(Object.assign({}, t, { id: t.id + c, destination: countryName(c) }), { stay: 1 }) + "</span>"; }).join("") + (extra ? '<span class="rv-extra">+' + extra + "</span>" : "") + '</div><p class="rv-p">' + (f.fresh.length ? "New for you: " + esc(f.fresh.map(countryName).join(", ").replace(/, ([^,]*)$/, " and $1")) + "." : "All old friends. No first visits this year.") + "</p>" }; },
-  where: f => { const L = f.top.slice(0, 5), max = Math.max(1, L[0].days); return { ms: 6000, html: '<h2 class="rv-h sm">' + (Math.round(L[0].days) > 0 ? esc(countryName(L[0].cc)) + " kept you longest" : "Short and sweet") + '</h2><div class="rv-bars">' + L.map((s, i) => '<div style="--w:' + (s.days / max * 100).toFixed(1) + "%; --i:" + i + '"><i>' + flagEmoji(s.cc) + "</i><span><b>" + esc(countryName(s.cc)) + "</b><em></em></span><strong>" + Math.round(s.days) + "</strong></div>").join("") + '</div><p class="rv-p"><small>Days away. A trip to two countries is split between them.</small></p>' }; },
+  where: f => { const L = f.top.slice(0, 5), max = Math.max(1, L[0].days); return { ms: 6000, html: '<h2 class="rv-h sm">' + (Math.round(L[0].days) > 0 ? esc(countryName(L[0].cc)) + " kept you longest" : "Short and sweet") + '</h2><div class="rv-bars">' + L.map((s, i) => '<div style="--w:' + (s.days / max * 100).toFixed(1) + "%; --i:" + i + '"><i>' + flagEmoji(s.cc) + "</i><span><b>" + esc(countryName(s.cc)) + "</b><em></em></span><strong>" + Math.round(s.days) + "</strong></div>").join("") + '</div><p class="rv-p"><small>Days away. A trip to two countries is split between them, by your route if you added one.</small></p>' }; },
   longest: f => ({ ms: 6400, html: '<h2 class="rv-h sm">Your longest trip</h2><div class="rv-card"><div class="pc-front">' + (f.long.photos[0] ? '<div class="pc-photo" style="background-color:' + f.long.photos[0].c + '"><img alt="" data-photo="' + f.long.photos[0].id + '" data-size="full"></div>' : '<div class="pc-photo">' + greetSVG(f.long) + "</div>") + '</div></div><p class="rv-p">' + plural(tripDays(f.long), "day") + " in " + esc((f.long.notes || f.long.destination).split(/\s*,\s*/).slice(0, 3).join(", ").replace(/, ([^,]*)$/, " and $1")) + "<small>" + fmtRange(parseD(f.long.depart), parseD(f.long.return)) + "</small></p>" }),
   rhythm: f => { const max = Math.max(1, ...f.perM); return { ms: 6400, html: '<h2 class="rv-h sm">' + (f.perM[f.busy] ? MONTHS[f.busy] + " was your month" : "Quick hops all year") + '</h2><div class="rv-chart">' + f.perM.map((n, i) => '<div class="' + (i === f.busy && n ? "top" : "") + '" style="--h:' + (n / max * 100).toFixed(1) + "%; --i:" + i + '"><b>' + (n || "") + "</b><i></i><span>" + MON[i][0] + "</span></div>").join("") + '</div><p class="rv-p">' + (f.wdN > 1 ? "You like to leave on a " + ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"][f.wd] + ": " + f.wdN + " of " + f.T.length + " trips." : "You left on a different day almost every time.") + "<small>Days away in each month.</small></p>" }; },
   pics: f => { const L = f.pics.slice(0, 5); return { ms: 6400, html: '<h2 class="rv-h sm">' + f.y + ' in pictures</h2><div class="rv-fan k' + L.length + '">' + L.map((x, i) => '<div class="rv-card" style="--i:' + i + '"><div class="pc-front"><div class="pc-photo" style="background-color:' + x.p.c + '"><img alt="" data-photo="' + x.p.id + '" data-size="full"></div></div></div>').join("") + '</div><p class="rv-p">' + esc([...new Set(L.map(x => placeName(x.t)))].join(", ").replace(/, ([^,]*)$/, " and $1")) + "</p>" }; },
@@ -2709,9 +3067,15 @@ function passPlan(legs) {
   const rest = out ? L.slice(i + 1) : L, back = rest.find(l => !isUK(l.fromCC) && isUK(l.toCC)); let far = null;
   if (out) { far = out; const till = back ? L.indexOf(back) : L.length; for (let j = i + 1; j < till; j++) if (!isUK(L[j].toCC) && L[j].from === far.to && dayDiff(far.date, L[j].date) <= 1) far = L[j]; }   // a connection: where you ended up
   if (!out && !back) return { kind: L.length && L.every(l => isUK(l.fromCC) && isUK(l.toCC)) ? "home" : "hop", legs: L };
-  const cc = out ? far.toCC : back.fromCC, city = out ? far.toCity : (() => { const k = L.indexOf(back), a = k > 0 && !isUK(L[k - 1].fromCC) && L[k - 1].to === back.from && dayDiff(L[k - 1].date, back.date) <= 1 ? L[k - 1] : back; return a.fromCity; })(), start = out ? out : null;
+  const from = back && (() => { const k = L.indexOf(back); return k > 0 && !isUK(L[k - 1].fromCC) && L[k - 1].to === back.from && dayDiff(L[k - 1].date, back.date) <= 1 ? L[k - 1] : back; })();
+  const cc = out ? far.toCC : from.fromCC, city = out ? far.toCity : from.fromCity, start = out ? out : null;
   const c = CAPITAL[cc] || CENTROID[cc], long = !!back && !!c && km(HOME, { lat: c[0], lon: c[1] }) > 2800;
-  return { kind: "trip", cc, city, out: start, back: back || null, long, legs: L };
+  return { kind: "trip", cc, city, out: start, back: back || null, long, legs: L, stops: passStops(L, far, back, from) };
+}
+function passStops(L, far, back, from) {      // the places your flights show, in order. Changing planes doesn't make a stop
+  const S = [], put = (to, cc, by, on) => { const z = S[S.length - 1]; if (!z || normTxt(z.to) !== normTxt(to)) S.push({ to, cc, by, on }); }; if (far) put(far.toCity, far.toCC, "plane", "");
+  for (let j = far ? L.indexOf(far) + 1 : 0, z = back ? L.indexOf(back) : L.length; j < z; j++) { const f = L[j], n = L[j + 1]; if (isUK(f.fromCC) || isUK(f.toCC)) continue; put(f.fromCity, f.fromCC, "", ""); if (!(n && n.from === f.to && dayDiff(f.date, n.date) <= 1)) put(f.toCity, f.toCC, "plane", S.length ? fmtISO(f.date) : ""); }
+  if (from) put(from.fromCity, from.fromCC, "", ""); return S;
 }
 function passHTML(l) {
   return '<div class="pass bp-pass"><div class="pass-main"><div class="pass-k">' + esc([l.flight, l.seat && "Seat " + l.seat].filter(Boolean).join(", ") || "Flight") + '</div><div class="pass-route"><span>' + esc(l.from) + '</span><span class="line">' + icon("plane") + "</span><span>" + esc(l.to) + '</span></div><div class="pass-text">' + esc(l.fromCity + " to " + l.toCity) + '</div></div><div class="pass-stub"><div class="stub-n">' + (l.date ? l.date.getDate() : "?") + '</div><div class="stub-k">' + (l.date ? MONTHS[l.date.getMonth()] : "") + '</div><div class="stub-v">' + (l.date ? l.date.getFullYear() : "") + "</div></div></div>";
@@ -2723,8 +3087,8 @@ function showPlan() {
   else {
     const where = P.city + (countryName(P.cc) && countryName(P.cc) !== P.city ? ", " + countryName(P.cc) : "");
     if (P.back && P.long) { const d = P.back.date; pick = '<div class="bp-land"><span>Which day did you land?</span><div class="seg">' + [0, 1].map(n => '<button type="button" class="' + (bp.land === n ? "on" : "") + '" data-act="bpLand:' + n + '">' + DOW[addDays(d, n).getDay()] + " " + addDays(d, n).getDate() + " " + MON[addDays(d, n).getMonth()] + "</button>").join("") + "</div></div>"; }
-    say = P.out && P.back ? "Out and back from " + where + "." : P.out ? "You left the UK for " + where + "." : "You flew home from " + where + ".";
-    go = t ? "Use for this trip" : P.out && P.back ? "Use both dates" : P.out ? "Use as the day I left" : "Use as the day I came back";
+    const S = P.stops; say = P.out && P.back && S.length > 1 ? "Out to " + S[0].to + ", home from " + S[S.length - 1].to + ". The route goes in too." : P.out && P.back ? "Out and back from " + where + "." : P.out ? "You left the UK for " + where + "." : "You flew home from " + where + ".";
+    go = t ? "Use for this trip" : P.out && P.back ? (S.length > 1 ? "Use these flights" : "Use both dates") : P.out ? "Use as the day I left" : "Use as the day I came back";
   }
   box.innerHTML = '<div class="bp-passes">' + P.legs.slice(0, 4).map(passHTML).join("") + '</div><p class="bp-tell">' + esc(say) + "</p>" + pick + '<div class="bp-btns"><button type="button" class="btn ghost" data-act="bpAgain">Scan another</button>' + (go ? '<button type="button" class="btn" data-act="bpUse">' + go + "</button>" : "") + "</div>";
   $("bp").classList.add("done"); box.classList.add("show");
@@ -2737,15 +3101,16 @@ function usePlan() {                          // fills in the form; nothing is s
   const P = bp.plan; closeScanner(); if (!P || P.kind !== "trip") return;
   const left = P.out ? fmtISO(P.out.date) : "", back = P.back ? fmtISO(addDays(P.back.date, P.long ? bp.land : 0)) : "", name = countryName(P.cc);
   if (!editingId && !$("fDest").value.trim() && !$("fDepart").value && !$("fReturn").value) {   // a blank form: does this belong to a trip you already have, or to one of the reminder cards?
-    const hit = state.trips.find(t => tripCountries(t).indexOf(P.cc) >= 0 && ((left && t.depart && Math.abs(dayDiff(parseD(t.depart), parseD(left))) <= 1) || (!left && back && t.depart && t.depart <= back && (t.return ? Math.abs(dayDiff(parseD(t.return), parseD(back))) <= 1 : dayDiff(parseD(t.depart), parseD(back)) < 200))));
-    const card = !hit && (state.cards || []).find(c => countryCode(c.destination) === P.cc && !state.trips.some(t => t.return && t.return === c.return) && (left ? !c.depart && c.return >= left && dayDiff(parseD(left), parseD(c.return)) < 120 : c.return && Math.abs(dayDiff(parseD(c.return), parseD(back))) <= 1));
+    const lands = P.stops.map(s => s.cc), hit = state.trips.find(t => tripCountries(t).some(c => lands.indexOf(c) >= 0) && ((left && t.depart && Math.abs(dayDiff(parseD(t.depart), parseD(left))) <= 1) || (!left && back && t.depart && t.depart <= back && (t.return ? Math.abs(dayDiff(parseD(t.return), parseD(back))) <= 1 : dayDiff(parseD(t.depart), parseD(back)) < 200))));
+    const card = !hit && (state.cards || []).find(c => lands.indexOf(countryCode(c.destination)) >= 0 && !state.trips.some(t => t.return && t.return === c.return) && (left ? !c.depart && c.return >= left && dayDiff(parseD(left), parseD(c.return)) < 120 : c.return && Math.abs(dayDiff(parseD(c.return), parseD(back))) <= 1));
     if (hit) { openTrip(hit.id); toast(hit.depart === (left || hit.depart) && (!back || hit.return === back) ? "You already have this trip, and the dates match" : "Matched to your " + placeName(hit) + " trip"); }
     else if (card) openTrip(null, card);
   }
   const say = []; if (left && $("fDepart").value !== left) { $("fDepart").value = left; say.push("fDepart"); }
   if (back) { if ($("fOngoing").checked) { $("fOngoing").checked = false; $("returnField").style.visibility = "visible"; } if ($("fReturn").value !== back) { $("fReturn").value = back; say.push("fReturn"); } }
   if (!$("fDest").value.trim()) { $("fDest").value = name; say.push("fDest"); }
-  if (normTxt($("fNotes").value + " " + $("fDest").value).indexOf(normTxt(P.city)) < 0) { $("fNotes").value = [$("fNotes").value.trim(), P.city].filter(Boolean).join(", "); say.push("fNotes"); }
+  if (rtFromPasses(P)) say.push("fDest");
+  else if (normTxt($("fNotes").value + " " + $("fDest").value).indexOf(normTxt(P.city)) < 0) { $("fNotes").value = [$("fNotes").value.trim(), P.city].filter(Boolean).join(", "); say.push("fNotes"); }
   sheetEv.boarding = true; renderChips(); updateDest(); updateImpact(); scanLabel();
   say.forEach((id, i) => { const el = $(id); el.classList.remove("inked"); void el.offsetWidth; el.style.setProperty("--d", i * 130 + "ms"); el.classList.add("inked"); });
 }
@@ -2874,8 +3239,7 @@ function sizeMarks() {
 function placePlane(x, y, a) {
   const pl = $("mPlane"); if (!pl) return;
   pl.dataset.x = x; pl.dataset.y = y; pl.dataset.a = a;
-  const s = 1.05 / pxPerUnit();
-  pl.setAttribute("transform", "translate(" + x.toFixed(2) + "," + y.toFixed(2) + ") rotate(" + a.toFixed(1) + ") scale(" + s.toFixed(4) + ")");
+  rideAt(pl, pl.dataset.by || "plane", x, y, a, 1.05 / pxPerUnit());
 }
 
 function buildMap() {
@@ -2902,11 +3266,9 @@ function statsByCountry() {
   const m = {};
   state.trips.forEach(t => {
     if (!t.depart || isPlanned(t)) return;
-    const ccs = tripCountries(t); if (!ccs.length) return;
-    const d = tripDays(t);
-    ccs.forEach(cc => {
+    splitDays(t).forEach(([cc, d]) => {
       const s = m[cc] || (m[cc] = { cc, trips: 0, days: 0, last: "" });
-      s.trips++; s.days += d / ccs.length; if (t.depart > s.last) s.last = t.depart;
+      s.trips++; s.days += d; if (t.depart > s.last) s.last = t.depart;
     });
   });
   return Object.values(m).sort((a, b) => b.days - a.days || b.trips - a.trips);
@@ -2921,19 +3283,27 @@ function paintCountries(stats, only) {
   });
 }
 function drawStaticArcs() {
-  const arcs = $("mArcs"), dots = $("mDots"), seen = {};
+  const arcs = $("mArcs"), dots = $("mDots"), seen = {}, fly = {}, ground = {};
   state.trips.forEach(t => {
-    if (!t.depart || isPlanned(t)) return;
-    placesFor(t).forEach(p => { if (p.cc === "GB" && p.name === "London") return; const k = p.name; seen[k] = seen[k] || { p, n: 0 }; seen[k].n++; });
+    if (!t.depart || isPlanned(t)) return; const L = legsFor(t), once = new Set();
+    placesFor(t).forEach(p => { if (p.cc === "GB" && p.name === "London") return; const k = p.name; seen[k] = seen[k] || { p, n: 0 }; seen[k].n++; if (!L) { fly[k] = fly[k] || { p, n: 0 }; fly[k].n++; } });
+    (L || []).forEach(l => {                 // a trip with a route shows the way you really went
+      const home = l.a === HOME || l.b === HOME, far = l.b === HOME ? l.a : l.b, k = home && l.by === "plane" ? far.name : l.by + "|" + [l.a.name, l.b.name].sort().join("|"); if (once.has(k)) return; once.add(k);
+      if (home && l.by === "plane") { fly[k] = fly[k] || { p: far, n: 0 }; fly[k].n++; } else ground[k] = l;
+    });
   });
   const h = project(HOME.lon, HOME.lat);
   let a = "", d = "";
-  Object.values(seen).forEach(({ p, n }) => {
+  Object.values(fly).forEach(({ p, n }) => {
     const q = project(p.lon, p.lat);
     a += '<path class="arc" d="' + arcD(h, q) + '" style="stroke-width:' + Math.min(3.2, .9 + .45 * n).toFixed(2) + 'px"/>';
+  });
+  Object.values(seen).forEach(({ p, n }) => {
+    const q = project(p.lon, p.lat);
     d += '<circle class="dot" data-r="' + Math.min(5.5, 2.4 + .5 * n).toFixed(1) + '" cx="' + q[0].toFixed(2) + '" cy="' + q[1].toFixed(2) + '" r="1"><title>' + esc(p.name) + " (" + plural(n, "visit") + ")</title></circle>";
   });
-  arcs.innerHTML = a; dots.innerHTML = d; sizeMarks();
+  const G = Object.values(ground); arcs.innerHTML = a + G.map(l => legMarkup(l.by)).join(""); arcs.querySelectorAll(".leg").forEach((g, i) => setLeg(g, project(G[i].a.lon, G[i].a.lat), project(G[i].b.lon, G[i].b.lat), G[i].by));
+  dots.innerHTML = d; sizeMarks();
 }
 function renderMap(r) {
   if (!mapReady) buildMap();
@@ -2950,6 +3320,7 @@ function renderMap(r) {
   $("cAside").textContent = "Days counted as the Home Office does";
   $("countryList").innerHTML = countryStats.map(s => '<button type="button" class="crow" data-cc="' + s.cc + '"><span class="flag">' + flagEmoji(s.cc) + '</span><span class="nm">' + esc(countryName(s.cc)) + "</span>" +
     '<span class="n"><b>' + Math.round(s.days) + "</b>" + plural(s.trips, "trip") + '</span><span class="bar"><i style="width:' + (s.days / max * 100).toFixed(1) + '%"></i></span></button>').join("");
+  if (!past.length) $("countryList").innerHTML = '<div class="empty">' + icon("passport") + "<div>" + (needStart() ? emptyHere() : "Your countries appear here as you add trips.") + "</div></div>";
   if (!playing) { $("tickYear").textContent = ""; $("tickCap").textContent = ""; $("tickCap").style.display = "none"; }
   $("playBtn").innerHTML = playing ? (paused ? icon("play") + "Resume" : icon("pause") + "Pause") : icon("play") + "Replay my travels";
 }
@@ -2957,19 +3328,20 @@ function renderMap(r) {
 /* replay: every trip in order, a plane flying out from London */
 function wait(ms) { return new Promise(res => setTimeout(res, ms)); }
 async function untilResumed(run) { while (paused && run === replayRun) await wait(120); }
-function flyAlong(path, a, b, ms, run) {      // the line grows from a to b with the plane at its tip
+function flyAlong(path, a, b, ms, run, by) {  // the line grows from a to b with the plane (or the bus, the train...) at its tip
+  by = by || "plane"; $("mPlane").dataset.by = by; const put = k => (by === "plane" ? path.setAttribute("d", arcD(a, b, k)) : setLeg(path, a, b, by, k));
   return new Promise(res => {
     const t0 = performance.now();
     let pausedAt = 0, lost = 0;
     const step = now => {
-      if (run !== replayRun || skipReplay) { path.setAttribute("d", arcD(a, b)); return res(); }
+      if (run !== replayRun || skipReplay) { put(1); return res(); }
       if (paused) { if (!pausedAt) pausedAt = now; requestAnimationFrame(step); return; }
       if (pausedAt) { lost += now - pausedAt; pausedAt = 0; }
       const k = Math.min(1, (now - t0 - lost) / ms), e = 1 - Math.pow(1 - k, 2.2);
-      path.setAttribute("d", arcD(a, b, Math.max(0.001, e)));
-      const p = arcAt(a, b, e);
+      put(Math.max(0.001, e));
+      const p = arcAt(a, b, e, BOW[by]);
       placePlane(p[0], p[1], p[2]);
-      if (k < 1) requestAnimationFrame(step); else { path.setAttribute("d", arcD(a, b)); res(); }
+      if (k < 1) requestAnimationFrame(step); else { put(1); res(); }
     };
     requestAnimationFrame(step);
   });
@@ -3018,24 +3390,24 @@ async function replay() {
     else if (!far && view !== "europe") { await tweenVB(viewBoxFor("europe"), 650); view = "europe"; }
     $("tickYear").textContent = dep.getFullYear();
     $("tickCap").textContent = (flagFor(t.destination) + " " + (t.destination || pts[0].name) + ", " + MON[dep.getMonth()] + " " + dep.getFullYear() + ": " + plural(tripDays(t), "day")).trim();
-    let prev = h;
-    for (let i = 0; i < pts.length; i++) {
-      const q = project(pts[i].lon, pts[i].lat);
-      const path = document.createElementNS(NS, "path");
-      path.setAttribute("class", "arc live"); path.setAttribute("d", arcD(prev, q, 0.001));
-      $("mArcs").appendChild(path);
-      await flyAlong(path, prev, q, Math.max(140, legMs(prev, q) * pace), run);
-      path.setAttribute("class", "arc");
+    let prev = h; const L = legsFor(t), steps = L ? L.map(l => ({ by: l.by, p: l.b })) : pts.map(p => ({ by: "plane", p })), cap = $("tickCap").textContent;
+    for (let i = 0; i < steps.length; i++) {
+      const { by, p: at } = steps[i], q = project(at.lon, at.lat), air = by === "plane", path = document.createElementNS(NS, air ? "path" : "g"), home = at === HOME;
+      if (air) { path.setAttribute("class", "arc live"); path.setAttribute("d", arcD(prev, q, 0.001)); }
+      else { path.setAttribute("class", "leg by-" + by); for (let k = 1; k < (by === "train" ? 3 : 2); k++) { const x = document.createElementNS(NS, "path"); x.setAttribute("class", "l" + k); path.appendChild(x); } }
+      $("mArcs").appendChild(path); if (!air) $("tickCap").textContent = MODES[by] + (home ? " home" : " to " + at.name);
+      await flyAlong(path, prev, q, air ? Math.max(140, legMs(prev, q) * pace * (home ? .7 : 1)) : Math.max(620, legMs(prev, q) * pace), run, by);
+      if (air) path.setAttribute("class", home ? "arc back" : "arc"); else $("tickCap").textContent = cap;
+      if (home) break;
       const dot = document.createElementNS(NS, "circle");
       dot.setAttribute("class", "dot"); dot.dataset.r = "3.2"; dot.setAttribute("cx", q[0]); dot.setAttribute("cy", q[1]); $("mDots").appendChild(dot); sizeMarks();
       if (i === 0 && !skipReplay) popStamp(t, q[0], q[1]);
-      if (pts[i].cc !== "GB") visited.add(pts[i].cc);
+      if (at.cc && at.cc !== "GB") visited.add(at.cc);
       tripCountries(t).forEach(c => visited.add(c));
       paintCountries(stats, visited);
       prev = q;
     }
-    const back = document.createElementNS(NS, "path");
-    back.setAttribute("class", "arc back"); back.setAttribute("d", arcD(prev, h)); $("mArcs").appendChild(back);
+    if (!L) { const back = document.createElementNS(NS, "path"); back.setAttribute("class", "arc back"); back.setAttribute("d", arcD(prev, h)); $("mArcs").appendChild(back); }
     placePlane(h[0], h[1], 0);
     days += tripDays(t); n++;
     if (!skipReplay) await wait(Math.max(60, 160 * pace));
@@ -3127,10 +3499,10 @@ async function unpackPhotos(o) {
 function csvCell(v) { v = (v == null ? "" : String(v)); return '"' + v.replace(/"/g, '""') + '"'; }
 function exportCSV() {
   const r = compute();
-  const rows = [["Destination", "Places", "Reason", "Left UK", "Returned", "Days outside UK", "In 5-year window", "Passport stamps", "Boarding pass", "Booking"]];
+  const rows = [["Destination", "Places", "Reason", "Left UK", "Returned", "Days outside UK", "In 5-year window", "Passport stamps", "Boarding pass", "Booking", "Route"]];
   [...state.trips].sort((a, b) => (a.depart || "").localeCompare(b.depart || "")).forEach(t => {
     const ev = t.evidence || {};
-    rows.push([t.destination, t.notes, t.reason, t.depart, t.return || (t.depart ? "still abroad" : ""), tripDays(t), inWindow(t, r) ? "Yes" : "No", ev.stamp ? "Yes" : "No", ev.boarding ? "Yes" : "No", ev.booking ? "Yes" : "No"]);
+    rows.push([t.destination, t.notes, t.reason, t.depart, t.return || (t.depart ? "still abroad" : ""), tripDays(t), inWindow(t, r) ? "Yes" : "No", ev.stamp ? "Yes" : "No", ev.boarding ? "Yes" : "No", ev.booking ? "Yes" : "No", routeText(t)]);
   });
   shareOrDownload("uk-absences-" + fmtISO(today()) + ".csv", "\uFEFF" + rows.map(row => row.map(csvCell).join(",")).join("\r\n"), "text/csv;charset=utf-8;");
 }
@@ -3144,7 +3516,7 @@ function buildPrintReport() {
     const dep = parseD(t.depart), ret = t.return ? parseD(t.return) : null;
     const evList = EVIDENCE.filter(e => t.evidence && t.evidence[e.key]).map(e => e.short);
     rows += "<tr><td>" + (i + 1) + "</td><td>" + esc(t.destination || "\u2014") + (dep > tdy ? " (planned)" : "") + "</td><td>" + fmtShort(dep) + "</td><td>" + (ret ? fmtShort(ret) : "still abroad") +
-      '</td><td class="pr-num">' + days + "</td><td>" + (evList.length === EVIDENCE.length ? "All" : (evList.join(", ") || "\u2014")) + "</td><td>" + esc([t.reason, t.notes].filter(Boolean).join(" \u2014 ") || "\u2014") + "</td></tr>";
+      '</td><td class="pr-num">' + days + "</td><td>" + (evList.length === EVIDENCE.length ? "All" : (evList.join(", ") || "\u2014")) + "</td><td>" + esc([t.reason, routeText(t) || t.notes].filter(Boolean).join(" \u2014 ") || "\u2014") + "</td></tr>";
   });
   if (!sorted.length) rows = '<tr><td colspan="7">No trips in the 5 years</td></tr>';
   const rel = sorted.filter(t => parseD(t.depart) <= tdy), ready = rel.filter(t => evCount(t) === EVIDENCE.length).length;
@@ -3307,7 +3679,7 @@ function compareTrips(list) {                // which of these are missing here,
     if (!best) { if (!gone.has(s.depart + "|" + s.return) && !state.gone[s.id]) add.push(s); else left++; return; }
     used.add(best.id);
     if (best.depart !== s.depart || (best.return || "") !== s.return || (best.destination || "").trim() !== s.destination) differ.push({ t: best, s });
-    else if ((!best.reason && s.reason) || notesGrow(best.notes, s.notes)) fill.push({ t: best, s });
+    else if ((!best.reason && s.reason) || notesGrow(best.notes, s.notes) || (s.route && s.route.length && !best.route.length)) fill.push({ t: best, s });
   });
   return { add, differ, fill, left };
 }
@@ -3320,7 +3692,7 @@ function bringIn(list, from) {               // returns what happened, in words.
       m.differ.forEach(x => { x.t.depart = x.s.depart; x.t.return = x.s.return; x.t.destination = x.s.destination; if (!x.t.reason) x.t.reason = x.s.reason; if (x.s.notes) x.t.notes = x.s.notes; updated++; });
     }
   }
-  m.fill.forEach(x => { if (!x.t.reason) x.t.reason = x.s.reason; if (notesGrow(x.t.notes, x.s.notes)) x.t.notes = x.s.notes; });
+  m.fill.forEach(x => { if (!x.t.reason) x.t.reason = x.s.reason; if (notesGrow(x.t.notes, x.s.notes)) x.t.notes = x.s.notes; if (x.s.route && x.s.route.length && !x.t.route.length) x.t.route = x.s.route; });
   m.add.forEach(s => { state.trips.push(normTrip(JSON.parse(JSON.stringify(s)))); justLoaded.add(s.id); });
   placeCache.clear(); save(); justLoaded.clear(); renderAll();
   const msg = [], part = (n, what) => msg.push((msg.length ? n : plural(n, "trip")) + " " + what);
@@ -3368,12 +3740,12 @@ function buildXLSX() {
 
   const row = (n, cells, h) => '<row r="' + n + '"' + (h ? ' ht="' + h + '" customHeight="1"' : "") + ">" + cells.join("") + "</row>";
   const list = [...state.trips].filter(t => t.depart).sort((a, b) => a.depart.localeCompare(b.depart));
-  const heads = ["#", "Country", "Cities / other countries", "Reason", "Left the UK", "Returned to UK", "Days outside", "In 5-year window?", "Passport stamp", "Boarding pass", "Booking"];
+  const heads = ["#", "Country", "Cities / other countries", "Reason", "Left the UK", "Returned to UK", "Days outside", "In 5-year window?", "Passport stamp", "Boarding pass", "Booking", "Route"];
   const T = [row(1, [cell(1, 1, "Trips outside the UK", 1)], 28), row(2, [cell(1, 2, "From the UK Days app, " + fmtDate(tdy) + ". Days are whole days abroad: the days you fly out and back don't count.", 2)]), row(4, heads.map((h, i) => cell(i + 1, 4, h, 3)), 32)];
   list.forEach((t, i) => {
     const n = 5 + i, dep = parseD(t.depart), ret = t.return ? parseD(t.return) : null, ev = t.evidence || {}, yes = b => (b ? "Yes" : "No"), cautious = S.method === "inclusive";
     T.push(row(n, [cell(1, n, i + 1, 6), cell(2, n, t.destination, 4), cell(3, n, t.notes, 4), cell(4, n, t.reason, 4), cell(5, n, xlDate(dep), 5), ret ? cell(6, n, xlDate(ret), 5) : cell(6, n, "still abroad", 7),
-      cell(7, n, { f: "MAX(0,IF(ISNUMBER(F" + n + "),F" + n + ",TODAY())-E" + n + (cautious ? ")" : "-1)"), v: tripDays(t) }, 6), cell(8, n, yes(inWindow(t, r)), 7), cell(9, n, yes(ev.stamp), 7), cell(10, n, yes(ev.boarding), 7), cell(11, n, yes(ev.booking), 7)]));
+      cell(7, n, { f: "MAX(0,IF(ISNUMBER(F" + n + "),F" + n + ",TODAY())-E" + n + (cautious ? ")" : "-1)"), v: tripDays(t) }, 6), cell(8, n, yes(inWindow(t, r)), 7), cell(9, n, yes(ev.stamp), 7), cell(10, n, yes(ev.boarding), 7), cell(11, n, yes(ev.booking), 7), cell(12, n, routeText(t), 4)]));
   });
   const last = 4 + Math.max(1, list.length), good = r.status.cls === "ok" ? 11 : r.status.cls === "danger" ? 12 : 9;
   const info = [["Planned application date", xlDate(r.apply), 10], ["Days outside the UK, 12 months before applying", r.w12 + " of " + r.lim12, 9], ["Days outside the UK, 5 years before applying", r.w5 + " of " + r.lim5, 9],
@@ -3385,11 +3757,11 @@ function buildXLSX() {
   return zipStore([
     ["[Content_Types].xml", '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Types xmlns="' + W + 'package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'],
     ["_rels/.rels", '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="' + W + 'package/2006/relationships"><Relationship Id="rId1" Type="' + rel + '/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
-    ["xl/workbook.xml", '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<workbook xmlns="' + W + 'spreadsheetml/2006/main" xmlns:r="' + rel + '"><sheets><sheet name="Summary" sheetId="1" r:id="rId1"/><sheet name="Trips" sheetId="2" r:id="rId2"/></sheets><definedNames><definedName name="_xlnm._FilterDatabase" localSheetId="1" hidden="1">Trips!$A$4:$K$' + last + '</definedName><definedName name="_xlnm.Print_Titles" localSheetId="1">Trips!$4:$4</definedName></definedNames><calcPr calcId="0" fullCalcOnLoad="1"/></workbook>'],
+    ["xl/workbook.xml", '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<workbook xmlns="' + W + 'spreadsheetml/2006/main" xmlns:r="' + rel + '"><sheets><sheet name="Summary" sheetId="1" r:id="rId1"/><sheet name="Trips" sheetId="2" r:id="rId2"/></sheets><definedNames><definedName name="_xlnm._FilterDatabase" localSheetId="1" hidden="1">Trips!$A$4:$L$' + last + '</definedName><definedName name="_xlnm.Print_Titles" localSheetId="1">Trips!$4:$4</definedName></definedNames><calcPr calcId="0" fullCalcOnLoad="1"/></workbook>'],
     ["xl/_rels/workbook.xml.rels", '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="' + W + 'package/2006/relationships"><Relationship Id="rId1" Type="' + rel + '/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="' + rel + '/worksheet" Target="worksheets/sheet2.xml"/><Relationship Id="rId3" Type="' + rel + '/styles" Target="styles.xml"/></Relationships>'],
     ["xl/styles.xml", styles],
     ["xl/worksheets/sheet1.xml", sheetXML([52, 34], M)],
-    ["xl/worksheets/sheet2.xml", sheetXML([5, 24, 36, 20, 13, 16, 10, 12, 11, 11, 10], T, '<autoFilter ref="A4:K' + last + '"/>', '<pane ySplit="4" topLeftCell="A5" activePane="bottomLeft" state="frozen"/>')]
+    ["xl/worksheets/sheet2.xml", sheetXML([5, 24, 36, 20, 13, 16, 10, 12, 11, 11, 10, 48], T, '<autoFilter ref="A4:L' + last + '"/>', '<pane ySplit="4" topLeftCell="A5" activePane="bottomLeft" state="frozen"/>')]
   ]);
 }
 
@@ -3476,11 +3848,11 @@ async function readTracker(file) {           // { trips, start, granted }: finds
     const h = rows.findIndex(r => { const v = Object.values(r).map(String); return v.some(x => /^(left( the)? uk|departure|departed)/i.test(x)) && v.some(x => /^(returned|back in|return)/i.test(x)); });
     if (h < 0) continue;
     const col = re => +Object.keys(rows[h]).find(k => re.test(String(rows[h][k])));
-    const C = { a: col(/^(left|depart)/i), b: col(/^(returned|back in|return)/i), d: col(/^(country|destination)/i), p: col(/^(cities|places)/i), r: col(/^(reason|why)/i), stamp: col(/stamp/i), boarding: col(/boarding/i), booking: col(/^booking/i) };
+    const C = { a: col(/^(left|depart)/i), b: col(/^(returned|back in|return)/i), d: col(/^(country|destination)/i), p: col(/^(cities|places)/i), r: col(/^(reason|why)/i), stamp: col(/stamp/i), boarding: col(/boarding/i), booking: col(/^booking/i), route: col(/^route/i) };
     rows.slice(h + 1).forEach(r => {
       if (/^e\.g/i.test(String(r[1] || ""))) return;
       const a = day(r[C.a]), b = day(r[C.b]); if (!a) return;
-      const t = { depart: a, return: b, destination: String(r[C.d] || "").trim(), notes: String(r[C.p] || "").trim(), reason: String(r[C.r] || "").trim(), evidence: { stamp: yes(r[C.stamp]), boarding: yes(r[C.boarding]), booking: yes(r[C.booking]) } };
+      const t = { depart: a, return: b, destination: String(r[C.d] || "").trim(), notes: String(r[C.p] || "").trim(), reason: String(r[C.r] || "").trim(), evidence: { stamp: yes(r[C.stamp]), boarding: yes(r[C.boarding]), booking: yes(r[C.booking]) }, route: readRoute(r[C.route]) };
       t.id = "x" + hashStr(a + "|" + b + "|" + t.destination).toString(36); res.trips.push(t);
     });
   }
@@ -3592,7 +3964,7 @@ function mergeIn(R) {                        // R: what another device or the sp
     const r = R.trips[id]; if (!r) return;
     const theirs = fromCloud(r, id), ours = mine.get(id);
     theirs.u = theirs.u || 0;
-    if (ours) { if (r.memo === undefined) theirs.memo = ours.memo; if (r.ph === undefined) theirs.photos = ours.photos; }   // the spreadsheet knows nothing about postcards
+    if (ours) { if (r.memo === undefined) theirs.memo = ours.memo; if (r.ph === undefined) theirs.photos = ours.photos; if (r.rt === undefined) theirs.route = ours.route; }   // the spreadsheet knows nothing about postcards and routes
     if (!ours) { state.trips.push(theirs); mine.set(id, theirs); }
     else if (newerTrip(ours, theirs) === theirs) Object.assign(ours, theirs);
   });
@@ -3612,7 +3984,7 @@ function mergeIn(R) {                        // R: what another device or the sp
   takeShadow(); store();
   return changed;
 }
-const fromCloud = (r, id) => normTrip(Object.assign({}, r, { id, photos: r.ph }));
+const fromCloud = (r, id) => normTrip(Object.assign({}, r, { id, photos: r.ph, route: r.rt }));
 function tripsPrint() { return state.trips.map(t => t.id + tripBody(t) + t.u).sort().join("\n"); }
 function joinDoubles() {
   const list = [...state.trips].sort((a, b) => (a.id < b.id ? -1 : 1)), drop = new Set();
@@ -3624,7 +3996,7 @@ function joinDoubles() {
       // typed before sync existed, so nobody knows which is newer: trust the copy from the checked spreadsheet
       const old = (a.u || 0) <= 1 && (b.u || 0) <= 1, win = old && fromTracker(a.id) ? a : old && fromTracker(b.id) ? b : newerTrip(a, b), lose = win === a ? b : a;
       const top = Math.max(a.u || 0, b.u || 0) + 1;
-      Object.assign(a, { destination: win.destination, depart: win.depart, return: win.return, reason: win.reason || lose.reason, notes: win.notes || lose.notes, memo: win.memo || lose.memo, photos: tidyPhotos((win.photos || []).concat((lose.photos || []).filter(p => !(win.photos || []).some(q => q.id === p.id)))) });
+      Object.assign(a, { destination: win.destination, depart: win.depart, return: win.return, reason: win.reason || lose.reason, notes: win.notes || lose.notes, memo: win.memo || lose.memo, route: win.route.length ? win.route : lose.route, photos: tidyPhotos((win.photos || []).concat((lose.photos || []).filter(p => !(win.photos || []).some(q => q.id === p.id)))) });
       EVIDENCE.forEach(e => { if (b.evidence[e.key]) a.evidence[e.key] = true; });
       a.u = top; state.gone[b.id] = Math.max(state.gone[b.id] || 0, top); drop.add(b.id);
     }
@@ -3646,7 +4018,7 @@ const inPreview = (() => { try { return !/^https?:$/.test(location.protocol) || 
 function readConfig(text) {                  // a pasted Firebase config, a setup link from the other device, or just the two values
   const t = String(text || ""), code = /ukd1_([A-Za-z0-9_-]+)/.exec(t);
   if (code) { try { const o = JSON.parse(decodeURIComponent(escape(atob(code[1].replace(/-/g, "+").replace(/_/g, "/"))))); if (o.k && o.d) return { apiKey: o.k, db: o.d, email: o.e || "", link: o.s || null }; } catch (e) {} }
-  const key = /["']?apiKey["']?\s*[:=]\s*["']([A-Za-z0-9_-]{20,})["']/.exec(t) || /\b(AIza[A-Za-z0-9_-]{20,})/.exec(t);
+  const key = /["']?apiKey["']?\s*[:=]\s*["']([A-Za-z0-9_-]{20,})["']/.exec(t) || /(AIza[A-Za-z0-9_-]{35})/.exec(t) || /\b(AIza[A-Za-z0-9_-]{20,})/.exec(t);   // a key is 39 characters, so it still reads right when the address is pasted straight after it
   const db = /(https:\/\/[a-z0-9-]+\.firebaseio\.com|https:\/\/[a-z0-9-]+\.[a-z0-9-]+\.firebasedatabase\.app)/i.exec(t);
   return { apiKey: key ? key[1] : "", db: db ? db[1] : "", email: "" };
 }
@@ -3763,7 +4135,7 @@ function welcome(fresh) {
   toast((fresh[0].destination || "A trip").split(",")[0] + " just landed from " + from);
 }
 let afterMerge = () => {};
-const cloudTrip = t => ({ destination: t.destination, depart: t.depart, return: t.return, reason: t.reason, notes: t.notes, evidence: t.evidence, memo: t.memo || "", ph: JSON.stringify(t.photos || []), u: t.u || 0 });
+const cloudTrip = t => ({ destination: t.destination, depart: t.depart, return: t.return, reason: t.reason, notes: t.notes, evidence: t.evidence, memo: t.memo || "", ph: JSON.stringify(t.photos || []), rt: t.route && t.route.length ? JSON.stringify(t.route) : "", u: t.u || 0 });
 function cloudDiff() {                       // only what's newer here than in the cloud
   const C = sync.cloud || {}, p = {}, at = (o, k) => (o && o[k]) || null;
   state.trips.forEach(t => { const r = at(C.trips, t.id); if (!r || (+r.u || 0) < (t.u || 0) || ((+r.u || 0) === (t.u || 0) && tripBody(fromCloud(r, t.id)) !== tripBody(t))) p["trips/" + t.id] = cloudTrip(t); });
@@ -4064,7 +4436,7 @@ function go(tab, push) {
   if (view === "start") renderStart(); else if (view === "home" && firstHome) renderHome(compute());
   if (tab === "map") {
     renderMap(compute());
-    if (!ui.replayed && !reduceMotion()) { ui.replayed = 1; saveUI(); setTimeout(replay, 600); }
+    if (!ui.replayed && !reduceMotion() && state.trips.some(t => t.depart && !isPlanned(t))) { ui.replayed = 1; saveUI(); setTimeout(replay, 600); }
     else setVB(viewBoxFor(mapView));
   }
 }
@@ -4095,7 +4467,7 @@ document.addEventListener("click", e => {
   if (d.z) return setMapView(d.z);
   if (d.reason) { sheetReason = sheetReason === d.reason ? "" : d.reason; renderChips(); return; }
   if (d.ev) { sheetEv[d.ev] = !sheetEv[d.ev]; renderChips(); return; }
-  if (d.cc && el.closest("#destSuggest")) { $("fDest").value = countryName(d.cc); $("destSuggest").classList.remove("show"); updateDest(); updateImpact(); $("fNotes").focus(); return; }
+  if (d.cc && el.closest("#destSuggest")) { $("fDest").value = countryName(d.cc); $("destSuggest").classList.remove("show"); updateDest(); updateImpact(); if (!rt) $("fNotes").focus(); return; }
   if (d.cc && el.classList.contains("crow")) {
     const s = countryStats && countryStats.find(x => x.cc === d.cc);
     document.querySelectorAll("#mapSvg .land.sel").forEach(x => x.classList.remove("sel"));
@@ -4115,6 +4487,7 @@ document.addEventListener("click", e => {
     if (a.indexOf("pc") === 0) return cardAct(a);
     if (a.indexOf("bp") === 0) return boardAct(a);
     if (a.indexOf("rv") === 0) return reviewAct(a);
+    if (a.indexOf("rt") === 0) return rtAct(a);
     if (a === "lamp") return setLights(!uv.on);
     if (a === "shoot") return $("fPhotos").click();
     if (a.indexOf("unshot:") === 0) { const id = a.slice(7); sheetBin = sheetBin.concat(sheetPhotos.filter(p => p.id === id)); sheetPhotos = sheetPhotos.filter(p => p.id !== id); return renderShots(); }
@@ -4151,8 +4524,8 @@ $("fab").addEventListener("click", () => openTrip(null));
 $("playBtn").addEventListener("click", replay);
 $("sheetX").addEventListener("click", closeTrip); $("cancelBtn").addEventListener("click", closeTrip); $("scrim").addEventListener("click", closeTrip);
 $("saveBtn").addEventListener("click", saveTrip); $("deleteBtn").addEventListener("click", deleteTrip);
-$("fOngoing").addEventListener("change", e => { $("returnField").style.visibility = e.target.checked ? "hidden" : "visible"; updateImpact(); });
-["fDepart", "fReturn", "fDest", "fNotes"].forEach(id => $(id).addEventListener("input", () => { if (id === "fDest") updateDest(); updateImpact(); }));
+$("fOngoing").addEventListener("change", e => { $("returnField").style.visibility = e.target.checked ? "hidden" : "visible"; if (rt) rtList(); updateImpact(); });
+["fDepart", "fReturn", "fDest", "fNotes"].forEach(id => $(id).addEventListener("input", () => { if (id === "fDest") updateDest(); if (rt && /^f(Depart|Return)$/.test(id)) rtList(); updateImpact(); }));
 $("fDest").addEventListener("focus", updateDest);
 $("fDest").addEventListener("blur", () => setTimeout(() => $("destSuggest").classList.remove("show"), 180));
 $("fPhotos").addEventListener("change", e => { const f = [...e.target.files]; e.target.value = ""; if (f.length) addShots(f); });
@@ -4205,7 +4578,7 @@ window.addEventListener("hashchange", () => { if (meetLink(location.hash)) retur
   renderAll();
   const h = location.hash.slice(1);
   if (h && !startCode && h !== "home" && !/^(setup|my)=/.test(h)) go(h, false);
-  initSync(); initSheet(); initCards(); initBlacklight(); initBoarding(); initReview(); setTimeout(sweepPhotos, 6000);
+  initSync(); initSheet(); initCards(); initBlacklight(); initBoarding(); initReview(); initRoute(); setTimeout(sweepPhotos, 6000);
 })();
 
 </script>

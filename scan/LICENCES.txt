@@ -1,4 +1,7 @@
-Files in this folder are only loaded when you scan a boarding pass.
+Files in this folder are only loaded when they're needed: towns.js when you add a route to a trip, the others when you scan a boarding pass.
+
+towns.js: town names and positions from GeoNames (https://www.geonames.org), licensed under Creative Commons Attribution 4.0
+(https://creativecommons.org/licenses/by/4.0/). Shortened: smaller towns left out, positions rounded.
 
 airports.js: from OurAirports (https://ourairports.com/data/), released into the public domain.
 
