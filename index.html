@@ -846,6 +846,49 @@ span.uv.pop svg{animation:uvpop .7s cubic-bezier(.2,1.5,.4,1);}
 .trip-route .ic{width:16px; height:16px; color:var(--gold);}
 .empty-go{margin-top:14px; min-width:190px;}
 
+/* ---------- the story video maker ---------- */
+.fm-mini{display:grid; place-items:center; border-radius:9px; background:#0B1837; box-shadow:inset 0 0 0 1.5px rgba(240,212,137,.7); width:32px; height:46px; margin:0 7px;} .fm-mini svg{width:20px; height:20px;}
+.fm-mini i{display:none;}
+.fm{position:fixed; inset:0; z-index:96; color:#F3F5F9; background:#0A1329; display:grid; grid-template:auto minmax(0, 1fr) minmax(0, 40vh) auto / minmax(0, 1fr); padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom); --gold:#E0BD63; --muted:#AEBBD6; --leaf:#12203F; --leaf-2:#0E1932; --line:#263A66; --line-2:#3B5287; --text:#F3F5F9; --ink:#F0D489; --ink-2:#F0D489; --green:#2E9B70; color-scheme:dark;}
+.fm[hidden]{display:none;}
+.fm-top{display:flex; align-items:center; justify-content:space-between; padding:6px 10px 6px 18px;}
+.fm-top h2{margin:0; font-family:var(--cond); font-weight:600; font-size:26px;}
+.fm-view{min-height:0; display:flex; flex-direction:column; align-items:center; gap:4px; container-type:size;}
+.fm-frame{position:relative; height:min(100cqh - 34px, 100cqw * 16 / 9); aspect-ratio:9/16; border-radius:14px; overflow:hidden; background:#050B1D; box-shadow:0 0 0 1px rgba(174,187,214,.28), 0 18px 44px rgba(0,0,0,.45);}
+.fm-frame canvas{display:block; width:100%; height:100%; cursor:pointer;}
+.fm-pp{position:absolute; right:8px; bottom:8px; width:44px; height:44px; border-radius:50%; background:rgba(5,11,29,.66); display:grid; place-items:center;} .fm-pp .ic{width:20px; height:20px; fill:currentColor;}
+.fm.still:not(.ready) .fm-pp{right:auto; left:50%; bottom:auto; top:50%; width:64px; height:64px; margin:-32px 0 0 -32px; background:#F0D489; color:#12254A;} .fm.still:not(.ready) .fm-pp .ic{width:28px; height:28px; margin-left:3px;}
+.fm-load{position:absolute; inset:0; display:grid; place-items:center; font-size:15px; color:#AEBBD6; background:#050B1D;} .fm-load[hidden]{display:none;}
+.fm input[type=range]{-webkit-appearance:none; appearance:none; width:100%; height:30px; margin:0; background:none; cursor:pointer;}
+.fm input[type=range]::-webkit-slider-runnable-track{height:6px; border-radius:3px; background:#2B4274;} .fm input[type=range]::-moz-range-track{height:6px; border-radius:3px; background:#2B4274;}
+.fm input[type=range]::-webkit-slider-thumb{-webkit-appearance:none; width:28px; height:28px; margin-top:-11px; border-radius:50%; background:#F0D489; border:0; box-shadow:0 2px 8px rgba(0,0,0,.4);} .fm input[type=range]::-moz-range-thumb{width:28px; height:28px; border-radius:50%; background:#F0D489; border:0;}
+.fm input.fm-scrub{width:min(100cqw - 48px, (100cqh - 34px) * 9 / 16); min-width:200px;} .fm input.fm-scrub::-webkit-slider-runnable-track{height:3px;} .fm input.fm-scrub::-webkit-slider-thumb{width:14px; height:14px; margin-top:-5.5px; background:#fff;} .fm input.fm-scrub::-moz-range-thumb{width:14px; height:14px; background:#fff;}
+.fm-panel{overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; padding:4px 18px 14px; border-top:1px solid #1D2F58;}
+.fm-box{padding:12px 0; border-bottom:1px solid #1D2F58;} .fm-box:last-child{border-bottom:0;} .fm-box[hidden]{display:none;}
+.fm-row{display:flex; align-items:center; justify-content:space-between; gap:14px; font-weight:600; font-size:17px;} .fm-row output{font-family:var(--cond); font-weight:600; font-size:24px; color:#F0D489;} .fm-row.dull{opacity:.55;}
+.fm-slide{display:flex; align-items:center; gap:12px; margin-top:4px; font-size:14px; color:#AEBBD6;}
+.fm-note{margin:4px 0 0; font-size:14.5px; line-height:1.35; color:#AEBBD6;} .fm-note:empty{display:none;}
+.fm-tap{display:block; width:100%; margin-top:10px; padding:13px 16px; min-height:64px; border-radius:14px; text-align:left; border:1.5px solid #3B5287; background:#0E1B38; touch-action:manipulation; -webkit-user-select:none; user-select:none;}
+.fm-tap b{display:block; font-size:16px;} .fm-tap small{display:block; margin-top:2px; font-size:14.5px; line-height:1.35; color:#AEBBD6;} .fm-tap.on{border-color:#F0D489;} .fm-tap.on small{color:#F0D489;} .fm-tap.hit{animation:fmHit .22s ease-out;}
+@keyframes fmHit{from{background:#F0D489; transform:scale(.985);} to{background:#0E1B38; transform:none;}}
+.fm-leg{display:flex; align-items:center; gap:12px; width:100%; min-height:52px; padding:7px 0; text-align:left;} .fm-leg i{width:26px; height:26px; flex:none; border-radius:50%; border:1.5px solid #3B5287; display:grid; place-items:center;} .fm-leg i .ic{width:16px; height:16px; opacity:0;}
+.fm-leg.on i{background:#F0D489; border-color:#F0D489; color:#12254A;} .fm-leg.on i .ic{opacity:1; stroke-width:2.6;} .fm-leg b{display:block; font-weight:500; font-size:16px; line-height:1.3;} .fm-leg b .ic{width:18px; height:18px; margin:-3px 5px 0 0; color:#F0D489;} .fm-leg small{color:#AEBBD6; font-size:14px;} .fm-leg:not(.on) b{color:#AEBBD6;}
+.fm-list:not(:empty){margin-top:6px;}
+.fm-older{display:flex; align-items:center; gap:12px; width:100%; margin-top:10px; padding:11px 12px 11px 14px; border-radius:14px; text-align:left; background:#16284F;} .fm-older[hidden]{display:none;} .fm-older > .ic{color:#F0D489;} .fm-older > .ic:last-child{color:#AEBBD6; width:18px; height:18px;} .fm-older span{flex:1; min-width:0;} .fm-older b{display:block; font-size:16px; font-weight:600;} .fm-older small{display:block; font-size:14.5px; color:#AEBBD6;}
+.fm .chips{margin-top:8px;} .fm .inp{margin-top:8px; background:#0E1B38; border-color:#3B5287; color:#F3F5F9;}
+.fm-foot{padding:10px 18px 12px; border-top:1px solid #1D2F58;} .fm-foot .btn{background:#F0D489 !important; color:#12254A !important;} .fm-foot p{margin:7px 0 0; text-align:center; font-size:14px; color:#AEBBD6;} .fm-foot p.bad{color:#FFB4A6;}
+.fm-bar{height:8px; border-radius:4px; background:#22366A; overflow:hidden;} .fm-bar i{display:block; height:100%; width:0; background:#F0D489; transition:width .12s linear;}
+.fm-prog{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:8px; min-height:44px; font-size:15px;} .fm-stop{min-height:44px; padding:8px 14px; border-radius:12px; border:1.5px solid #3B5287; font-weight:600;}
+@media (min-width:820px){
+  .fm{grid-template:auto minmax(0, 1fr) auto / minmax(0, 1fr) 420px;} .fm-top{grid-column:1 / -1;} .fm-view{grid-row:2 / 4; padding:6px 20px 18px;} .fm-panel{border-top:0; padding:0 28px 14px 12px;} .fm-foot{border-top:0; padding:10px 28px 22px 12px;}
+}
+@media (max-height:700px) and (max-width:819px){ .fm{grid-template-rows:auto minmax(0, 1fr) minmax(0, 36vh) auto;} }
+.qr-top{display:none;} .sheet.quick .sheet-b > *{display:none;} .sheet.quick .sheet-b > .qr-top,.sheet.quick .sheet-b > #rtWrap:not([hidden]),.sheet.quick .sheet-b > #formErr{display:block;} .sheet.quick .rt-top .linkbtn{display:none;}
+.qr-top b{display:block; font-family:var(--cond); font-weight:600; font-size:25px; line-height:1.15;} .qr-top span{display:block; margin-top:2px; font-size:16px;} .qr-top small{display:block; margin:6px 0 4px; font-size:14.5px; line-height:1.35; color:var(--muted);}
+.fm-big{position:absolute; right:8px; top:8px; width:44px; height:44px; border-radius:50%; background:rgba(5,11,29,.5); display:grid; place-items:center;} .fm-big .ic{width:20px; height:20px;}
+.fm.full{grid-template:minmax(0, 1fr) / minmax(0, 1fr);} .fm.full .fm-top,.fm.full .fm-panel,.fm.full .fm-foot{display:none;} .fm.full .fm-view{grid-row:auto; padding:0; justify-content:center;} .fm.full .fm-frame{height:min(100cqh - 40px, 100cqw * 16 / 9); border-radius:10px;}
+#mNames text{font-family:var(--cond); font-weight:600; fill:var(--text); stroke:var(--leaf); paint-order:stroke; stroke-linejoin:round;}
+
 :root{--grain:url(data:image/png;base64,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);}
 #popLayer{position:absolute; inset:0; pointer-events:none; overflow:hidden;}
 
@@ -957,6 +1000,7 @@ span.uv.pop svg{animation:uvpop .7s cubic-bezier(.2,1.5,.4,1);}
     </div>
     <div class="wrap">
       <div class="stats" id="mapStats"></div>
+      <div id="filmCard"></div>
       <section class="sec" aria-labelledby="cth">
         <div class="sec-h"><h2 id="cth">Where your days went</h2><span class="aside" id="cAside"></span></div>
         <div class="clist" id="countryList"></div>
@@ -1070,6 +1114,7 @@ span.uv.pop svg{animation:uvpop .7s cubic-bezier(.2,1.5,.4,1);}
 <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
   <div class="sheet-h"><h2 id="sheetTitle">Add a trip</h2><button class="x" type="button" id="sheetX" aria-label="Close"></button></div>
   <div class="sheet-b">
+    <div class="qr-top" id="qrTop"></div>
     <button type="button" class="scan-btn" id="fScan" data-act="bpScan"><span class="scan-ic"></span><span><b>Scan a boarding pass</b><small></small></span></button>
     <label class="lab" for="fDest">Where did you go?</label>
     <div class="dest-wrap">
@@ -1143,6 +1188,31 @@ span.uv.pop svg{animation:uvpop .7s cubic-bezier(.2,1.5,.4,1);}
 <section class="rv" id="rv" role="dialog" aria-modal="true" aria-label="Your year in review" hidden>
   <div class="rv-col"><div class="rv-top"><div class="rv-barrow" id="rvBars" aria-hidden="true"></div><button class="pc-x" type="button" id="rvX" aria-label="Close"></button></div>
   <div class="rv-stage" id="rvStage"></div></div>
+</section>
+
+<!-- the story video maker -->
+<section class="fm" id="fm" role="dialog" aria-modal="true" aria-labelledby="fmHead" hidden>
+  <header class="fm-top"><h2 id="fmHead">Story video</h2><button class="pc-x" type="button" id="fmX" data-act="fmClose" aria-label="Close"></button></header>
+  <div class="fm-view">
+    <div class="fm-frame"><canvas id="fmCv" width="540" height="960" data-act="fmPlay" role="img" aria-label="Your travels, playing"></canvas><button type="button" class="fm-pp" id="fmPP" data-act="fmPlay"></button><button type="button" class="fm-big" id="fmBig" data-act="fmBig" aria-pressed="false" aria-label="Full screen"></button><span class="fm-load" id="fmLoad">Getting the map ready</span></div>
+    <input type="range" class="fm-scrub" id="fmScrub" min="0" max="1000" value="0" aria-label="Move through the video">
+  </div>
+  <div class="fm-panel" id="fmPanel">
+    <div class="fm-box">
+      <div class="fm-row"><label for="fmSpeed">Speed</label><output id="fmLen" for="fmSpeed"></output></div>
+      <div class="fm-slide"><span>Slower</span><input type="range" id="fmSpeed" min="0" max="100" step="0.5" value="50"><span>Faster</span></div>
+      <p class="fm-note" id="fmMax"></p>
+      <button type="button" class="fm-tap" id="fmTap"><b>Match a song</b><small id="fmTapNote" aria-live="polite"></small></button>
+    </div>
+    <div class="fm-box">
+      <label class="fm-row" id="fmZoomRow"><span>Zoom in on buses, trains, cars and ferries</span><span class="switch"><input type="checkbox" id="fmZoom" checked><span></span></span></label>
+      <div class="fm-list" id="fmList"></div>
+      <button type="button" class="fm-older" id="fmOlder" data-act="fmOlder" hidden></button>
+    </div>
+    <div class="fm-box" id="fmYearsBox"><div class="fm-row"><span>Years</span></div><div class="chips" id="fmYears"></div></div>
+    <div class="fm-box"><label class="fm-row" for="fmTitleIn"><span>Title</span></label><input class="inp" id="fmTitleIn" type="text" maxlength="24" placeholder="Travels so far" autocomplete="off" enterkeyhint="done"></div>
+  </div>
+  <div class="fm-foot" id="fmFoot"></div>
 </section>
 
 <!-- boarding pass scanner -->
@@ -1394,6 +1464,7 @@ const ICON_PATHS = {
   bus: '<rect x="4" y="4" width="16" height="13.5" rx="2.8"/><path d="M4 12h16M9.5 6.8h5M7.5 17.5V20M16.5 17.5V20"/><path d="M7.6 14.8h.01M16.4 14.8h.01" stroke-width="2.4"/>',
   car: '<path d="M5.1 16.8H4a1 1 0 0 1-1-1v-2.6c0-1 .7-1.8 1.7-2L6.5 11l2-3.6c.4-.7 1-1 1.8-1h3.9c.7 0 1.3.3 1.7.9l2.7 3.6c1.5.2 2.4 1.1 2.4 2.5v2.4a1 1 0 0 1-1 1h-.9M9.3 16.8h5.4M6.5 11h12"/><circle cx="7.2" cy="17" r="2.1"/><circle cx="17" cy="17" r="2.1"/>',
   ferry: '<path d="M4 13.2h16l-1.9 4.6M4 13.2l1.9 4.6M7 13.2V8.8h8.3l2.2 4.4M9.8 8.8V5.2h3v3.6"/><path d="M3 20.4c1.5 0 1.5-1 3-1s1.5 1 3 1 1.5-1 3-1 1.5 1 3 1 1.5-1 3-1 1.5 1 3 1"/>',
+  expand: '<path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/>',
   route: '<circle cx="5.8" cy="18.6" r="2.4"/><circle cx="18.2" cy="5.4" r="2.4"/><path d="M8.2 18.6h8a3.3 3.3 0 0 0 0-6.6H7.8a3.3 3.3 0 0 1 0-6.6h8"/>'
 };
 function icon(name, cls) {
@@ -2094,10 +2165,10 @@ function openTrip(id, preset) {
   $("deleteBtn").style.display = t ? "block" : "none";
   $("formErr").textContent = "";
   renderChips(); renderShots(); updateDest(); rtLoad(p); updateImpact(); scanLabel();
-  $("scrim").classList.add("show"); $("sheet").classList.add("show"); $("sheet").scrollTop = 0;
+  $("sheet").classList.remove("quick"); $("cancelBtn").textContent = "Cancel"; $("saveBtn").textContent = "Save trip"; $("scrim").classList.add("show"); $("sheet").classList.add("show"); $("sheet").scrollTop = 0;
   setTimeout(() => { if (!t) $("fDest").focus({ preventScroll: true }); }, 350);
 }
-function closeTrip() { rm.run++; $("scrim").classList.remove("show"); $("sheet").classList.remove("show"); $("destSuggest").classList.remove("show"); }
+function closeTrip(more) { if (qr.on && more !== true) return qrEnd(); rm.run++; $("scrim").classList.remove("show"); $("sheet").classList.remove("show"); $("destSuggest").classList.remove("show"); }
 function renderChips() {
   const known = REASONS.some(x => x.v === sheetReason);
   $("reasonChips").innerHTML = REASONS.map(x => '<button type="button" class="chip' + (sheetReason === x.v ? " on" : "") + '" data-reason="' + esc(x.v) + '">' + icon(x.ic) + esc(x.v) + "</button>").join("") +
@@ -2170,7 +2241,7 @@ function saveTrip() {
   }
   placeCache.clear(); binPhotos(sheetBin); sheetBin = [];
   const isNew = !editingId;
-  closeTrip(); save(); renderAll();
+  const more = qr.on; closeTrip(more); save(); renderAll(); if (more) return qrNext(true);
   if (isNew) stampSlam(t);
   toast(isNew ? "Trip saved" : "Changes saved");
 }
@@ -2333,12 +2404,18 @@ function stopNames(text) {                   // "Porto (Portugal), Spain (Vigo)"
     const found = findPlaces(base).find(x => !x[4]); return found ? found[3] : base;
   }).filter(Boolean);
 }
+const letters = s => [...normTxt(s)].sort().join(""), spelt = (typed, e) => (!e[4] && letters(typed) === letters(e[3]) ? e[3] : typed);   // two letters swapped still means that town
 function placeOf(l) {                        // where a stop is on the map
   if (l.at) return { name: l.to, label: l.to, lat: l.at[0], lon: l.at[1], cc: l.cc || "" };
-  const e = PIDX[normTxt(l.to)]; if (e && (!l.cc || l.cc === e[2])) return { name: e[4] ? l.to : e[3], label: l.to, lat: e[0], lon: e[1], cc: e[2] };
+  const e = PIDX[normTxt(l.to)]; if (e && (!l.cc || l.cc === e[2])) return { name: e[4] ? l.to : e[3], label: spelt(l.to, e), lat: e[0], lon: e[1], cc: e[2] };
   const c = l.cc && (CENTROID[l.cc] || CAPITAL[l.cc]); return { name: l.to, label: l.to, lat: c ? c[0] : null, lon: c ? c[1] : null, cc: l.cc || "", rough: true };
 }
 function guessBy(a, b) { return a && b && a.lat != null && b.lat != null && km(a, b) >= 550 ? "plane" : "bus"; }
+function likelyBy(a, b) {                    // in the form, a better guess: what you said for the same two places, then what you usually take in those countries
+  if (!a || !b || a.lat == null || b.lat == null) return "bus"; const id = (p, q) => [normTxt(p.name), normTxt(q.name)].sort().join("|"), cc = (p, q) => [p.cc, q.cc].sort().join("|"), me = id(a, b), mine = cc(a, b), usual = {}; let same = "";
+  state.trips.filter(t => t.route && t.route.length).sort((x, y) => (x.u || 0) - (y.u || 0)).forEach(t => { let p = HOME; t.route.forEach(l => { const q = l.to ? placeOf(l) : HOME; if (q.lat == null) return; if (id(p, q) === me) same = l.by; if (l.by !== "plane" && cc(p, q) === mine && km(p, q) < 550) usual[l.by] = (usual[l.by] || 0) + 1; p = q; }); });
+  return same || (guessBy(a, b) === "plane" ? "plane" : Object.keys(usual).sort((x, y) => usual[y] - usual[x])[0] || "bus");
+}
 const routeCache = new Map();
 function routeOf(t) {                        // the legs of a trip, or null if it has no route
   const R = t && t.route; if (!R || !R.length) return null;
@@ -2412,7 +2489,7 @@ function rtOpen() {
   loadTowns().then(() => { if (!rt) return; let any = false; rt.stops.forEach(s => { if (s.name && !s.cc) any = rtKnow(s) || any; }); if (any) { rtGuess(); rtDest(); if (!rtTyping()) rtShow(); } }).catch(() => {});
 }
 function rtOff() { $("fNotes").value = rt.stops.map(s => s.name.trim()).filter(Boolean).join(", "); rt = null; rtShow(); updateImpact(); }
-function rtGuess() { rt.stops.forEach((s, i) => { if (!s.set) s.by = i ? guessBy(rtPlace(rt.stops[i - 1]), rtPlace(s)) : s.by === "bus" ? "plane" : s.by; }); }
+function rtGuess() { rt.stops.forEach((s, i) => { if (!s.set) s.by = i ? likelyBy(rtPlace(rt.stops[i - 1]), rtPlace(s)) : s.by === "bus" ? "plane" : s.by; }); }
 function rtLands() { const out = []; rt.stops.forEach(s => { const p = rtPlace(s); if (p && p.cc && p.cc !== "GB" && out.indexOf(p.cc) < 0) out.push(p.cc); }); return out; }
 function rtDest() {                          // keep the country box in step, but never throw away what you typed there yourself
   const mine = rtLands(), was = $("fDest").value, toks = was.split(",").map(x => x.trim()).filter(Boolean), typed = toks.map(countryCode);
@@ -2426,7 +2503,7 @@ function rtValue() {                         // what gets saved
 function rtTyping() { const a = document.activeElement; return !!a && !!a.closest && !!a.closest("#rtLine") && a.classList.contains("rt-name"); }
 function rtFocus(i) { const el = document.querySelector('#rtLine [data-rtname="' + i + '"]'); if (el) el.focus({ preventScroll: true }); if (el) setTimeout(() => { if (document.activeElement === el) el.scrollIntoView({ block: "center", behavior: reduceMotion() ? "auto" : "smooth" }); }, 320); }
 function rtSee() {                           // bring the map into view before something runs along it
-  const m = $("rtMap").parentNode.getBoundingClientRect(), s = $("sheet"), top = s.querySelector(".sheet-h").getBoundingClientRect().bottom; if (m.top < top - 4 || m.bottom > window.innerHeight - 30) s.scrollBy({ top: m.top - top - 36, behavior: reduceMotion() ? "auto" : "smooth" });
+  if (qr.on) return; const m = $("rtMap").parentNode.getBoundingClientRect(), s = $("sheet"), top = s.querySelector(".sheet-h").getBoundingClientRect().bottom; if (m.top < top - 4 || m.bottom > window.innerHeight - 30) s.scrollBy({ top: m.top - top - 36, behavior: reduceMotion() ? "auto" : "smooth" });
 }
 function rtShow(play) {
   $("rtWrap").hidden = !rt; $("rtOpen").hidden = !!rt; $("placesField").hidden = !!rt; if (!rt) { rm.run++; return; }
@@ -2437,7 +2514,7 @@ function rtList() {
   const n = rt.stops.length, a = $("fDepart").value, b = $("fOngoing").checked ? "" : $("fReturn").value, V = rtValue(), full = rt.stops.every(s => s.name.trim()), D = V && full && a && (b || $("fOngoing").checked) ? stopDays(V, a, b) : null;
   const end = (iso, word, act) => '<li class="rt-end"><span class="rt-dot home"></span><b>UK</b><button type="button" class="rt-day' + (iso ? "" : " ask") + '" data-act="' + act + '">' + icon("calendar") + "<span>" + (iso ? word + " " + rtDay(iso) : act === "rtIn" && $("fOngoing").checked ? "Still away" : "Which day?") + "</span></button></li>";
   const leg = i => {
-    const by = i < n ? rt.stops[i].by : rt.home, s = rt.stops[i], from = i ? rt.stops[i - 1].name.trim() : "the UK", to = s ? s.name.trim() : "the UK", open = rt.pick === i;
+    const by = i < n ? rt.stops[i].by : rt.home, s = rt.stops[i], from = i ? rt.stops[i - 1].name.trim() : "the UK", to = s ? s.name.trim() : "the UK", open = rt.pick === i || (qr.on && i > 0 && i < n);
     return '<li class="rt-leg' + (open ? " open" : "") + '"><svg class="rt-rail leg by-' + by + '" viewBox="0 0 12 100" preserveAspectRatio="none" aria-hidden="true"><path class="l1" d="M6 0V100"/>' + (by === "train" ? '<path class="l2" d="M6 0V100"/>' : "") + "</svg>" +
       '<div class="rt-row"><button type="button" class="rt-by" data-act="rtBy:' + i + '" aria-expanded="' + open + '" aria-label="' + esc(MODES[by] + (from && to ? " from " + from + " to " + to : "") + ". Change it") + '">' + icon(by) + "<span>" + MODES[by] + "</span>" + icon("chev", "chev") + "</button>" +
       (i && s ? '<label class="rt-day' + (s.on ? "" : " ask") + '">' + icon("calendar") + "<span>" + (s.on ? rtDay(s.on) : "Which day?") + '</span><input type="date" data-rtday="' + i + '" value="' + esc(s.on) + '"' + (a ? ' min="' + esc(a) + '"' : "") + (b ? ' max="' + esc(b) + '"' : "") + ' aria-label="The day you went on to ' + esc(to || "the next place") + '"></label>' : "") +
@@ -2554,7 +2631,7 @@ function rmShow(play) {                      // the finished picture; "play" let
   $("rtTags").innerHTML = rm.nodes.map(n => "<span>" + esc(n.name) + "</span>").join(""); rm.nodes.forEach((n, i) => { n.el = $("rtTags").children[i]; });
   $("rtPlayBtn").hidden = !L.length; const total = L.reduce((s, l) => s + km(l.a, l.b), 0), days = "Only the day you left the UK and the day you came back change your count.";
   $("rtNote").textContent = (L.length ? "About " + (Math.round(total / 10) * 10).toLocaleString("en-GB") + " km in all. " : "") + days;
-  const go = () => { rmSet(rmView(L)); rmTags(); if (play && L.length && !reduceMotion()) rmPlay(); };
+  const go = () => { const v = rmView(L); if (v[2] < 70) fineLand("#rtMap", v); rmSet(v); rmTags(); if (play && L.length && !reduceMotion()) rmPlay(); };
   if ($("rtMap").clientWidth) go(); else requestAnimationFrame(go);
 }
 function rmEnds(l) { return [project(l.a.lon, l.a.lat), project(l.b.lon, l.b.lat)]; }
@@ -3242,11 +3319,18 @@ function placePlane(x, y, a) {
   rideAt(pl, pl.dataset.by || "plane", x, y, a, 1.05 / pxPerUnit());
 }
 
+function closeBox(L) {                       // a frame round some legs, never closer than the map can show
+  const svg = $("mapSvg"), w = svg.clientWidth || 390, h = svg.clientHeight || 520, P = L.flatMap(l => { const a = project(l.a.lon, l.a.lat), b = project(l.b.lon, l.b.lat); return [a, b, arcAt(a, b, .5, BOW[l.by])]; }), xs = P.map(p => p[0]), ys = P.map(p => p[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const s = Math.min((w - 150) / Math.max(.01, x1 - x0), (h - 230) / Math.max(.01, y1 - y0), w / 9); return [(x0 + x1) / 2 - w / s / 2, (y0 + y1) / 2 - h / s / 2, w / s, h / s];
+}
+function closeNames(L) {                     // the names of the stops, only while the map is close
+  const seen = new Set(), svg = $("mapSvg"), mid = vb[0] + vb[2] / 2, k = 1 / pxPerUnit(); $("mNames").innerHTML = (L || []).flatMap(l => [l.a, l.b]).filter(p => p !== HOME && !seen.has(p.name) && seen.add(p.name)).map(p => { const q = project(p.lon, p.lat), right = q[0] >= mid, n = p.label || p.name; return '<text x="' + (q[0] + (right ? 11 : -11) * k).toFixed(3) + '" y="' + (q[1] + 5.5 * k).toFixed(3) + '" text-anchor="' + (right ? "start" : "end") + '" style="font-size:' + (17 * k).toFixed(4) + "px; stroke-width:" + (4 * k).toFixed(4) + '">' + esc(n) + "</text>"; }).join(""); void svg;
+}
 function buildMap() {
   const svg = $("mapSvg");
   let land = "";
   (MAP.countries || []).forEach(c => { land += '<path class="land" data-cc="' + c.c + '" d="' + c.d + '"/>'; });
-  svg.innerHTML = '<g id="mLand">' + land + '</g><g id="mArcs"></g><g id="mDots"></g>' +
+  svg.innerHTML = '<g id="mLand">' + land + '</g><g id="mArcs"></g><g id="mDots"></g><g id="mNames"></g>' +
     '<circle class="home" id="mHome" data-r="5.5" cx="0" cy="0" r="1"/>' +
     '<g id="mPlane" style="display:none"><use href="#planeSym" class="plane-ic" x="-12" y="-12" width="24" height="24"/></g>';
   const h = project(HOME.lon, HOME.lat);
@@ -3321,6 +3405,7 @@ function renderMap(r) {
   $("countryList").innerHTML = countryStats.map(s => '<button type="button" class="crow" data-cc="' + s.cc + '"><span class="flag">' + flagEmoji(s.cc) + '</span><span class="nm">' + esc(countryName(s.cc)) + "</span>" +
     '<span class="n"><b>' + Math.round(s.days) + "</b>" + plural(s.trips, "trip") + '</span><span class="bar"><i style="width:' + (s.days / max * 100).toFixed(1) + '%"></i></span></button>').join("");
   if (!past.length) $("countryList").innerHTML = '<div class="empty">' + icon("passport") + "<div>" + (needStart() ? emptyHere() : "Your countries appear here as you add trips.") + "</div></div>";
+  filmCard();
   if (!playing) { $("tickYear").textContent = ""; $("tickCap").textContent = ""; $("tickCap").style.display = "none"; }
   $("playBtn").innerHTML = playing ? (paused ? icon("play") + "Resume" : icon("pause") + "Pause") : icon("play") + "Replay my travels";
 }
@@ -3378,7 +3463,8 @@ async function replay() {
   let natural = 0;
   trips.forEach(t => { let p = h; placesFor(t).forEach(x => { const q = project(x.lon, x.lat); natural += legMs(p, q); p = q; }); natural += 160; });
   const pace = Math.min(1, 25000 / Math.max(1, natural));
-  await tweenVB(viewBoxFor("europe"), 500); view = "europe";
+  const rides = trips.filter(t => (legsFor(t) || []).some(l => l.by !== "plane")).length, slow = Math.max(.45, Math.min(1, 9 / Math.max(1, rides)));   // many close-ups go by quicker
+  if (rides) Film.loadCoast(); await tweenVB(viewBoxFor("europe"), 500); view = "europe";
   for (const t of trips) {
     if (run !== replayRun) return;
     if (skipReplay) break;
@@ -3391,12 +3477,16 @@ async function replay() {
     $("tickYear").textContent = dep.getFullYear();
     $("tickCap").textContent = (flagFor(t.destination) + " " + (t.destination || pts[0].name) + ", " + MON[dep.getMonth()] + " " + dep.getFullYear() + ": " + plural(tripDays(t), "day")).trim();
     let prev = h; const L = legsFor(t), steps = L ? L.map(l => ({ by: l.by, p: l.b })) : pts.map(p => ({ by: "plane", p })), cap = $("tickCap").textContent;
+    let near = null;
     for (let i = 0; i < steps.length; i++) {
+      const road = L && steps[i].by !== "plane" && steps[i].p !== HOME;
+      if (road && !near && !skipReplay && !reduceMotion()) { near = []; for (let k = i; k < L.length && L[k].by !== "plane" && L[k].b !== HOME; k++) near.push(L[k]); clearStamps(); $("tickCap").textContent = MODES[near[0].by] + " to " + (near[0].b.label || near[0].b.name); const box = closeBox(near); fineLand("#mapSvg", box); await tweenVB(box, 900 * slow + 100); if (run !== replayRun) return; closeNames(near); }
+      if (!road && near) { await wait(skipReplay ? 0 : 420 * slow); closeNames(); near = null; if (run !== replayRun) return; tweenVB(viewBoxFor(view), skipReplay ? 0 : 1000 * slow); }
       const { by, p: at } = steps[i], q = project(at.lon, at.lat), air = by === "plane", path = document.createElementNS(NS, air ? "path" : "g"), home = at === HOME;
       if (air) { path.setAttribute("class", "arc live"); path.setAttribute("d", arcD(prev, q, 0.001)); }
       else { path.setAttribute("class", "leg by-" + by); for (let k = 1; k < (by === "train" ? 3 : 2); k++) { const x = document.createElementNS(NS, "path"); x.setAttribute("class", "l" + k); path.appendChild(x); } }
-      $("mArcs").appendChild(path); if (!air) $("tickCap").textContent = MODES[by] + (home ? " home" : " to " + at.name);
-      await flyAlong(path, prev, q, air ? Math.max(140, legMs(prev, q) * pace * (home ? .7 : 1)) : Math.max(620, legMs(prev, q) * pace), run, by);
+      $("mArcs").appendChild(path); if (!air) $("tickCap").textContent = MODES[by] + (home ? " home" : " to " + (at.label || at.name));
+      await flyAlong(path, prev, q, air ? Math.max(home && L ? 1000 * slow : 140, legMs(prev, q) * pace * (home ? .7 : 1)) : near ? 1900 * slow : Math.max(620, legMs(prev, q) * pace), run, by);
       if (air) path.setAttribute("class", home ? "arc back" : "arc"); else $("tickCap").textContent = cap;
       if (home) break;
       const dot = document.createElementNS(NS, "circle");
@@ -3413,7 +3503,7 @@ async function replay() {
     if (!skipReplay) await wait(Math.max(60, 160 * pace));
   }
   if (run !== replayRun) return;
-  playing = false; paused = false;
+  playing = false; paused = false; closeNames();
   $("mPlane").style.display = "none"; delete $("mPlane").dataset.x;
   const r = compute();
   renderMap(r);
@@ -3428,6 +3518,413 @@ function setMapView(name) {
   document.querySelectorAll("#mapZoom button").forEach(b => b.classList.toggle("on", b.dataset.z === name));
   if (!playing) tweenVB(viewBoxFor(name), 650);
 }
+
+/* ---------- the story video: your travels on the beat, close-ups of the buses and trains, then the totals ----------
+   Everything is timed in beats, so one number (the tempo) is the speed, and it can be the speed of a song. One function
+   draws any moment of the film. The preview and the saved file both use it, so they can't differ. */
+const Film = (() => {
+  const W = 1080, H = 1920, MID = [540, 945], SIDE = 76, FOOT = 1636, FPS = 30, MAX = 60;       // Instagram's own buttons sit above 250 and below 1670
+  const C = { deep: "#050B1D", sea: "#0B1837", shore: "rgba(92,134,214,.13)", land: [27, 45, 90], landNear: [54, 78, 132], bronze: [138, 108, 52], gold: [238, 198, 98], line: "rgba(120,150,215,.42)", trail: "#FFF3CF", hi: "#F6DE9C", soft: "#B9C5DF", red: "#F0604D" };
+  const clamp = k => (k < 0 ? 0 : k > 1 ? 1 : k), part = (b, a, z) => clamp((b - a) / (z - a)), io = k => (k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2), soft = k => k * k * (3 - 2 * k), glide = k => k * k * k * (k * (6 * k - 15) + 10), out = k => 1 - Math.pow(1 - k, 3), over = k => 1 + 2.4 * Math.pow(k - 1, 3) + 1.4 * Math.pow(k - 1, 2), mix = (a, b, k) => a + (b - a) * k;
+  const at = p => project(p.lon, p.lat), isHome = p => p === HOME || (p.cc === "GB" && p.name === "London"), rnd = n => { const v = Math.sin(n * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); };
+
+  if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.roundRect) CanvasRenderingContext2D.prototype.roundRect = function (X, Y, w, h, r) { const [a, b, c, d] = Array.isArray(r) ? r : [r, r, r, r]; this.moveTo(X + a, Y); this.arcTo(X + w, Y, X + w, Y + h, b); this.arcTo(X + w, Y + h, X, Y + h, c); this.arcTo(X, Y + h, X, Y, d); this.arcTo(X, Y, X + w, Y, a); this.closePath(); };
+
+  /* ---- the land: the app's own map from far away, a finer coastline close up ---- */
+  let low = null, high = null, coastJob = null;
+  const boxOf = pts => { let a = 1e9, b = 1e9, c = -1e9, d = -1e9; for (let i = 0; i < pts.length; i += 2) { const X = pts[i], Y = pts[i + 1]; if (X < a) a = X; if (X > c) c = X; if (Y < b) b = Y; if (Y > d) d = Y; } return [a, b, c, d]; };
+  function lowLand() { return low || (low = (MAP.countries || []).map(c => ({ cc: c.c, p: new Path2D(c.d), box: boxOf((c.d.match(/-?\d+(?:\.\d+)?/g) || []).map(Number)) }))); }
+  const A64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+-", D64 = new Uint8Array(128); for (let i = 0; i < 64; i++) D64[A64.charCodeAt(i)] = i;
+  function rings(raw, each) {                // the coastline file: every ring as small steps from the point before
+    raw.split(",").forEach(r => { const pts = []; let i = 0, X = 0, Y = 0; const num = () => { let v = 0, s = 0, d; do { d = D64[r.charCodeAt(i++)]; v |= (d & 31) << s; s += 5; } while (d & 32); return v & 1 ? -(v >> 1) : v >> 1; }; while (i < r.length) { X += num(); Y += num(); pts.push(X / 100, Y / 100); } each(pts); });
+  }
+  function readCoast() { high = window.UKD_COAST.split(";").map(g => { const p = new Path2D(), all = [], raw = g.slice(2); rings(raw, L => { for (let i = 0; i < L.length; i += 2) { i ? p.lineTo(L[i], L[i + 1]) : p.moveTo(L[i], L[i + 1]); all.push(L[i], L[i + 1]); } p.closePath(); }); return { cc: g.slice(0, 2), p, box: boxOf(all), raw }; }); }
+  function coast(cc, b) {                    // the same outline for the map on the page, if that country is in view
+    const q = (high || []).find(h => h.cc === cc); if (!q || q.box[0] > b[0] + b[2] || q.box[2] < b[0] || q.box[1] > b[1] + b[3] || q.box[3] < b[1]) return ""; let d = ""; rings(q.raw, L => { d += "M" + L[0] + "," + L[1] + "L"; for (let i = 2; i < L.length; i += 2) d += (i > 2 ? " " : "") + L[i] + "," + L[i + 1]; d += "Z"; }); return d;
+  }
+  function loadCoast() { return coastJob || (coastJob = (window.UKD_COAST ? Promise.resolve() : loadScript(location.pathname.replace(/[^/]*$/, "") + "scan/coast.js")).then(readCoast).catch(() => { coastJob = null; })); }
+  function drawLand(x, cam, fill, k, near) {
+    const [cx, cy, s] = cam, a = cx - MID[0] / s, b = cy - MID[1] / s, c = a + W / s, d = b + H / s, fine = s * k > 26 && high, L = (fine ? high : lowLand()).filter(q => q.box[0] < c && q.box[2] > a && q.box[1] < d && q.box[3] > b);
+    x.save(); x.translate(MID[0], MID[1]); x.scale(s, s); x.translate(-cx, -cy); x.lineJoin = "round";
+    if (near > .02) { x.globalAlpha = near; x.strokeStyle = C.shore; [46, 26, 11].forEach(w => { x.lineWidth = w / s; L.forEach(q => x.stroke(q.p)); }); x.globalAlpha = 1; }
+    L.forEach(q => { x.fillStyle = fill(q.cc); x.fill(q.p, "evenodd"); });
+    x.strokeStyle = C.line; x.lineWidth = mix(1.5, 2.6, near) / s; L.forEach(q => x.stroke(q.p)); x.restore();
+  }
+
+  /* ---- the camera: [x, y, width of what you see] ---- */
+  function fly(p, q, k) {                    // the smoothest way from one frame to another (van Wijk and Nuij, 2003)
+    const r = 1.25, r2 = r * r, [X0, Y0, w0] = p, [X1, Y1, w1] = q, dx = X1 - X0, dy = Y1 - Y0, d2 = dx * dx + dy * dy; if (d2 < 1e-6) return [X0, Y0, w0 * Math.pow(w1 / w0, k)];
+    const d = Math.sqrt(d2), b0 = (w1 * w1 - w0 * w0 + r2 * r2 * d2) / (2 * w0 * r2 * d), b1 = (w1 * w1 - w0 * w0 - r2 * r2 * d2) / (2 * w1 * r2 * d), r0 = Math.log(Math.sqrt(b0 * b0 + 1) - b0), r1 = Math.log(Math.sqrt(b1 * b1 + 1) - b1), S = (r1 - r0) / r, s = k * S, c0 = Math.cosh(r0), u = w0 / (r2 * d) * (c0 * Math.tanh(r * s + r0) - Math.sinh(r0));
+    return [X0 + u * dx, Y0 + u * dy, w0 * c0 / Math.cosh(r * s + r0)];
+  }
+  function frame(P, bw, bh, maxS, minW, drop) {    // a frame round some points, with the middle of the picture as its middle
+    const xs = P.map(p => p[0]), ys = P.map(p => p[1]), a = Math.min(...xs), b = Math.max(...xs), c = Math.min(...ys), d = Math.max(...ys), s = Math.min(bw / Math.max(.02, b - a), bh / Math.max(.02, d - c), maxS || 1e9);
+    const w = Math.max(W / s, minW || 0); return [(a + b) / 2, (c + d) / 2 - (drop || 0) * w / W, w];
+  }
+
+  /* ---- the plan: what happens on which beat ---- */
+  const farAway = p => p.lon < -14 || p.lon > 34 || p.lat < 28 || p.lat > 66;
+  function trips(years) { return state.trips.filter(t => t.depart && !isPlanned(t) && placesFor(t).length && (!years || !years.length || years.indexOf(+t.depart.slice(0, 4)) >= 0)).sort((a, b) => a.depart.localeCompare(b.depart)); }
+  function groundLegs(t) { const L = legsFor(t); return L ? L.filter(l => l.by !== "plane" && !(isHome(l.a) && isHome(l.b)) && l.a.lat != null && km(l.a, l.b) > 3) : []; }
+  function plan(o) {
+    const T = o.trips, beat = 60 / o.bpm, P = { o, bpm: o.bpm, acts: [], shots: [], intro: Math.max(4, Math.ceil(2.5 / beat)) }, h = at(HOME), step = o.step || 1, close = new Set(o.close || []), busy = close.size > 6, calm = busy ? 1 : Math.max(1, .5 / beat), beats = n => (calm > 1 ? Math.max(1, Math.round(n * calm)) : n);
+    const nearPts = [h, project(-9, 36), project(24, 58)]; T.forEach(t => placesFor(t).forEach(p => { if (!farAway(p)) nearPts.push(at(p)); })); P.base = frame(nearPts, 900, 800); P.base[2] = Math.max(P.base[2], 84);
+    let b = P.intro, year = 0; const days = {};
+    P.shots.push({ from: -9, to: b - .5, f: P.base });
+    const follow = (from, to) => P.shots.push({ from, to, follow: true });
+    let free = b + 1;                        // since when the camera has just been following along
+    T.forEach((t, i) => {
+      const L = legsFor(t), zoomed = L && close.has(t.id), all = placesFor(t).filter(p => !isHome(p)), stops = L ? L.map(l => l.b) : all, far = all.some(farAway), y = +t.depart.slice(0, 4), first = stops[0] || all[0], A = { t, i, y, fresh: y !== year, from: b, segs: [], km: routeKm(t), stops: stops.filter(p => p !== HOME) }; year = y;
+      const go = zoomed && far ? beats(3) : zoomed && !busy ? beats(2) : far ? 2 : A.fresh || zoomed ? Math.max(1, step) : step; let land = b + go; const seg = (a, q, by, t0, t1, w) => A.segs.push(Object.assign({ a, b: q, p: at(a), q: at(q), by, t0, t1, flat: by !== "plane" }, w));
+      if (!zoomed) seg(HOME, first, L ? L[0].by : "plane", b + (far ? .3 : .06 * step), land, { live: true });
+      if (zoomed) {                          // a close-up: the camera goes down to the road, rides along, and comes back up for the way home
+        const ride = busy ? 1.5 : 2, G = []; let k = 0, c = b, left = 0; A.close = true; A.rides = []; A.times = []; A.zoom = [0, 0];
+        while (k < L.length) { const g = [L[k]], flat = L[k].by !== "plane"; k++; while (flat && k < L.length && L[k].by !== "plane") g.push(L[k++]); G.push({ flat, g }); }
+        G.forEach(({ flat, g }, n) => {
+          const l = g[0], time = (t0, t1) => A.times.push({ t0, t1 });
+          if (!flat && !n) { const t0 = b + (go > 1 ? .4 : .06); seg(HOME, l.b, "plane", t0, land, { live: true }); time(t0, land); left = far ? b + .3 : land - (busy ? .6 : 1.15 * calm); c = land; }
+          else if (flat) {
+            const f = frame(g.flatMap(l => { const p = at(l.a), q = at(l.b); return [p, q, arcAt(p, q, .5, BOW[l.by])]; }), 660, 520, 230, 0, 112), quick = n > 1 || busy, sit = c + (!n ? .9 : n > 1 ? .5 : busy ? .55 : .7) * calm; let u = sit; if (!n) left = b - .2;
+            g.forEach((l, m) => { const z = c + beats((m ? 0 : quick ? .5 : 1) + ride); seg(l.a, l.b, l.by, u + .1, z, { live: true, ride: true }); A.rides.push({ l, t0: u, t1: z }); time(u, z); c = z; u = z; }); if (!n) land = A.rides[0].t1;
+            P.shots.push({ from: sit, to: c + .3 * calm, f, near: 1, act: A }); if (g[g.length - 1].b === HOME) { A.zoom[1] = c + .3 * calm; c = Math.ceil(c + .3 * calm); } else c += calm > 1 ? Math.ceil(.5 * calm) : .5;
+          } else if (l.b !== HOME) { const f = frame([at(l.a), at(l.b)], 760, 620, 60, 24), z = Math.ceil(c + 1.2 * calm); seg(l.a, l.b, "plane", c + .1, z, { live: true }); A.rides.push({ l, t0: c, t1: z }); time(c, z); P.shots.push({ from: c + .45 * calm, to: Math.max(c + .5 * calm, z - .75 * calm), f }); c = z; }
+          else { const z = Math.ceil(c + (far ? 2.5 : busy ? .9 : 1.5) * calm); seg(l.a, HOME, "plane", c + .1, z, { live: true, home: true }); A.rides.push({ l, t0: c, t1: z }); time(c, z); A.zoom[1] = c - .5 * (calm - 1); c = z; }
+        });
+        A.land = land; A.zoom[0] = left; if (free < left) { const i = P.shots.findIndex(q => q.act === A || q.from > left); P.shots.splice(i < 0 ? P.shots.length : i, 0, { from: free, to: left, follow: true }); }
+        free = Math.max(A.zoom[1] + (far ? 2.2 : busy ? 1.1 : 1.6) * calm, c - .1); b = c;
+      } else {
+        const legs = (L ? L.slice(1).filter(l => l.b !== HOME) : all.slice(1).map((p, k) => ({ by: "", a: all[k], b: p }))), hop = far ? 1 : Math.min(.8, .8 * step) / Math.max(1, legs.length); let c = land;
+        legs.forEach(l => { const p = at(l.a), q = at(l.b), wide = far && Math.hypot(q[0] - p[0], q[1] - p[1]) > 12, d = wide ? 1 : hop; seg(l.a, l.b, l.by || (km(l.a, l.b) < 550 ? "" : "plane"), c, c + d, { live: wide }); c += d; });
+        A.land = land; if (far) { const f = frame([h].concat(all.map(at)), 760, 620); if (free < b - .35) follow(free, b - .35); const z = Math.ceil(Math.max(land + .5, c)); P.shots.push({ from: b + 1.1, to: z - .1, f, far: 1 }); b = z; free = z + 1.3; } else b = land;
+      }
+      A.end = b; A.lit = splitDays(t).map(([cc, d]) => { const S = A.segs.find(S => S.b.cc === cc && S.b !== HOME); days[cc] = (days[cc] || 0) + d; return { cc, d, t: S ? S.t1 : land }; }); A.caps = [{ t: land, name: first.label || first.name, cc: first.cc }].concat(A.close ? [] : A.segs.slice(1).filter(S => S.live && S.b !== HOME).map(S => ({ t: S.t1, name: S.b.label || S.b.name, cc: S.b.cc }))); P.acts.push(A);
+    });
+    const max = Math.max(1, ...Object.values(days)); P.max = max;
+    const tail = Math.ceil(b + 1); if (free < tail) follow(free, tail); P.show = tail;            // everywhere at once, for a moment
+    const all = [h]; T.forEach(t => placesFor(t).forEach(p => all.push(at(p)))); P.wide = frame(all, 900, 700); if (P.wide[2] < P.base[2] * 1.15) P.wide = [P.base[0], P.base[1], P.base[2] * 1.12];
+    P.shots.push({ from: tail + 1.4, to: tail + 40, f: P.wide }); P.sum = tail + Math.max(3, Math.ceil(1.3 / beat));
+    sums(P); const S = P.seen.length, pace = Math.max(1, Math.ceil(S / 6)); P.stampAt = P.seen.map((c, i) => P.sum + 1.5 + i / pace * .5); P.told = P.sum + 1.5 + S / pace * .5;
+    P.beats = Math.ceil(P.told + Math.max(4, 2.8 / beat)); P.secs = P.beats * beat; follows(P); return P;
+  }
+  function sums(P) {
+    const T = P.o.trips, by = { plane: 0, train: 0, bus: 0, car: 0, ferry: 0 }, C2 = {}; P.seen = []; P.km = 0; let n = 0;
+    P.acts.forEach(A => { P.km += A.km; A.km1 = P.km; A.n = ++n; A.lit.forEach(q => { const c = C2[q.cc] || (C2[q.cc] = { cc: q.cc, n: 0, y: A.y, t: q.t }); c.n++; }); const L = legsFor(A.t); if (L) L.forEach(l => by[l.by]++); else by.plane += 2; });
+    P.seen = Object.values(C2).sort((a, b) => a.t - b.t).map(c => c.cc); P.by = by; P.count = C2; P.years = T.length ? [T[0].depart.slice(0, 4), T[T.length - 1].depart.slice(0, 4)] : ["", ""]; P.ground = by.train + by.bus + by.car + by.ferry;
+  }
+  function follows(P) {                      // while nothing special happens the camera leans gently towards each trip
+    const h = at(HOME), B = P.base; P.lean = P.acts.map(A => { const pts = A.stops.filter(p => !farAway(p)).map(at); if (!pts.length) return B; const f = frame([h].concat(pts), 640, 520, 1e9, B[2] * .5); return [mix(B[0], f[0], .5), mix(B[1], f[1], .5), B[2] * Math.pow(f[2] / B[2], .42)]; });
+  }
+  function followAt(P, b) {                  // a smooth average of where the trips around this moment lean
+    const R = 1.7, cdf = u => (u <= -R ? 0 : u >= R ? 1 : .5 + u / (2 * R) + Math.sin(Math.PI * u / R) / (2 * Math.PI)), T = P.acts, n = T.length; let X = 0, Y = 0, w = 0;
+    for (let i = 0; i < n; i++) { if ((i < n - 1 && T[i].end < b - R) || (i && T[i].from > b + R)) continue; const k = (i < n - 1 ? cdf(T[i].end - b) : 1) - (i ? cdf(T[i - 1].end - b) : 0), f = P.lean[i]; X += f[0] * k; Y += f[1] * k; w += Math.log(f[2]) * k; }
+    return [X, Y, Math.exp(w)];
+  }
+  function camera(P, b) {                    // -> [x, y, scale, how close up we are]
+    const S = P.shots, f = (s, t) => (s.follow ? followAt(P, t) : s.f), nr = s => (s.near ? 1 : 0); let i = 0; while (i < S.length - 1 && S[i + 1].from <= b) i++;
+    const s = S[i], n = S[i + 1]; let v = null, near = nr(s); if (b <= s.to || !n) v = f(s, b); else { const k = glide(part(b, s.to, n.from)); v = fly(f(s, s.to), f(n, n.from), k); near = mix(nr(s), nr(n), k); } return [v[0], v[1], W / v[2], near];
+  }
+
+  /* ---- drawing ---- */
+  const parts = {};
+  function vehicle(by) {                     // the app's own little vehicles, as shapes a canvas can draw
+    if (parts[by]) return parts[by]; const el = document.getElementById(by + "Sym"), K = { "v-b": ["#FFFDF6", "#14213B", 1], "v-w": ["#28457F", "", 0], "v-t": ["#14213B", "#FFFDF6", 1], "v-r": ["#E8AE35", "#14213B", .6] };
+    return parts[by] = [...el.children].map(e => { let p; if (e.tagName === "circle") { p = new Path2D(); p.arc(+e.getAttribute("cx"), +e.getAttribute("cy"), +e.getAttribute("r"), 0, 7); } else p = new Path2D(e.getAttribute("d")); return [p].concat(K[e.getAttribute("class")] || ["#fff", "#14213B", .7]); });
+  }
+  function drawVehicle(x, by, X, Y, a, size, lean) {   // the plane turns with its line; the others stay upright and only lean
+    x.save(); x.translate(X, Y); const s = size / 24;
+    if (by === "plane") x.rotate(a * Math.PI / 180); else { const left = Math.abs(a) > 90, l = Math.max(-20, Math.min(20, left ? (a > 0 ? 180 - a : -180 - a) : a)); if (left) x.scale(-1, 1); x.rotate(l * Math.PI / 180); x.translate(0, -size * .2 + (lean || 0)); }
+    x.scale(s, s); x.shadowColor = "rgba(3,8,22,.55)"; x.shadowBlur = size * .22; x.shadowOffsetY = size * .09;
+    vehicle(by).forEach(([p, f, st, w], i) => { x.fillStyle = f; x.fill(p); if (!i) { x.shadowColor = "transparent"; } if (st) { x.strokeStyle = st; x.lineWidth = w; x.lineJoin = "round"; x.stroke(p); } }); x.restore();
+  }
+  const scr = (cam, p) => [MID[0] + (p[0] - cam[0]) * cam[2], MID[1] + (p[1] - cam[1]) * cam[2]];
+  function curve(x, a, c, b, k0, k1) {       // part of a bend, from k0 to k1
+    const P = k => { const u = 1 - k; return [u * u * a[0] + 2 * u * k * c[0] + k * k * b[0], u * u * a[1] + 2 * u * k * c[1] + k * k * b[1]]; }, s = P(k0), e = P(k1), d = [(1 - k0) * (c[0] - a[0]) + k0 * (b[0] - c[0]), (1 - k0) * (c[1] - a[1]) + k0 * (b[1] - c[1])]; x.moveTo(s[0], s[1]); x.quadraticCurveTo(s[0] + d[0] * (k1 - k0), s[1] + d[1] * (k1 - k0), e[0], e[1]);
+  }
+  function bend(cam, S) { const c = arcCtrl(S.p, S.q, S.flat || !S.by ? .06 + (S.by === "ferry" ? .07 : 0) : undefined); return [scr(cam, S.p), scr(cam, c), scr(cam, S.q)]; }
+  const ROAD = { bus: ["#FFFFFF", [22, 20], 9], car: ["#FFFFFF", [1, 22], 11], ferry: ["#9CC4FF", [2, 18, 26, 18], 9], train: ["#FFFFFF", [], 13] };
+  function road(x, cam, S, k, big, alpha) {  // the road, rails or sea lane: thin from far away, clear close up
+    const [a, c, b] = bend(cam, S), R = ROAD[S.by]; if (!R) return; x.save(); x.lineCap = S.by === "train" ? "butt" : "round"; const z = mix(.36, 1, big);
+    if (big > .3) { x.globalAlpha = alpha * .28 * big; x.setLineDash([3, 17]); x.lineWidth = 6; x.strokeStyle = "#fff"; x.lineCap = "round"; x.beginPath(); curve(x, a, c, b, 0, 1); x.stroke(); x.lineCap = S.by === "train" ? "butt" : "round"; }
+    if (k > .002) {
+      x.globalAlpha = alpha; x.setLineDash([]); x.strokeStyle = "rgba(7,15,38,.72)"; x.lineWidth = (R[2] + 10) * z; x.beginPath(); curve(x, a, c, b, 0, k); x.stroke();
+      x.strokeStyle = R[0]; x.lineWidth = R[2] * z; x.setLineDash(R[1].map(v => v * z)); x.beginPath(); curve(x, a, c, b, 0, k); x.stroke();
+      if (S.by === "train") { x.strokeStyle = "#14213B"; x.lineWidth = 6 * z; x.setLineDash([18 * z, 18 * z]); x.beginPath(); curve(x, a, c, b, 0, k); x.stroke(); }
+    }
+    x.restore();
+  }
+  const put = (x, s, X, Y, font, color, align) => { x.font = font; x.fillStyle = color; x.textAlign = align || "left"; x.fillText(s, X, Y); };
+  function pin(x, X, Y, r, color, ring) { x.beginPath(); x.arc(X, Y, r, 0, 7); x.fillStyle = color; x.fill(); if (ring) { x.lineWidth = ring; x.strokeStyle = "#fff"; x.stroke(); } }
+  function tag(x, s, X, Y, side, size, alpha) {   // a place name beside its dot
+    x.save(); x.globalAlpha = alpha; x.font = CF(size, 600); x.textAlign = side < 0 ? "right" : side > 0 ? "left" : "center"; x.lineJoin = "round"; x.lineWidth = size * .24; x.strokeStyle = "rgba(6,13,34,.85)"; x.strokeText(s, X, Y); x.fillStyle = "#fff"; x.fillText(s, X, Y); x.restore();
+  }
+
+  function world(x, P, b, k) {               // the map and everything that moves on it
+    const cam = camera(P, b), near = cam[3], T = P.acts, days = {}, flash = {}; let n = 0; while (n < T.length && T[n].land <= b) n++;
+    for (let i = 0; i < n; i++) T[i].lit.forEach(q => { const age = b - q.t; if (age <= 0) return; days[q.cc] = (days[q.cc] || 0) + Math.max(.6, q.d) * soft(clamp(age / .5)); if (age < 1.4) flash[q.cc] = Math.max(flash[q.cc] || 0, (1 - age / 1.4) * clamp(age / .08)); });
+    const base = C.land.map((q, i) => Math.round(mix(q, C.landNear[i], near))), fill = cc => { const d = days[cc]; if (!d) return "rgb(" + base + ")"; const v = Math.min(1, Math.pow(d / P.max, .55) * .82 + .45 * (flash[cc] || 0)), w = clamp(d / .6); return "rgb(" + base.map((q, i) => Math.round(mix(q, mix(C.bronze[i], C.gold[i], v), w))) + ")"; };
+    const g = x.createRadialGradient(540, 860, 100, 540, 960, 1250); g.addColorStop(0, "#122450"); g.addColorStop(1, C.deep); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    drawLand(x, cam, fill, k, near);
+    const done = {}, spots = {}, live = [], roads = [];
+    for (let i = 0; i < T.length && T[i].from <= b + .01; i++) T[i].segs.forEach(S => {
+      if (S.t0 > b) return; const k2 = part(b, S.t0, S.t1), full = k2 >= 1; if (S.live && !full) live.push([S, k2, T[i]]);
+      if (S.home) { if (!full) return; } const key = S.p.map(v => v.toFixed(1)) + "|" + S.q.map(v => v.toFixed(1)) + (S.flat ? S.by : "");
+      if (S.flat && S.by) { roads.push([S, S.live ? ease(S, k2) : k2, T[i]]); } else if (full || !S.live) { const D = done[key] || (done[key] = { S, n: 0, k: 0, last: 0 }); D.n += full ? 1 : 0; D.k = Math.max(D.k, k2); D.last = Math.max(D.last, S.t1); }
+      const s2 = S.q.map(v => v.toFixed(2)).join(); if (full && S.b !== HOME) { const q = spots[s2] || (spots[s2] = { q: S.q, n: 0, t: S.t1 }); q.n++; q.t = S.t1; }
+    });
+    x.lineCap = "round"; const quiet = 1 - near * .86;
+    Object.values(done).forEach(D => { const [a, c, e] = bend(cam, D.S), young = clamp(1 - (b - D.last) / 1.6); x.beginPath(); curve(x, a, c, e, 0, D.k); x.globalAlpha = Math.min(.95, (.3 + .05 * D.n) + .45 * young) * quiet; x.strokeStyle = C.trail; x.lineWidth = Math.min(6, 1.9 + .32 * D.n + 1.6 * young); if (!D.S.by) x.setLineDash([3, 8]); x.stroke(); x.setLineDash([]); }); x.globalAlpha = 1;
+    roads.forEach(([S, k2, A]) => { const mine = A.close && b >= A.from && b <= A.zoom[1] + .7; if (near > .3 && !mine) return; road(x, cam, S, k2, mine ? near : 0, mine ? 1 : .8); });
+    const now = T.find(A => A.close && b >= A.zoom[0] && b <= A.zoom[1] + .8);
+    const place = now && near > .5 ? closest(P, now, b) : null; if (place) towns_(x, place, cam, near);
+    Object.values(spots).forEach(q => { const p = scr(cam, q.q), age = b - q.t, r = (5 + Math.min(5, q.n * .55)) * mix(1, .8, near); if (p[0] < -30 || p[0] > W + 30 || p[1] < -30 || p[1] > H + 30) return; if (age < 1) { x.globalAlpha = (1 - age) * .9; x.lineWidth = 5 * (1 - age) + 1; x.strokeStyle = "#fff"; x.beginPath(); x.arc(p[0], p[1], r + out(age) * mix(62, 96, near), 0, 7); x.stroke(); } x.globalAlpha = near > .3 ? .5 : 1; pin(x, p[0], p[1], r * (age < .35 ? over(age / .35) * 1.35 : 1), "#fff"); x.globalAlpha = 1; });
+    const hp = scr(cam, at(HOME)); let beatHome = 0; T.forEach(A => { const S = A.segs[A.segs.length - 1]; if (S.b === HOME && b >= S.t1 && b < S.t1 + 1) beatHome = 1 - (b - S.t1); }); pin(x, hp[0], hp[1], 13 + 9 * beatHome, C.red, 5);
+    if (place) stops(x, place, cam, b, near);
+    live.forEach(([S, k2, A]) => {
+      const e = ease(S, k2), L = S.flat; if (!L) { const [a, c, z] = bend(cam, S); x.lineCap = "round"; for (let i = 0; i < 7; i++) { const u = Math.max(0, e - .55), v0 = mix(u, e, i / 7), v1 = mix(u, e, (i + 1) / 7); x.globalAlpha = .12 + .8 * Math.pow((i + 1) / 7, 1.4); x.strokeStyle = "#fff"; x.lineWidth = 2.4 + 3.4 * (i + 1) / 7; x.beginPath(); curve(x, a, c, z, v0, v1); x.stroke(); } x.globalAlpha = 1; }
+      const p = arcAt(S.p, S.q, e, L ? .06 + (S.by === "ferry" ? .07 : 0) : undefined), q = scr(cam, p), size = L ? mix(74, Math.max(92, Math.min(172, Math.hypot(S.q[0] - S.p[0], S.q[1] - S.p[1]) * cam[2] * .62)), near) : 78, pop = Math.min(1, k2 / .1) * (L || S.home ? 1 : Math.min(1, (1 - k2) / .06 + .4)); drawVehicle(x, S.by || "plane", q[0], q[1], p[2], size * pop, L ? Math.sin(b * 26) * 1.6 : 0); void A;
+    });
+    return cam;
+  }
+  const ease = (S, k) => (S.ride ? soft(k) : S.home ? io(k) : 1 - Math.pow(1 - k, 1.7));
+  function around(P, A, shot) {                 // what else is on the map there: the countries by name, and a few of the bigger towns
+    const f = shot.f, cam = [f[0], f[1], W / f[2]], mine = new Set(A.stops.map(p => normTxt(p.label || p.name)).concat(A.stops.map(p => normTxt(p.name)))), took = [], names = nameSpots(A, cam), hit = (a, b, c, d) => took.some(q => a < q[2] && c > q[0] && b < q[3] && d > q[1]), R = { towns: [], lands: [], names };
+    A.segs.forEach(S => { if (!S.ride && !S.live) return; for (let i = 0; i <= 12; i++) { const p = arcAt(S.p, S.q, i / 12, .06), q = scr(cam, p); if (S.flat) took.push([q[0] - 40, q[1] - 40, q[0] + 40, q[1] + 40]); } });
+    Object.values(names).forEach(n => { const q = scr(cam, n.p); took.push([q[0] - 30, q[1] - 34, q[0] + 30, q[1] + 34], n.box); });
+    const cv = document.createElement("canvas").getContext("2d"), grid = {}; (high || lowLand()).forEach(c => { if (c.box[0] > cam[0] + 540 / cam[2] || c.box[2] < cam[0] - 540 / cam[2] || c.box[1] > cam[1] + 420 / cam[2] || c.box[3] < cam[1] - 260 / cam[2]) return; for (let i = 1; i < 22; i++) for (let j = 0; j < 18; j++) { const X = i * 49, Y = 735 + j * 40; if (cv.isPointInPath(c.p, cam[0] + (X - MID[0]) / cam[2], cam[1] + (Y - MID[1]) / cam[2], "evenodd")) (grid[c.cc] = grid[c.cc] || []).push([X, Y]); } });
+    Object.entries(grid).sort((a, b) => b[1].length - a[1].length).forEach(([cc, L]) => { if (L.length < 14) return; const nm = countryName(cc), px = Math.min(52, 30 + L.length * .22); cv.font = CF(px, 600); const w = cv.measureText([...nm].join("\u2009")).width / 2 + 8, mx = L.reduce((s, p) => s + p[0], 0) / L.length, my = L.reduce((s, p) => s + p[1], 0) / L.length; const best = L.filter(p => p[0] - w > 20 && p[0] + w < W - 20 && !hit(p[0] - w, p[1] - px, p[0] + w, p[1] + 12)).sort((a, b) => Math.hypot(a[0] - mx, a[1] - my) - Math.hypot(b[0] - mx, b[1] - my))[0]; if (!best) return; took.push([best[0] - w, best[1] - px, best[0] + w, best[1] + 14]); R.lands.push({ n: [...nm].join("\u2009"), px, p: [cam[0] + (best[0] - MID[0]) / cam[2], cam[1] + (best[1] - MID[1]) / cam[2]] }); });
+    const been = {}; P.acts.forEach(B => { if (B.i < A.i) B.stops.forEach(p => { const k = normTxt(p.name); if (!mine.has(k)) been[k] = { n: p.label || p.name, k, lat: p.lat, lon: p.lon, r: -1 }; }); });
+    Object.values(been).concat((towns || []).filter(t => t.r < 40 && !mine.has(t.k) && !been[t.k])).map(t => ({ t, q: scr(cam, at(t)) })).filter(o => o.q[0] > 90 && o.q[0] < W - 90 && o.q[1] > 720 && o.q[1] < 1400).sort((a, b) => a.t.r - b.t.r).forEach(({ t, q }) => { if (R.towns.length >= 7) return; const w = t.n.length * 8 + 12; if (hit(q[0] - w, q[1] - 16, q[0] + w, q[1] + 52)) return; took.push([q[0] - w - 30, q[1] - 46, q[0] + w + 30, q[1] + 80]); R.towns.push({ n: t.n, p: at(t) }); });
+    return R;
+  }
+  function nameSpots(A, cam) {               // beside, above or below its dot: wherever it covers the least
+    const x = document.createElement("canvas").getContext("2d"), L = {}, add = (key, name, p, t, on) => { if (!L[key]) L[key] = { name, p, t, on }; }, road = []; x.font = CF(66, 600);
+    A.segs.forEach(S => { if (S.ride) { for (let i = 0; i <= 24; i++) { const q = arcAt(S.p, S.q, i / 24, .06); road.push(scr(cam, q)); } if (S.a === HOME) add(" ", HOME.name, S.p, S.t0 - .4, S.t0); } if (S.b === HOME) { if (S.ride) add(" ", HOME.name, S.q, S.t0, S.t1); } else add(S.b.name, S.b.label || S.b.name, S.q, S.ride ? S.t0 : S.t1 - .2, S.t1); });
+    const all = Object.values(L), dots = all.map(l => scr(cam, l.p)), mx = dots.reduce((n, p) => n + p[0], 0) / dots.length, used = [];
+    all.forEach((l, i) => {
+      const [X, Y] = dots[i], w = x.measureText(l.name).width, r = X >= mx ? 1 : -1, box = (q, dy) => (q > 0 ? [X + 36, Y + dy - 46, X + 44 + w, Y + dy + 16] : q < 0 ? [X - 44 - w, Y + dy - 46, X - 36, Y + dy + 16] : [X - w / 2 - 4, Y + dy - 46, X + w / 2 + 4, Y + dy + 16]); let best = null;
+      [[r, 21, 0], [-r, 21, 3], [0, 88, 5], [0, -44, 6], [r, 58, 8], [r, -18, 8], [-r, 58, 10], [-r, -18, 10], [r, 92, 14], [-r, 92, 14], [r, -52, 14], [-r, -52, 14]].forEach(([q, dy, bias]) => {
+        const B = box(q, dy), over = u => Math.max(0, Math.min(B[2], u[2]) - Math.max(B[0], u[0])) * Math.max(0, Math.min(B[3], u[3]) - Math.max(B[1], u[1])); let c = bias; if (B[0] < 34 || B[2] > W - 34) c += 900; if (B[1] < 640) c += 200; used.forEach(u => { c += over(u) / 40; }); dots.forEach((p, j) => { if (j !== i) c += over([p[0] - 24, p[1] - 24, p[0] + 24, p[1] + 24]) / 12; }); road.forEach(p => { if (p[0] > B[0] && p[0] < B[2] && p[1] > B[1] && p[1] < B[3]) c += 4; }); if (!best || c < best.c) best = { c, q, dy, box: B };
+      }); used.push(best.box); Object.assign(l, best);
+    });
+    return L;
+  }
+  function closest(P, A, b) { const s = P.shots.filter(s => s.act === A).sort((s, t) => Math.max(s.from - b, b - s.to) - Math.max(t.from - b, b - t.to))[0]; return s && (s.around || (s.around = around(P, A, s))); }
+  function towns_(x, R, cam, near) {
+    const k = clamp(near * 2 - 1); if (k <= 0) return; x.save(); x.textAlign = "center"; x.lineJoin = "round";
+    R.lands.forEach(l => { const p = scr(cam, l.p); x.globalAlpha = k * .42; x.font = CF(l.px, 600); x.fillStyle = "#fff"; x.fillText(l.n, p[0], p[1]); });
+    R.towns.forEach(t => { const p = scr(cam, t.p); x.globalAlpha = k * .8; pin(x, p[0], p[1], 5.5, "#fff"); x.font = UF(30, 500); x.lineWidth = 7; x.strokeStyle = "rgba(6,13,34,.55)"; x.strokeText(t.n, p[0], p[1] + 41); x.fillStyle = "#fff"; x.fillText(t.n, p[0], p[1] + 41); }); x.restore();
+  }
+  function stops(x, R, cam, b, near) {       // your own stops: a dot that fills in when you get there, and its name
+    Object.values(R.names).forEach(l => { const k = clamp((b - l.t) / .3) * clamp(near * 2 - 1); if (k <= 0) return; const p = scr(cam, l.p), on = clamp((b - l.on) / .2); pin(x, p[0], p[1], 15 + 5 * on, on > .5 ? C.hi : "#C9D4EC", 6); tag(x, l.name, p[0] + l.q * 38, p[1] + l.dy, l.q, 66, k); });
+  }
+
+  function flap(x, X, Y, w, h, ch, was, k) { // one split-flap tile, k is how far it has turned from "was" to "ch"
+    const r = 9, half = (c, top, sq, dim) => { x.save(); x.translate(X, Y + h / 2); x.scale(1, sq); x.beginPath(); if (top) x.roundRect(0, -h / 2, w, h / 2, [r, r, 0, 0]); else x.roundRect(0, 0, w, h / 2, [0, 0, r, r]); x.clip(); const g = x.createLinearGradient(0, top ? -h / 2 : 0, 0, top ? 0 : h / 2); g.addColorStop(0, top ? "#34425B" : "#1E293C"); g.addColorStop(1, top ? "#273348" : "#151D2C"); x.fillStyle = g; x.fillRect(0, -h / 2, w, h); if (c && c !== " ") { x.font = CF(h * .86, 600); x.textAlign = "center"; x.fillStyle = "#F5F0E1"; x.fillText(c, w / 2, h * .298); } if (dim) { x.fillStyle = "rgba(0,0,0," + dim.toFixed(2) + ")"; x.fillRect(0, -h / 2, w, h); } x.restore(); };
+    if (k >= 1 || was === ch) { half(ch, true, 1); half(ch, false, 1); } else { half(ch, true, 1); half(was, false, 1); if (k < .5) half(was, true, Math.max(.02, 1 - k * 2), k * .8); else half(ch, false, Math.max(.02, k * 2 - 1), (1 - k) * .8); }
+    x.fillStyle = "rgba(0,0,0,.55)"; x.fillRect(X, Y + h / 2 - 1.5, w, 3);
+  }
+  const REEL = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+  function flaps(x, str, X, Y, w, h, gap, secs, start, seed, digits) {   // a row of tiles that riffles and settles from left to right
+    let X1 = X; [...str].forEach((ch, i) => {
+      if (ch === ",") { X1 -= gap; put(x, ",", X1 + 3, Y + h * .8, CF(h * .7, 600), "#F5F0E1"); X1 += 22; return; } const X0 = X1; X1 += w + gap;
+      const t = secs - start - i * .045, turn = .062, n = 5 + Math.floor(rnd(seed + i) * 5), set = n * turn, at2 = X0, pick = j => (j <= 0 ? " " : j >= n ? ch : digits ? String(Math.floor(rnd(seed * 3 + i * 17 + j) * 10)) : REEL[Math.floor(rnd(seed * 3 + i * 17 + j) * REEL.length)]);
+      if (ch === " ") return flap(x, at2, Y, w, h, " ", " ", 1); if (t <= 0) return flap(x, at2, Y, w, h, " ", " ", 1); if (t >= set) return flap(x, at2, Y, w, h, ch, ch, 1); const j = Math.floor(t / turn); flap(x, at2, Y, w, h, pick(j + 1), pick(j), t / turn - j);
+    });
+  }
+  const flapsWide = (v, w, gap) => [...v].reduce((n, c) => n + (c === "," ? 22 - gap : w + gap), -gap);
+  const rowsFor = {};
+  function lines(s, max) {                   // as few rows as it takes, then as even as they can be
+    if (rowsFor[s]) return rowsFor[s]; const w = s.split(/\s+/).filter(Boolean).flatMap(t => { const c = [...t], o = []; while (c.length) o.push(c.splice(0, max).join("")); return o; }), len = t => [...t].length; let best = null;
+    const go = (i, L) => { if (i >= w.length) { const c = L.length * 1e4 + L.reduce((n, l) => n + (max - len(l)) ** 2, 0); if (!best || c < best.c) best = { c, L }; return; } let t = ""; for (let j = i; j < w.length; j++) { t = t ? t + " " + w[j] : w[j]; if (len(t) > max) break; go(j + 1, L.concat([t])); } }; go(0, []);
+    return rowsFor[s] = (best ? best.L : []).slice(0, 3);
+  }
+  function opening(x, P, b) {                // a departures board with your title on it
+    const s = b * 60 / P.bpm, cols = 10, w = 84, gap = 8, h = 122, X = (W - cols * (w + gap) + gap) / 2, L = lines(P.o.title.replace(/[\uFE0E\uFE0F]/g, "").toUpperCase(), cols), yr = P.years[0] === P.years[1] ? P.years[0] : P.years[0] + "\u2013" + P.years[1], rows = L.concat([yr]), off = io(part(b, P.intro - .75, P.intro + .1)), pad = 30, tall = rows.length * (h + 14) - 14, Y = 860 - tall / 2 - off * 1500;
+    x.save(); x.fillStyle = "rgba(4,9,25," + (.62 * (1 - part(b, P.intro - .7, P.intro))).toFixed(3) + ")"; x.fillRect(0, 0, W, H); if (off >= 1) { x.restore(); return; }
+    x.shadowColor = "rgba(0,0,0,.6)"; x.shadowBlur = 70; x.shadowOffsetY = 26; x.fillStyle = "#0A1122"; x.beginPath(); x.roundRect(X - pad, Y - pad, W - 2 * (X - pad), tall + 2 * pad, 26); x.fill(); x.shadowColor = "transparent"; x.lineWidth = 3; x.strokeStyle = "rgba(224,189,99,.55)"; x.stroke();
+    rows.forEach((r, i) => { const len = [...r].length, n = Math.floor((cols - len) / 2), str = " ".repeat(n) + r + " ".repeat(cols - n - len); flaps(x, str, X, Y + i * (h + 14), w, h, gap, s, .12 + i * .16, i * 31 + 5, i === rows.length - 1); }); x.restore();
+  }
+  function hud(x, P, b, cam) {               // the year, where you just landed, and the counters
+    const T = P.acts, near = cam[3], on = soft(part(b, P.intro - .1, P.intro + .5)) * (1 - soft(part(b, P.sum - .4, P.sum + .3))); if (on <= 0) return;
+    let g = x.createLinearGradient(0, 0, 0, 760); g.addColorStop(0, "rgba(4,9,25,.92)"); g.addColorStop(.45, "rgba(4,9,25,.6)"); g.addColorStop(1, "rgba(4,9,25,0)"); x.globalAlpha = on; x.fillStyle = g; x.fillRect(0, 0, W, 760); g = x.createLinearGradient(0, 1250, 0, H); g.addColorStop(0, "rgba(4,9,25,0)"); g.addColorStop(.42, "rgba(4,9,25,.74)"); g.addColorStop(1, "rgba(4,9,25,.95)"); x.fillStyle = g; x.fillRect(0, 1250, W, H - 1250);
+    let c = 0; while (c < T.length - 1 && T[c + 1].from <= b) c++; const A = T[c], landed = b >= A.land, L = landed ? A : T[c - 1], end = b > P.show;
+    const yk = A.fresh ? part(b, A.from - .05, A.from + 1) : 1, big = 1 - io(clamp((yk - .3) / .7)), ys = mix(210, 560, big), yy = mix(440, 1060, big); x.font = CF(ys, 700); const yx = mix(SIDE - 6, 540 - x.measureText(String(A.y)).width / 2, big); x.globalAlpha = on * (big > .5 ? clamp(yk / .12) : 1);
+    if (!end) put(x, String(A.y), yx, yy, CF(ys, 700), "#fff"); else { x.globalAlpha = on; const yr = P.years[0] === P.years[1] ? P.years[0] : P.years[0] + "\u2013" + P.years[1]; put(x, yr, SIDE - 6, 440, CF(yr.length > 4 ? 190 : 210, 700), "#fff"); }
+    x.globalAlpha = on;
+    const ride = !end && A.close && b >= A.zoom[0] + .2 && A.rides.length ? A.rides.filter(r => b >= r.t0 - .35).pop() : null;
+    if (ride) { const l = ride.l, back = l.b === HOME, kk = clamp((b - ride.t0 + .35) / .25), Y = 566 + (1 - out(kk)) * 40; x.globalAlpha = on * kk; const title = MODES[l.by] + (back ? " home" : " to " + (l.b.label || l.b.name)); fitText(x, title, p => CF(p, 600), 104, W - 2 * SIDE); x.textAlign = "left"; x.fillStyle = "#fff"; x.fillText(title, SIDE, Y); put(x, "From " + (l.a.label || l.a.name), SIDE, Y + 62, UF(44, 500), C.soft); x.globalAlpha = on; }
+    else if (L && !end && !(L.close && L !== A) && !(A.fresh && big > .02 && !landed)) { const cap = L.caps.filter(q => q.t <= b).pop() || L.caps[0], kk = clamp((b - cap.t) / .18), Y = 562 + (1 - out(kk)) * 46, nm = cap.name, cn = countryName(cap.cc); x.globalAlpha = on * kk * (A.close && landed ? 1 : 1); fitText(x, nm, p => CF(p, 600), 98, W - 2 * SIDE); x.textAlign = "left"; x.fillStyle = C.hi; x.fillText(nm, SIDE, Y); if (cn && cn !== nm) put(x, cn, SIDE, Y + 58, UF(44, 500), "#fff"); x.globalAlpha = on; }
+    if (end) { const kk = clamp((b - P.show) / .3); x.globalAlpha = on * kk; put(x, "Everywhere I\u2019ve been", SIDE, 562, CF(92, 600), C.hi); x.globalAlpha = on; }
+    const low = clamp(1 - near * 2.2); if (low > .02) {
+      x.globalAlpha = on * low; const n = L ? L.n : 0, cc = P.seen.filter(q => P.count[q].t <= b).length, dist = L ? mix(L.i ? T[L.i - 1].km1 : 0, L.km1, out(clamp((b - L.land) / .7))) : 0, bump = L ? 1 + .1 * (1 - clamp((b - L.land) / .35)) : 1;
+      const cells = [[String(n), n === 1 ? "trip" : "trips", SIDE], [String(cc), cc === 1 ? "country" : "countries", 330], [nice(Math.round(dist / 10) * 10), "km", 610]]; cells.forEach(([v, l, X], i) => { put(x, v, X, FOOT - 48, CF(i < 2 ? 124 * (i ? 1 : bump) : 124, 600), "#fff"); put(x, l, X + 3, FOOT, UF(38, 500), C.soft); });
+      const seen = P.seen.filter(q => P.count[q].t <= b), size = 58, per = Math.floor((W - 2 * SIDE + 10) / (size + 12)); let rows = 1; for (let r = 1; r * per < P.seen.length; r++) rows += soft(part(b, P.count[P.seen[r * per]].t - .5, P.count[P.seen[r * per]].t)); seen.forEach((q, i) => { const F = flagEmoji(q); if (!F) return; const age = b - P.count[q].t, s = age < .4 ? over(age / .4) : 1, X = SIDE + (i % per) * (size + 12) + size / 2, Y = FOOT - 206 - (rows - 1 - Math.floor(i / per)) * (size + 14); x.save(); x.translate(X, Y); x.scale(s, s); x.font = size + 'px "Apple Color Emoji", "Noto Color Emoji", "Segoe UI Emoji", sans-serif'; x.textAlign = "center"; x.fillStyle = "#fff"; x.fillText(F, 0, size * .32); x.restore(); });
+    }
+    const st = clamp(near * 2.2 - 1.2) * (A.close ? 1 : 0); if (st > .02) strip(x, A, b, on * st); x.globalAlpha = 1;
+  }
+  function strip(x, A, b, alpha) {           // the whole route as a line at the foot: UK, plane, bus, plane, UK
+    const L = legsFor(A.t), n = L.length, X0 = SIDE + 26, X1 = W - SIDE - 26, Y = FOOT - 96, X = i => mix(X0, X1, i / n), room = (X1 - X0) / n, names = ["UK"].concat(L.map(l => (l.b === HOME ? "UK" : l.b.label || l.b.name))), G = A.times; x.save(); x.globalAlpha = alpha; x.lineCap = "round";
+    x.strokeStyle = "rgba(255,255,255,.26)"; x.lineWidth = 7; x.beginPath(); x.moveTo(X0, Y); x.lineTo(X1, Y); x.stroke(); let front = X0; L.forEach((l, i) => { const g = G[i]; if (g && b > g.t0) front = mix(X(i), X(i + 1), soft(part(b, g.t0, g.t1))); }); x.strokeStyle = C.hi; x.beginPath(); x.moveTo(X0, Y); x.lineTo(front, Y); x.stroke();
+    x.font = CF(42, 600); const tight = names.some((nm, i) => i && i < n && x.measureText(nm).width > room - 14);
+    names.forEach((nm, i) => { const past = front >= X(i) - 1, end = i === 0 || i === n; pin(x, X(i), Y, 14, end ? C.red : past ? C.hi : "#8093BD", 5); fitText(x, nm, p => CF(p, 600), 42, tight ? room * 1.7 : room - 14); x.fillStyle = past ? "#fff" : C.soft; x.textAlign = i === 0 ? "left" : i === n ? "right" : "center"; x.fillText(nm, i === 0 ? X0 - 16 : i === n ? X1 + 16 : X(i), Y + 66 + (tight && i % 2 === 0 && !end ? 48 : 0)); });
+    L.forEach((l, i) => { const g = G[i], onNow = g && b >= g.t0 && b < g.t1 + .2; drawVehicle(x, l.by, (X(i) + X(i + 1)) / 2, Y - (l.by === "plane" ? 46 : 32), 0, onNow ? 74 : 56, 0); }); x.restore();
+  }
+
+  function stampAt(x, cc, c, cx, cy, size, rot, color) {   // a passport stamp for a country: its name and the first year
+    const s = size / 120, shape = hashStr(cc + "stamp") % 4, nm = stampName(countryName(cc).toUpperCase()); x.save(); x.translate(cx, cy); x.rotate(rot * Math.PI / 180); x.scale(s, s); x.fillStyle = x.strokeStyle = color; x.textAlign = "center"; x.lineJoin = "round";
+    const say = (t, y, px, room, w) => { fitText(x, t, p => CF(p, w || 700), px, room); x.fillText(t, 0, y); }, ring = (w, f) => { x.lineWidth = w; x.beginPath(); f(); x.stroke(); }, words = nm.length > 9 && nm.indexOf(" ") > 0 ? [nm.slice(0, nm.lastIndexOf(" ")), nm.slice(nm.lastIndexOf(" ") + 1)] : [nm];
+    const plane = y => { x.save(); x.translate(0, y); x.scale(.72, .72); x.fill(vehicle("plane")[0][0]); x.restore(); }, name = (y, px, room) => { if (words.length > 1) { say(words[0], y - px * .5, px * .82, room); say(words[1], y + px * .34, px * .82, room); } else say(nm, y, px * 1.12, room); };
+    if (shape === 0) { ring(3.4, () => x.arc(0, 0, 55, 0, 7)); ring(1.4, () => x.arc(0, 0, 48.5, 0, 7)); say(String(c.y), -22, 17, 60, 600); name(9, 25, 84); plane(28); }
+    else if (shape === 1) { const rr = (w, h, r) => x.roundRect(-w / 2, -h / 2, w, h, r); ring(3.4, () => rr(112, 82, 11)); ring(1.3, () => rr(100, 70, 7)); say(String(c.y), -17, 15, 60, 600); name(10, 26, 90); plane(24); }
+    else if (shape === 2) { ring(3.4, () => x.ellipse(0, 0, 57, 45, 0, 0, 7)); x.setLineDash([3, 2.5]); ring(1.3, () => x.ellipse(0, 0, 50, 38, 0, 0, 7)); x.setLineDash([]); say(String(c.y), -18, 14, 50, 600); name(8, 25, 84); plane(23.5); }
+    else { const oct = (a, q) => { x.moveTo(-q, -a); x.lineTo(q, -a); x.lineTo(a, -q); x.lineTo(a, q); x.lineTo(q, a); x.lineTo(-q, a); x.lineTo(-a, q); x.lineTo(-a, -q); x.closePath(); }; ring(3.4, () => oct(52, 23)); ring(1.3, () => oct(45, 20)); say(String(c.y), -21, 16, 50, 600); name(9, 25, 80); plane(28); }
+    x.restore();
+  }
+  let page = null;
+  function pageArt() {                       // the passport paper, drawn once
+    if (page) return page; page = document.createElement("canvas"); page.width = W; page.height = 1240; const q = page.getContext("2d"); q.fillStyle = "#F7F5EC"; q.fillRect(0, 0, W, 1240); q.lineWidth = 2;
+    for (let i = 0; i < 40; i++) { q.strokeStyle = i % 2 ? "rgba(41,88,168,.10)" : "rgba(181,135,42,.13)"; q.beginPath(); for (let X = 0; X <= W; X += 10) { const Y = i * 33 + 20 * Math.sin(X / 95 + i * .5) + 8 * Math.sin(X / 31 + i * 1.2); X ? q.lineTo(X, Y) : q.moveTo(X, Y); } q.stroke(); } return page;
+  }
+  function summary(x, P, b) {                // the totals on the board, a stamp for every country underneath
+    const up = io(part(b, P.sum - .5, P.sum + .8)); if (up <= 0) return; const s = (b - P.sum) * 60 / P.bpm, top = 806;
+    x.save(); x.globalAlpha = up; const g = x.createLinearGradient(0, 0, 0, 900); g.addColorStop(0, "#0A1430"); g.addColorStop(1, "#122450"); x.fillStyle = g; x.fillRect(0, 0, W, H); x.globalAlpha = up;
+    const yr = P.years[0] === P.years[1] ? P.years[0] : P.years[0] + "\u2013" + P.years[1], laps = P.km / 40075, ways = Object.keys(P.by).filter(m => P.by[m]).map(m => MODES[m].toLowerCase()), rows = [["Trips", String(P.acts.length), "By " + ways.join(", ").replace(/, ([^,]*)$/, " and $1")], ["Countries", String(P.seen.length), ""], ["Kilometres", nice(Math.round(P.km / 100) * 100), laps >= 1 ? (Math.round(laps * 10) / 10) + " times round the world" : ""]], w = 76, h = 108, gap = 7, Y0 = 276;
+    put(x, yr, W - SIDE, Y0 + 78, CF(104, 700), C.hi, "right"); fitText(x, P.o.title, p => CF(p, 600), 92, W - 2 * SIDE - 420); x.textAlign = "left"; x.fillStyle = "#fff"; x.fillText(P.o.title, SIDE, Y0 + 78);
+    rows.forEach(([l, v, more], i) => { const Y = Y0 + 124 + i * (h + 22), X = W - SIDE - flapsWide(v, w, gap); x.strokeStyle = "rgba(185,197,223,.22)"; x.lineWidth = 2; if (i) { x.beginPath(); x.moveTo(SIDE, Y - 11); x.lineTo(W - SIDE, Y - 11); x.stroke(); } put(x, l, SIDE, Y + (more ? 46 : 70), UF(50, 500), "#fff"); if (more) { x.globalAlpha = up * soft(part(s, .5 + i * .22, 1 + i * .22)); fitText(x, more, p => UF(p, 500), 36, W - 2 * SIDE - flapsWide(v, w, gap) - 24); x.fillStyle = C.soft; x.fillText(more, SIDE, Y + 94); x.globalAlpha = up; } flaps(x, v, X, Y, w, h, gap, s, .2 + i * .22, 70 + i * 9, true); });
+    const Y = mix(H + 40, top, up); x.shadowColor = "rgba(0,0,0,.5)"; x.shadowBlur = 50; x.shadowOffsetY = -10; x.beginPath(); x.roundRect(0, Y, W, H, [44, 44, 0, 0]); x.fillStyle = "#F7F5EC"; x.fill(); x.shadowColor = "transparent"; x.clip(); x.drawImage(pageArt(), 0, Y); grid(x, P, b, Y + 26, 1668 - top - 26); x.restore();
+  }
+  function grid(x, P, b, Y, room) {
+    const n = P.seen.length; let cols = 1, size = 0; for (let c = 1; c <= 8; c++) { const r = Math.ceil(n / c), z = Math.min((W - 60) / c, room / r); if (z > size + .5) { size = z; cols = c; } } const rows = Math.ceil(n / cols), cw = Math.min((W - 50) / cols, size * 1.25), ch = Math.min(room / rows, size * 1.2), Y0 = Y + (room - rows * ch) / 2;
+    P.seen.forEach((cc, i) => { const t = P.stampAt[i], k = (b - t) * 60 / P.bpm / .16; if (k <= 0) return; const r = Math.floor(i / cols), inRow = r === rows - 1 ? n - r * cols : cols, X = W / 2 + ((i % cols) - (inRow - 1) / 2) * cw + (rnd(i + 3) - .5) * 14, y = Y0 + (r + .5) * ch + (rnd(i + 40) - .5) * 14, z = k < 1 ? mix(1.9, 1, k * k) : 1; x.globalAlpha = k < 1 ? k : .92; stampAt(x, cc, P.count[cc], X, y, Math.min(330, size * 1.02) * z, (rnd(i + 9) - .5) * 20, INK_HEX[INKS[hashStr(cc) % INKS.length]]); }); x.globalAlpha = 1;
+  }
+
+  function draw(x, P, b) {                   // the picture at beat b
+    const k = x.canvas.width / W; x.setTransform(k, 0, 0, k, 0, 0); x.textBaseline = "alphabetic"; x.globalAlpha = 1; x.shadowColor = "transparent"; x.setLineDash([]);
+    if (b < P.sum + .9) { const cam = world(x, P, b, k); hud(x, P, b, cam); } if (b < P.intro + .2) opening(x, P, b); if (b > P.sum - .5) summary(x, P, b);
+  }
+  return { W, H, FPS, MAX, plan, draw, camera, trips, groundLegs, loadCoast, coast };
+})();
+function fineLand(svg, box) {                // closer up, the countries in view get their detailed outline (it arrives once and stays)
+  Film.loadCoast().then(() => document.querySelectorAll(svg + " .land:not([data-fine])").forEach(p => { const d = Film.coast(p.dataset.cc, box); if (d) { p.setAttribute("d", d); p.dataset.fine = 1; } }));
+}
+
+/* ---------- the video maker: watch it, set the speed, pick what's in it, then make the file on your own phone ---------- */
+const fm = { open: false, run: 0, T: [], P: null, b: 0, on: true, rest: 0, last: 0, bpm: 120, lo: 60, hi: 230, year: 0, title: "", zoom: true, off: {}, pick: {}, picks: 0, close: [], taps: [], song: 0, job: null, file: null, key: "" };
+const FILM_TITLE = "Travels so far", fmSay = s => { const n = Math.round(s); return plural(n, "second"); };
+function fmSaved() { try { const o = JSON.parse(Store.get("ukdays.film") || "{}"); fm.title = String(o.title || "").slice(0, 24); fm.bpm = +o.bpm || 120; fm.zoom = o.zoom !== false; fm.off = o.off || {}; } catch (e) {} }
+function fmKeep() { try { Store.set("ukdays.film", JSON.stringify({ title: fm.title, bpm: fm.bpm, zoom: fm.zoom, off: fm.off })); } catch (e) {} }
+function fmMake(bpm, step, close) { return Film.plan({ trips: fm.T, bpm, title: fm.title.trim() || FILM_TITLE, close, step }); }
+function fmSet() {                           // what fits in a minute, the slowest it can go, and then the plan itself
+  const was = fm.P ? fm.b / fm.P.beats : 0, top = Film.MAX - .5; fm.T = Film.trips(fm.year ? [fm.year] : null); if (!fm.T.length) { fm.year = 0; fm.T = Film.trips(); }
+  const all = fm.zoom ? fm.T.filter(t => Film.groundLegs(t).length && !fm.off[t.id]) : [], rank = [...all].sort((a, b) => (fm.pick[b.id] || 0) - (fm.pick[a.id] || 0) || b.depart.localeCompare(a.depart)).map(t => t.id); let close = all.map(t => t.id), step = 1;
+  while (step > .1 && fmMake(140, step, []).secs > top - (all.length ? 6 : 0)) step /= 2; while (close.length && fmMake(140, step, close).secs > top) { const id = rank.pop(); close = close.filter(x => x !== id); }   // the ones you asked for stay longest, then the newest
+  fm.close = close; fm.step = step; let lo = 40, hi = 140; for (let i = 0; i < 9; i++) { const m = (lo + hi) / 2; if (fmMake(m, step, close).secs <= top) hi = m; else lo = m; } fm.lo = Math.max(48, Math.ceil(hi)); fm.bpm = Math.max(fm.lo, Math.min(fm.hi, fm.bpm));
+  fm.P = fmMake(fm.bpm, step, close); fm.b = Math.min(fm.P.beats, was * fm.P.beats); fm.dirty = true; const key = fmKey(); if (fm.file && fm.file.key !== key) fm.file = null; fmFoot();
+}
+const fmKey = () => JSON.stringify([fm.bpm, fm.title, fm.close, fm.step, fm.T.map(t => [t.depart, t.return, t.destination, t.notes, t.route])]);
+const fmOdds = v => fm.lo * Math.pow(fm.hi / fm.lo, v / 100), fmSpot = bpm => 100 * Math.log(bpm / fm.lo) / Math.log(fm.hi / fm.lo);
+
+function openFilm() {
+  if (!Film.trips().length) return toast("Add a trip first"); if (playing) { skipReplay = true; paused = false; } fmSaved(); fm.open = true; fm.year = 0; fm.P = null; fm.b = 0; fm.on = true; fm.rest = 0; fm.song = 0; fm.taps = []; fm.file = null; fm.job = null; const run = ++fm.run;
+  $("fm").hidden = false; document.documentElement.classList.add("held"); fmBig(false); $("fmTitleIn").value = fm.title; $("fmLoad").hidden = false; $("fmX").focus({ preventScroll: true }); $("fmPanel").scrollTop = 0;
+  fmSet(); fmShow(); Promise.all([readyFonts(), Film.loadCoast(), loadTowns().catch(() => {})]).then(() => { if (run !== fm.run) return; $("fmLoad").hidden = true; fm.last = 0; fm.dirty = true; if (reduceMotion()) { fm.on = false; fm.b = fm.P.beats; } fmPP(); requestAnimationFrame(now => fmTick(now, run)); });
+}
+function closeFilm() { fm.open = false; fm.run++; fm.job = null; fm.file = null; fmAwake(false); $("fm").hidden = true; document.documentElement.classList.remove("held"); const back = $("filmCard").querySelector("button"); if (back && current === "map") back.focus({ preventScroll: true }); }
+function fmTick(now, run) {
+  if (run !== fm.run) return; requestAnimationFrame(n => fmTick(n, run)); if (fm.job) { fm.last = now; return; } const dt = fm.last ? Math.min(120, now - fm.last) : 0; if (dt && dt < 28 && fm.on) return; fm.last = now;
+  if (fm.on) { if (fm.b >= fm.P.beats) { fm.rest += dt; if (fm.rest > 1100) { fm.b = 0; fm.rest = 0; } else return; } else fm.b = Math.min(fm.P.beats, fm.b + dt / 1000 * fm.P.bpm / 60); fm.dirty = true; }
+  if (!fm.dirty) return; fm.dirty = false; Film.draw($("fmCv").getContext("2d"), fm.P, fm.b); if (document.activeElement !== $("fmScrub") || fm.on) $("fmScrub").value = 1000 * fm.b / fm.P.beats;
+}
+function fmPP() { $("fmPP").innerHTML = icon(fm.on ? "pause" : "play"); $("fmPP").setAttribute("aria-label", fm.on ? "Pause" : "Play"); $("fm").classList.toggle("still", !fm.on); }
+
+function fmBig(on) { const cv = $("fmCv"); $("fm").classList.toggle("full", on); $("fmBig").innerHTML = icon(on ? "x" : "expand"); $("fmBig").setAttribute("aria-pressed", on); $("fmBig").setAttribute("aria-label", on ? "Back to the settings" : "Full screen"); cv.width = on || window.innerWidth > 820 ? 720 : 540; cv.height = cv.width * 16 / 9; fm.dirty = true; if (on && !fm.on) filmAct("fmPlay"); }
+/* ---- the controls ---- */
+function fmShow() {
+  const G = fm.T.filter(t => Film.groundLegs(t).length), ys = [...new Set(Film.trips().map(t => +t.depart.slice(0, 4)))].sort(), older = qrTrips().length;
+  $("fmSpeed").value = fmSpot(fm.bpm); fmLength(); $("fmYears").innerHTML = ys.length > 1 ? ['<button type="button" class="chip' + (fm.year ? "" : " on") + '" aria-pressed="' + !fm.year + '" data-act="fmYear:0">All ' + ys.length + " years</button>"].concat(ys.map(y => '<button type="button" class="chip' + (fm.year === y ? " on" : "") + '" aria-pressed="' + (fm.year === y) + '" data-act="fmYear:' + y + '">' + y + "</button>")).join("") : ""; $("fmYearsBox").hidden = ys.length < 2;
+  $("fmZoom").checked = fm.zoom; $("fmZoomRow").classList.toggle("dull", !G.length);
+  const legs = t => Film.groundLegs(t).map(l => icon(l.by) + esc((l.a.label || l.a.name) + " to " + (l.b.label || l.b.name))).join(" ");
+  $("fmList").innerHTML = !G.length ? '<p class="fm-note">' + (older ? "None of these trips says which bus or train you took yet." : "None of these trips has a bus or train in it.") + "</p>" : fm.zoom ? G.map(t => { const on = fm.close.indexOf(t.id) >= 0; return '<button type="button" class="fm-leg' + (on ? " on" : "") + '" role="switch" aria-checked="' + on + '" data-act="fmLeg:' + t.id + '"><i>' + icon("check") + "</i><span><b>" + legs(t) + "</b><small>" + MONTHS[+t.depart.slice(5, 7) - 1] + " " + t.depart.slice(0, 4) + "</small></span></button>"; }).join("") : "";
+  const want = G.filter(t => !fm.off[t.id]).length; if (fm.zoom && want > fm.close.length) $("fmList").insertAdjacentHTML("afterbegin", '<p class="fm-note">' + fm.close.length + " of these " + G.length + " fit in 60 seconds, so the newest are in. Tap the ones you want most.</p>");
+  $("fmOlder").hidden = !older; $("fmOlder").innerHTML = icon("route") + "<span><b>Add buses and trains to older trips</b><small>" + (older === 1 ? "1 trip had" : older + " trips had") + " more than one stop</small></span>" + icon("chev"); fmTapSay();
+}
+function fmLength() { $("fmLen").textContent = fmSay(fm.P.secs); $("fmMax").textContent = fm.bpm <= fm.lo + .5 ? "This is as slow as it goes: a story holds 60 seconds." : fm.P.secs > 30.5 ? "Instagram stops some songs after 15 to 30 seconds. 30 seconds or less is safest." : ""; }
+function fmSpeed(bpm, song) { fm.bpm = Math.max(fm.lo, Math.min(fm.hi, bpm)); fm.song = song || 0; const was = fm.b / fm.P.beats; fm.P = fmMake(fm.bpm, fm.step, fm.close); fm.b = was * fm.P.beats; fm.dirty = true; if (fm.file && fm.file.key !== fmKey()) { fm.file = null; fmFoot(); } fmLength(); fmKeep(); }
+function fmTapSay() { const n = fm.taps.length; $("fmTap").classList.toggle("on", !!fm.song); $("fmTapNote").textContent = fm.song ? "In time with your song: " + fm.song + " beats a minute. Move the speed to undo." : n > 1 ? "Keep tapping on every beat\u2026" : "Play your song, then tap here on every beat. The planes will land in time."; }
+function fmBeat(now) {                       // tapping along: the best straight line through the taps is the tempo
+  const L = fm.taps; if (L.length && now - L[L.length - 1] > 2200) L.length = 0; L.push(now); if (L.length > 24) L.shift(); const n = L.length, b = $("fmTap"); b.classList.remove("hit"); void b.offsetWidth; b.classList.add("hit");
+  if (n >= 5) { const mx = (n - 1) / 2, my = L.reduce((a, v) => a + v, 0) / n; let p = 0, q = 0; L.forEach((v, i) => { p += (i - mx) * (v - my); q += (i - mx) * (i - mx); }); const bpm = Math.round(60000 / (p / q)); if (bpm > 30 && bpm < 260) { const near = [bpm, bpm * 2, bpm / 2].filter(x => x >= fm.lo && x <= fm.hi).sort((a, c) => Math.abs(Math.log(a / (fm.want || 120))) - Math.abs(Math.log(c / (fm.want || 120))))[0]; if (near) { fmSpeed(near, bpm); $("fmSpeed").value = fmSpot(fm.bpm); } } } else if (n === 1) fm.want = fm.bpm;
+  fmTapSay();
+}
+function filmAct(a) {
+  if (a === "fmOpen") return openFilm(); if (a === "fmClose") return closeFilm(); if (!fm.open) return; if (a === "fmStop") { fm.job = null; fmAwake(false); fm.dirty = true; return fmFoot(); } if (a === "fmShare") return fmShare(); if (fm.job) return;
+  if (a === "fmPlay") { fm.on = !fm.on; if (fm.on && fm.b >= fm.P.beats) fm.b = 0; fm.last = 0; return fmPP(); }
+  if (a === "fmBig") return fmBig(!$("fm").classList.contains("full")); if (a === "fmMake") return fmRun(); if (a === "fmOlder") { closeFilm(); return openRoutes(true); }
+  if (a.indexOf("fmYear:") === 0) { fm.year = +a.slice(7); fm.P = null; fm.b = 0; fmSet(); fmShow(); return; }
+  if (a.indexOf("fmLeg:") === 0) { const id = a.slice(6); if (fm.close.indexOf(id) >= 0) { fm.off[id] = 1; delete fm.pick[id]; } else { delete fm.off[id]; fm.pick[id] = ++fm.picks; } fmSet(); fmShow(); fmKeep(); fmJump(id); return; }
+}
+function fmJump(id) { const A = fm.P.acts.find(x => x.t.id === id); if (A && A.close) { fm.b = Math.max(0, A.from); fm.on = true; fm.last = 0; fm.dirty = true; fmPP(); } }
+
+/* ---- making the file ---- */
+let fmLock = null;
+async function fmAwake(on) { try { if (on && navigator.wakeLock) fmLock = await navigator.wakeLock.request("screen"); else if (!on && fmLock) { const l = fmLock; fmLock = null; await l.release(); } } catch (e) {} }
+function fmFoot(msg) {
+  const box = $("fmFoot"); $("fm").classList.toggle("ready", !!fm.file); if (fm.job) { box.innerHTML = '<div class="fm-bar" role="progressbar" aria-label="Making the video" aria-valuemin="0" aria-valuemax="100"><i></i></div><div class="fm-prog"><span id="fmPct">Making it. Keep this open.</span><button type="button" class="fm-stop" data-act="fmStop">Stop</button></div>'; return; }
+  box.innerHTML = fm.file ? '<button type="button" class="btn full" data-act="fmShare">' + icon("share") + "Share or save</button><p>Ready, " + (fm.file.blob.size / 1048576).toFixed(0) + " MB. Save it to Photos, then add the music in Instagram.</p>" : '<button type="button" class="btn full" data-act="fmMake">' + icon("download") + "Make the video</button><p" + (msg ? ' class="bad" role="alert"' : "") + ">" + esc(msg || "It's made here on this device. Nothing is uploaded.") + "</p>";
+}
+async function fmCodec() {                   // the best H.264 this device can write
+  if (!window.VideoEncoder || !window.VideoFrame) return null; const base = { width: Film.W, height: Film.H, bitrate: 1e7, framerate: Film.FPS, latencyMode: "quality", avc: { format: "avc" } };
+  for (const codec of ["avc1.640028", "avc1.64002a", "avc1.4d0028", "avc1.42e028", "avc1.42002a"]) { try { const s = await VideoEncoder.isConfigSupported(Object.assign({ codec }, base)); if (s.supported) return Object.assign({ codec }, base); } catch (e) {} } return null;
+}
+async function fmRun() {
+  const job = fm.job = {}, key = fmKey(), P = fm.P, run = fm.run, live = () => fm.job === job && fm.run === run; fmFoot(); fmAwake(true); let enc = null, bad = null;
+  try {
+    const cfg = await fmCodec(); if (!cfg) throw new Error("old"); if (!window.Mp4Muxer) await loadScript(location.pathname.replace(/[^/]*$/, "") + "scan/mp4.js"); if (!live()) return;
+    const cv = document.createElement("canvas"); cv.width = Film.W; cv.height = Film.H; const x = cv.getContext("2d", { alpha: false }), n = Math.round(P.secs * Film.FPS), target = new Mp4Muxer.ArrayBufferTarget(), mux = new Mp4Muxer.Muxer({ target, video: { codec: "avc", width: Film.W, height: Film.H, frameRate: Film.FPS }, fastStart: "in-memory", firstTimestampBehavior: "offset" });
+    enc = new VideoEncoder({ output: (c, m) => { try { mux.addVideoChunk(c, m); } catch (e) { bad = bad || e; } }, error: e => { bad = bad || e; } }); enc.configure(cfg); const small = $("fmCv").getContext("2d"), bar = $("fmFoot").querySelector(".fm-bar"); let shown = 0;
+    for (let i = 0; i < n; i++) {
+      if (!live()) return; if (bad) throw bad; Film.draw(x, P, i / Film.FPS * P.bpm / 60);
+      const f = new VideoFrame(cv, { timestamp: Math.round(i * 1e6 / Film.FPS), duration: Math.round(1e6 / Film.FPS) }); enc.encode(f, { keyFrame: i % 60 === 0 }); f.close();
+      for (let w0 = performance.now(); enc.encodeQueueSize > 5 && live() && !bad; await wait(3)) if (performance.now() - w0 > 12000) throw new Error("stuck");
+      const now = performance.now(); if (now - shown > 110) { shown = now; const k = Math.round(100 * i / n); bar.firstChild.style.width = k + "%"; bar.setAttribute("aria-valuenow", k); $("fmPct").textContent = "Making it: " + k + "%. Keep this open."; small.setTransform(1, 0, 0, 1, 0, 0); small.drawImage(cv, 0, 0, small.canvas.width, small.canvas.height); $("fmScrub").value = 1000 * i / n; await wait(0); }
+    }
+    await enc.flush(); if (bad) throw bad; if (!live()) return; mux.finalize(); fm.file = { key, blob: new Blob([target.buffer], { type: "video/mp4" }), secs: P.secs }; fm.job = null; fm.b = P.beats; fm.on = false; fm.dirty = true; fmPP(); fmFoot(); buzz();
+  } catch (e) { if (live()) { fm.job = null; fm.dirty = true; fmFoot(e && e.message === "old" ? "This browser can't make videos. On an iPhone or iPad it needs iOS 16.4 or later." : "It stopped part way, usually because the app was left. Try again and keep this open."); } }
+  finally { try { if (enc && enc.state !== "closed") enc.close(); } catch (e) {} if (fm.job === job) fm.job = null; fmAwake(false); }
+}
+function buzz() { try { if (navigator.vibrate) navigator.vibrate(30); } catch (e) {} }
+const fmName = () => { const y = fm.P.years; return "Travels-so-far-" + (y[0] === y[1] ? y[0] : y[0] + "-" + y[1]) + ".mp4"; };
+async function fmShare() {                   // the file is ready before the tap, so the iPhone lets the share sheet open
+  if (!fm.file) return; const file = new File([fm.file.blob], fmName(), { type: "video/mp4" });
+  if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file] }); } catch (e) { if (e && e.name === "NotAllowedError") toast("Tap Share once more"); } return; }
+  const u = URL.createObjectURL(fm.file.blob), a = document.createElement("a"); a.href = u; a.download = fmName(); document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000);
+}
+function filmCard() {                        // on the Map page
+  const T = Film.trips(), box = $("filmCard"); if (T.length < 2) { box.innerHTML = ""; return; } const a = T[0].depart.slice(0, 4), b = T[T.length - 1].depart.slice(0, 4);
+  box.innerHTML = '<button type="button" class="rv-invite" data-act="fmOpen"><span class="rv-mini fm-mini"><i></i>' + icon("plane") + '</span><span class="t"><b>Make a story video</b><small>' + plural(T.length, "trip") + (a === b ? " in " + a : ", " + a + " to " + b) + '. Set the speed, then share it on Instagram.</small></span><span class="rv-play">' + icon("play") + "</span></button>";
+}
+function initFilm() {
+  $("fmTap").addEventListener("pointerdown", e => { e.preventDefault(); if (!fm.job) fmBeat(e.timeStamp || performance.now()); }); $("fmTap").addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && !e.repeat) { e.preventDefault(); if (!fm.job) fmBeat(performance.now()); } });
+  $("fmSpeed").addEventListener("input", e => { if (fm.job) return; fmSpeed(fmOdds(+e.target.value)); fm.taps = []; fmTapSay(); });
+  $("fmScrub").addEventListener("input", e => { if (fm.job) return; fm.on = false; fm.b = fm.P.beats * e.target.value / 1000; fm.dirty = true; fmPP(); });
+  $("fmZoom").addEventListener("change", e => { fm.zoom = e.target.checked; fmSet(); fmShow(); fmKeep(); });
+  $("fmTitleIn").addEventListener("input", e => { fm.title = e.target.value.slice(0, 24); fmSet(); fm.b = Math.min(fm.P.intro - 1, 3); fm.on = false; fm.dirty = true; fmPP(); fmKeep(); }); $("fmTitleIn").addEventListener("keydown", e => { if (e.key === "Enter") e.target.blur(); });
+  document.addEventListener("keydown", e => { if (fm.open && e.key === "Escape" && !fm.job) $("fm").classList.contains("full") ? fmBig(false) : closeFilm(); });
+}
+
+/* ---------- buses and trains for older trips: the ones with more than one stop, one after another ----------
+   It's the ordinary trip form with everything but the route put away. The way you travelled is guessed, you only correct it. */
+const qr = { on: false, L: [], i: 0, film: false, done: 0 };
+function qrTrips() { return state.trips.filter(t => t.depart && !isPlanned(t) && !routeOf(t) && placesFor(t).filter(p => p.cc !== "GB").length > 1).sort((a, b) => b.depart.localeCompare(a.depart)); }
+function openRoutes(film) { qr.L = qrTrips().map(t => t.id); if (!qr.L.length) return; qr.on = true; qr.i = 0; qr.done = 0; qr.film = !!film; qrShow(); }
+function qrShow() {
+  while (qr.i < qr.L.length && !state.trips.some(t => t.id === qr.L[qr.i])) qr.i++; if (qr.i >= qr.L.length) return qrEnd(true);
+  const id = qr.L[qr.i], t = state.trips.find(x => x.id === id), last = qr.i === qr.L.length - 1; openTrip(id); $("sheet").classList.add("quick"); $("sheetTitle").textContent = "How did you travel?";
+  $("qrTop").innerHTML = "<b>" + esc((flagFor(t.destination) + " " + stopNames(t.notes || t.destination).join(", ")).trim()) + "</b><span>" + fmtRange(parseD(t.depart), parseD(t.return)) + "</span><small>Trip " + (qr.i + 1) + " of " + qr.L.length + ". Tap the right one for each part. It guesses, and learns as you go.</small>";
+  $("cancelBtn").textContent = "Skip"; $("saveBtn").textContent = last ? "Save" : "Save and next"; rtOpen();
+}
+function qrNext(saved) { if (saved) qr.done++; qr.i++; qrShow(); }
+function qrEnd(all) { const film = qr.film, n = qr.done; qr.on = false; closeTrip(); if (n) toast(plural(n, "route") + " added" + (all ? ". That's all of them" : "")); if (film) openFilm(); }
 
 /* ---------- more: checklist, settings, your data ---------- */
 function renderMore(r) {
@@ -4488,6 +4985,7 @@ document.addEventListener("click", e => {
     if (a.indexOf("bp") === 0) return boardAct(a);
     if (a.indexOf("rv") === 0) return reviewAct(a);
     if (a.indexOf("rt") === 0) return rtAct(a);
+    if (a.indexOf("fm") === 0) return filmAct(a);
     if (a === "lamp") return setLights(!uv.on);
     if (a === "shoot") return $("fPhotos").click();
     if (a.indexOf("unshot:") === 0) { const id = a.slice(7); sheetBin = sheetBin.concat(sheetPhotos.filter(p => p.id === id)); sheetPhotos = sheetPhotos.filter(p => p.id !== id); return renderShots(); }
@@ -4522,7 +5020,7 @@ document.addEventListener("click", e => {
 $("syncDot").addEventListener("click", () => { go("more"); setTimeout(() => { const s = $("syncBox"); if (s) s.scrollIntoView({ behavior: "smooth", block: "center" }); }, 80); });
 $("fab").addEventListener("click", () => openTrip(null));
 $("playBtn").addEventListener("click", replay);
-$("sheetX").addEventListener("click", closeTrip); $("cancelBtn").addEventListener("click", closeTrip); $("scrim").addEventListener("click", closeTrip);
+$("sheetX").addEventListener("click", closeTrip); $("cancelBtn").addEventListener("click", () => (qr.on ? qrNext() : closeTrip())); $("scrim").addEventListener("click", closeTrip);
 $("saveBtn").addEventListener("click", saveTrip); $("deleteBtn").addEventListener("click", deleteTrip);
 $("fOngoing").addEventListener("change", e => { $("returnField").style.visibility = e.target.checked ? "hidden" : "visible"; if (rt) rtList(); updateImpact(); });
 ["fDepart", "fReturn", "fDest", "fNotes"].forEach(id => $(id).addEventListener("input", () => { if (id === "fDest") updateDest(); if (rt && /^f(Depart|Return)$/.test(id)) rtList(); updateImpact(); }));
@@ -4568,7 +5066,7 @@ window.addEventListener("hashchange", () => { if (meetLink(location.hash)) retur
   guilloche($("heroLines"), { h: 300, n: 18 });
   TABS.forEach(([k, ic, label]) => { const b = document.querySelector('.tab[data-tab="' + k + '"]'); b.innerHTML = icon(ic) + "<span>" + label + "</span>"; });
   $("fab").innerHTML = icon("plus");
-  $("sheetX").innerHTML = icon("x"); $("formX").innerHTML = icon("x"); $("scanX").innerHTML = icon("x"); $("pcX").innerHTML = icon("x"); $("bpX").innerHTML = icon("x"); $("rvX").innerHTML = icon("x"); document.querySelector(".scan-ic").innerHTML = icon("ticket");
+  $("sheetX").innerHTML = icon("x"); $("formX").innerHTML = icon("x"); $("scanX").innerHTML = icon("x"); $("pcX").innerHTML = icon("x"); $("bpX").innerHTML = icon("x"); $("rvX").innerHTML = icon("x"); $("fmX").innerHTML = icon("x"); document.querySelector(".scan-ic").innerHTML = icon("ticket");
   const tv = document.querySelectorAll("#tripView button");
   tv[0].innerHTML = icon("list") + "List"; tv[1].innerHTML = icon("grid") + "Passport";
   guilloche($("startLines"), { h: 300, n: 18 });
@@ -4578,7 +5076,7 @@ window.addEventListener("hashchange", () => { if (meetLink(location.hash)) retur
   renderAll();
   const h = location.hash.slice(1);
   if (h && !startCode && h !== "home" && !/^(setup|my)=/.test(h)) go(h, false);
-  initSync(); initSheet(); initCards(); initBlacklight(); initBoarding(); initReview(); initRoute(); setTimeout(sweepPhotos, 6000);
+  initSync(); initSheet(); initCards(); initBlacklight(); initBoarding(); initReview(); initRoute(); initFilm(); setTimeout(sweepPhotos, 6000);
 })();
 
 </script>
